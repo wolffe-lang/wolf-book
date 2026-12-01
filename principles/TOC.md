@@ -697,11 +697,16 @@ sprint files remain the implementation contracts for everything else.
     `lupin rpn.lu` and `wolf build rpn.lu && ./rpn`, both replayed by CI.
     §27.5 is built on that fact, and the reason it is available is that
     `rpn` has no effects.
-  - **Chapter 28, `wordtree`: interpreted.** The recursive mutating
-    insert passes `mut` through a nested place (`add(mut n.left[0], w)`),
-    which native lowering refuses ("`mut` arguments beyond local places",
-    c06). Everything else in the program lowers natively. The chapter's
-    ledger carries the row.
+  - **Chapter 28, `wordtree`: both, since the 0.2.42 pin.** It was
+    interpreted until then. Native lowering first refused the recursive
+    mutating insert's `mut` through a nested place (`add(mut n.left[0],
+    w)`, "`mut` arguments beyond local places", c06), and later push's
+    plain copy of a `Node` that holds two `List[Node]` («`copy` of a
+    value nested this deep»). wolf 0.2.42 stores a pushed value that
+    nothing else holds as it is. The program and its five exercises then
+    ran byte-identical on both machines (28-4 to the same `bounds` trap),
+    and their fences graduated to `run(…)`. The chapter's ledger rows
+    are closed.
 - **bs10 (the tree's shape, recorded because it was not a free choice):**
   chapter 28's node is `struct Node { word: str, count: int, left:
   List[Node], right: List[Node] }`, with an absent child spelled as an
