@@ -17,9 +17,9 @@ readable. Each tool reports the revision of the other it was
 differentially tested against, and the two projects are cut on their
 own schedules. The compiler names `lupin 0.1.63`, the interpreter
 under it and not a release older. The interpreter names `5f1f1c9`,
-a revision of the compiler's from five releases back and no tag —
+a revision of the compiler's from six releases back and no tag —
 reachable, on the branch, and an ancestor of the compiler's own revision,
-so the two clauses are a distance this printing: 940 commits, across five
+so the two clauses are a distance this printing: 1,135 commits, across six
 releases. An
 earlier printing was the other case, where the interpreter's
 clause named a rebased-away development head and no count between the
