@@ -5,21 +5,21 @@
 # in the same commit that bumps the pin. Rows are removed, never
 # silently absorbed. Workflow-only pending exercises (21-8, 22-7,
 # 23-7, 24-6, B-10) have no .lu file and no row; 20-5's program (19-1
-# until the bs18 re-draw renumbered the contracts corpus) meets its
+# until the `0f153cd` re-draw renumbered the contracts corpus) meets its
 # directive today (its pending-ness is the unverified #[noalloc], not
 # the verdict) so it carries no row either. Until wolf 0.2.22 that
 # directive was `run(exit=0, stdout="3")`; at 0.2.22 the attribute is
-# refused by name and the file reads `fail(E0817)` (bs59). Old 20-6, the bench-baseline workflow
-# exercise, retired with its chapter at bs18 (EXERCISES-PENDING.md's
+# refused by name and the file reads `fail(E0817)`. Old 20-6, the bench-baseline workflow
+# exercise, retired with its chapter at `0f153cd` (EXERCISES-PENDING.md's
 # re-draw note).
 #
-# Removed at the bs10 pin bump, both as reported FLIPs: `ch13/ex13-3`
+# Removed at the Part 5 pass's pin bump, both as reported FLIPs: `ch13/ex13-3`
 # (E1101, unsynchronized mutable capture across tasks) and `ch16/ex16-9`
 # (E1102, unsendable channel payload). Both codes exist in the compiler
 # at this pin and both exercises are ordinary green samples with
 # reviewed snapshots.
 #
-# REMOVED AT THE bs50 PIN BUMP (wolf 0.2.15 / lupin 0.1.37), both as
+# REMOVED AT THE wolf-book#59 PIN BUMP (wolf 0.2.15 / lupin 0.1.37), both as
 # reported FLIPs: `ch13/ex13-1` and `ch13/ex13-6`, the two `par` rows.
 # `par` is implemented on BOTH machines at this pair — it is the
 # language's own builtin (`[type.comb.builtin]`), not a std function,
@@ -28,26 +28,26 @@
 # makes conforming. Their section, §13.1, is written in the same
 # commit range, which is what these two rows were holding.
 #
-# At the rp01 bump (lupin v0.1.6) the *interpreter* grew the same three
+# At the 2026-08-11 bump (lupin v0.1.6) the *interpreter* grew the same three
 # checks — E1101, E1102, E1103 — refusing at the resolve rung with
 # byte-identical codes and spans. No row moved, because none was waiting
 # on it: both exercises had already flipped on the compiler's half.
 # Recorded because it is what makes chapter 13 writable, and because a
 # differential those rows rested on is gone — lupin no longer runs a
 # racy capture to a silently wrong exit 0. The two ch13 rows left below
-# are `par`'s, and they are what holds §13.1. bs49 re-pointed their
+# are `par`'s, and they are what holds §13.1. wolf-book#54 re-pointed their
 # owner from two 0.1-line sprint ids at wolf-lang#390, the ruling
 # wolf-book#52 asked for: the spec still defines `[conc.task.par]` at
 # 0.2.14 and neither machine implements it.
 
-# LEFT AT bs58 (2026-10-03): bs57's three rows for §6.6 —
+# LEFT AT wolf-book#70 (2026-10-03): wolf-book#69's three rows for §6.6 —
 # `book/ch06/part-rowmatch`, `book/ch06/s7`, `ch06/ex6-15` — were
 # reported as FLIPs by the subject run on wolf 0.2.21 / lupin 0.1.44
 # (release archives by digest) and removed in the pin bump that serves
 # the form: the four lines and exit 0 on both machines, E0801 naming
 # `no_comma` on the compiler (byte-identical to the snapshot blessed
-# from s197's branch build), `7 -4 -99` on both. Evidence:
-# docs/audit/bs58-evidence/.
+# from wolf-lang#510's branch build), `7 -4 -99` on both. Evidence:
+# wolf-book#70's evidence.
 
 [[pending]]
 id = "ch05/ex5-8"
@@ -56,18 +56,18 @@ owner = "wolf-book#58 (bool comparator and prefix spelling)"
 
 [[pending]]
 id = "ch07/ex7-5"
-blocker = "borrow-escape checking reaches no static verdict. Re-measured at bs53 against wolf 0.2.17 / lupin 0.1.40, and identically against 0.2.16 / 0.1.38: wolf answers `cannot compile this yet — borrow expressions` at `resolve` (exit 4; `channel` resolves now, so the old second clause is gone), and lupin runs the program to exit 0 with no static rung. Re-measured at bs54 against wolf 0.2.18 / lupin 0.1.41: unchanged on both (`borrow expressions` @365..367, lupin exit 0). Re-measured at bs55 against wolf 0.2.19 / lupin 0.1.42: unchanged on both, same span. Re-measured at bs58 against wolf 0.2.21 / lupin 0.1.44 and 0.2.19 / 0.1.42 the same hour (release archives by digest, docs/audit/bs58-evidence/probes-control.txt and probes-subject.txt): identical on both pairs, word for word, same span."
+blocker = "borrow-escape checking reaches no static verdict. Re-measured at wolf-book#63 against wolf 0.2.17 / lupin 0.1.40, and identically against 0.2.16 / 0.1.38: wolf answers `cannot compile this yet — borrow expressions` at `resolve` (exit 4; `channel` resolves now, so the old second clause is gone), and lupin runs the program to exit 0 with no static rung. Re-measured at wolf-book#64 against wolf 0.2.18 / lupin 0.1.41: unchanged on both (`borrow expressions` @365..367, lupin exit 0). Re-measured at wolf-book#65 against wolf 0.2.19 / lupin 0.1.42: unchanged on both, same span. Re-measured at wolf-book#70 against wolf 0.2.21 / lupin 0.1.44 and 0.2.19 / 0.1.42 the same hour (release archives by digest, wolf-book#70's `probes-control.txt` and probes-subject.txt): identical on both pairs, word for word, same span."
 owner = "s33-channels-select, then s18-tier0-exclusivity"
 
 [[pending]]
 id = "ch08/ex8-7"
-blocker = "TWO blockers, bisected at bs51 against wolf 0.2.16 / lupin 0.1.38 with two minimal programs rather than inferred from the exercise, and EACH MACHINE NOW SERVES THE HALF THE OTHER REFUSES. (1) The place write this row has always named — `pool[h].next = k` — LANDED ON THE COMPILER (s173: the pool is the base and the handle the index) and is still the interpreter's wall, in new words: lupin answers `unsupported: handle is not a `Map` key — a key is `str`, `int`, `char` or `bool` [type.map.key]` and exits 4, where wolf 0.2.16 runs the same program to exit 0. (2) A blocker that is NEW and is the COMPILER's: the LRU walk's `while cur != tail` compares two handles, and wolf answers `cannot compile this yet — `==` on a container, tuple or handle (no `Eq` for these this edition)` and exits 4, where lupin runs it. A conservatism line, not a rejection. bs51 predicted this row would flip on s173 and was wrong: s173 moved the half the row named and a second wall was behind it. Re-measured at bs53 (0.2.17 / 0.1.40) and at bs54 (0.2.18 / 0.1.41): both halves hold in the same words, the compiler's at the same span (@1926..1929); 0.2.18's pool-handle revival (eg01b) is about moves, not `Eq`. Re-measured at bs55 (0.2.19 / 0.1.42, and 0.2.18 / 0.1.41 the same hour): both halves identical, same span; 0.2.19's element claims (EG2) and header reads touch neither `Eq` nor map keys. Re-measured at bs58 against wolf 0.2.21 / lupin 0.1.44 and 0.2.19 / 0.1.42 the same hour (release archives by digest, docs/audit/bs58-evidence/probes-control.txt and probes-subject.txt): identical on both pairs, word for word, same span."
+blocker = "TWO blockers, bisected at wolf-book#61 against wolf 0.2.16 / lupin 0.1.38 with two minimal programs rather than inferred from the exercise, and EACH MACHINE NOW SERVES THE HALF THE OTHER REFUSES. (1) The place write this row has always named — `pool[h].next = k` — LANDED ON THE COMPILER (s173: the pool is the base and the handle the index) and is still the interpreter's wall, in new words: lupin answers `unsupported: handle is not a `Map` key — a key is `str`, `int`, `char` or `bool` [type.map.key]` and exits 4, where wolf 0.2.16 runs the same program to exit 0. (2) A blocker that is NEW and is the COMPILER's: the LRU walk's `while cur != tail` compares two handles, and wolf answers `cannot compile this yet — `==` on a container, tuple or handle (no `Eq` for these this edition)` and exits 4, where lupin runs it. A conservatism line, not a rejection. wolf-book#61 predicted this row would flip on s173 and was wrong: s173 moved the half the row named and a second wall was behind it. Re-measured at wolf-book#63 (0.2.17 / 0.1.40) and at wolf-book#64 (0.2.18 / 0.1.41): both halves hold in the same words, the compiler's at the same span (@1926..1929); 0.2.18's pool-handle revival (eg01b) is about moves, not `Eq`. Re-measured at wolf-book#65 (0.2.19 / 0.1.42, and 0.2.18 / 0.1.41 the same hour): both halves identical, same span; 0.2.19's element claims (EG2) and header reads touch neither `Eq` nor map keys. Re-measured at wolf-book#70 against wolf 0.2.21 / lupin 0.1.44 and 0.2.19 / 0.1.42 the same hour (release archives by digest, wolf-book#70's `probes-control.txt` and probes-subject.txt): identical on both pairs, word for word, same span."
 owner = "wolf-book#60 (both halves, with the measurement)"
 
 
 
 
-# Removed at the bs09 pin bump, all three as reported FLIPs: `ch18/ex18-3`,
+# Removed at the chapters 22–25 pass's pin bump, all three as reported FLIPs: `ch18/ex18-3`,
 # `ch18/ex18-5` and `ch18/ex18-11`. The comptime fold now reaches a
 # running program — the compiler publishes the fold table to both of its
 # own lanes and `wolf run` prints the folded value — so the blocker
