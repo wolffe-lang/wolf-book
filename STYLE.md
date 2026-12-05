@@ -1,6 +1,6 @@
 # STYLE.md — mechanics
 
-The mechanics deliverable of bs00 (contract target 4). Voice and
+The mechanics deliverable of the scaffolding sprint (contract target 4). Voice and
 register live in `principles/TONE.md`; the visual system lives in
 `principles/DESIGN.md`. Where this file overlaps either, they win and
 the overlap here is a pointer, not a second rule.
@@ -31,7 +31,7 @@ the overlap here is a pointer, not a second rule.
   `wolf-run(…)` — and then owes the reader a per-machine note in the
   prose and the chapter's ledger a row with an owner.
   `principles/TWO-MACHINES.md` owns the rule, including the trap half
-  (both machines name the kind; D60 rules the exit status per-machine)
+  (both machines name the kind; the language rules the exit status per-machine)
   and the FLIP that retires a one-machine fence.
 - **Where the spec leaves the number open, the fence does too.**
   `wolf,run(exit=nonzero)` claims both machines run the program and

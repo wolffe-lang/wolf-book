@@ -1,7 +1,7 @@
 # PRINT.md — the print pipeline decision
 
-**Decision: typst** (bs00 target 6; re-affirmed by DESIGN.md §4, which
-names the render targets). Recorded so bs11 inherits a decision, not a
+**Decision: typst** (the scaffolding sprint's target 6; re-affirmed by DESIGN.md §4, which
+names the render targets). Recorded so the editorial pass inherits a decision, not a
 debate.
 
 ## Rationale
@@ -21,10 +21,10 @@ debate.
 ## Risk accepted, and the fallback path
 
 Typst's ecosystem is younger than LaTeX's. Mitigation, unchanged from
-the bs00 contract: the print artifact is generated from the same
+the scaffolding sprint's contract: the print artifact is generated from the same
 markdown via a converter in `xtask` (`cargo xtask render pdf` emits
 `wolf-book.typ`, then runs `typst compile`). The markdown stays
-canonical, so falling back to LaTeX in bs11 is a converter swap, not a
+canonical, so falling back to LaTeX in the editorial pass is a converter swap, not a
 rewrite.
 
 ## Toolchain availability
