@@ -200,7 +200,7 @@ book/back/appendix-e.md 0.2.12 1 audited-at-wolf=0.2.42
 # and 0.2.12, the four 0.1.36s, §5.1's 0.1.37, §9.2's 0.2.22 and 0.1.46,
 # §32.2's 0.2.22) date a change and stay true: neither release touches
 # `wolf_fmt`, `par`, list literals, the accept loop, the E1302 line or
-# the private `*T` rule (s213's raw-element field store and qualified
+# the private `*T` rule (the compiler's raw-element field store and qualified
 # module items widen what compiles; neither moves a dated sentence).
 # §1.2's and the colophon's pair sentences CHANGE SHAPE: the compiler's
 # half is exact (it names 0.1.49), and the interpreter's half is still
