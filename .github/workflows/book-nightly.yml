@@ -1,4 +1,4 @@
-# Nightly drift watch (bs00 contract, target 2): build the samples
+# Nightly drift watch (the scaffolding sprint's contract, target 2): build the samples
 # against wolf-lang MAIN — report-only — so toolchain drift is visible
 # before the next deliberate pin bump. A red nightly is information,
 # not a gate; the job says SKIP/DRIFT loudly instead of failing the

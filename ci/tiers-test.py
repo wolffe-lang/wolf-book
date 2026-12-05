@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""ci/tiers-test.py — the planner's own proof (tl28; wolf-lang's
-ci/tiers-test.py, tl21, cut to wolf-book). python3, git and bash only.
+"""ci/tiers-test.py — the planner's own proof (wolf-book#86; wolf-lang's
+ci/tiers-test.py, wolf-lang#754, cut to wolf-book). python3, git and bash only.
 
     ci/tiers-test.py
 
   T1  the tiers by event: the nightly and a dispatch with tier all are
       all, every job on every leg; a trunk push, a dispatch (tier full, or
       no tier) and the `full-matrix` label are full, every job on the
-      merge's legs (tl30); another label's `labeled` event is a noop; a
+      merge's legs; another label's `labeled` event is a noop; a
       dispatch's tier must be full, all or pr.
   T2  the pull-request tiers by path: each path names the jobs THIS
       repository's block below says, on the pull request's hosts; prose
@@ -23,8 +23,8 @@ ci/tiers-test.py, tl21, cut to wolf-book). python3, git and bash only.
       cancel-in-progress is for pull requests only and every other run has a
       concurrency group of its own run id; the trunk push (and no other
       branch's), the nightly, the label and the dispatch's `tier` input are
-      there; the all tier's legs are the ones the jobs ran on before tl28,
-      the full tier's are those but the ones tl30 moved to the nightly,
+      there; the all tier's legs are the ones the jobs ran on before wolf-book#86,
+      the full tier's are those but the ones wolf-book#88 moved to the nightly,
       and the full tier keeps a macOS leg (the smoke).
   T5  the tripwire: no line of this repository's code that reads a file
       names a path the planner calls prose (THIS repository's block). The
@@ -32,7 +32,7 @@ ci/tiers-test.py, tl21, cut to wolf-book). python3, git and bash only.
       failure: a tracked path no rule names; its pull request runs full.)
   T6  the verdict: green for an all, a full, a pr and a noop run; red for
       an all run on the merge's legs, a full run on every leg (the merge
-      before tl30), a chosen
+      before wolf-book#88), a chosen
       job failed, skipped or cancelled, a job that ran unasked, a failed
       plan, a plan with no tier, a full run that chose less, a full run on
       the pull request's hosts, and green when GitHub drops an output that
@@ -78,12 +78,12 @@ WORKFLOW_JOBS = ["plan", "test", "samples", "render", "contents", "tier", "night
 FULL_JOBS = ["test", "samples", "render", "contents"]
 PUSH_BRANCHES = "trunk"
 OTHER_HOST_JOBS = ()
-# The hosts before tl28 (.github/workflows/book.yml at trunk e9862f6).
+# The hosts before wolf-book#86 (.github/workflows/book.yml at trunk e9862f6).
 _H = [{"os": "ubuntu-24.04"}, {"os": "macos-latest"}, {"os": "windows-latest"}]
 BEFORE_HOSTS = {"matrix_test": _H, "matrix_samples": _H}
 ALL_HOSTS = BEFORE_HOSTS
 PR_HOSTS = {"matrix_test": _H[:1], "matrix_samples": _H[:1]}
-# The merge's legs (tl30, the macOS cap): the macOS samples are the
+# The merge's legs (wolf-book#88, the macOS cap): the macOS samples are the
 # nightly's and a toolchain release's; the rig's tests on macOS the smoke.
 MERGE_HOSTS = {"matrix_test": _H, "matrix_samples": [_H[0], _H[2]]}
 MOVED = {"matrix_test": [], "matrix_samples": [_H[1]]}
@@ -103,8 +103,8 @@ PR_PATHS = [(p, EVERY_JOB) for p in [
     ("theme/css/print.css", ["test", "render", "contents"]), ("theme/wolf-boot.js", ["test", "render", "contents"]),
     ("print/fonts/x.ttf", ["test", "render"]), ("PRINT.md", ["test", "render"]),
     ("tests/contents/contents.mjs", ["render", "contents"]), ("tests/contents/package.json", ["render", "contents"])]
-PROSE_PATHS = ["docs/audit/bs69-prediction.md", "CHANGELOG.md", "docs/errata-policy.md", "docs/review-checklist.md",
-               "docs/audit/bs69-evidence/draft/jobs.lu"]
+PROSE_PATHS = ["docs/audit/prediction.md", "CHANGELOG.md", "docs/errata-policy.md", "docs/review-checklist.md",
+               "docs/audit/evidence/draft/jobs.lu"]
 PR_UNIONS = [(["samples/contrast/count.c", "theme/css/print.css"], EVERY_JOB),
              (["print/fonts/x.ttf", "tests/contents/serve.mjs"], ["test", "render", "contents"])]
 READS = re.compile(r"read_to_string|read_dir|File::open|fs::read\b|\.join\(|Path::new|PathBuf::from|is_file|is_dir|"
@@ -135,7 +135,7 @@ def extra_checks(say, plan, expect, blocks, wf):
     expect("T2 the contents gate alone brings the render it needs", plan(["tests/contents/contents.mjs"], **pr), "pr", ["render", "contents"])
     say("        engine: [chromium, firefox, webkit]\n" in blocks["contents"], "T4 the contents gate keeps its three engines in every tier")
     say("  repository_dispatch:\n    types: [toolchain-release]\n" in wf, "T4 a toolchain release still runs the book (all)")
-    expect("T1 a toolchain release, every job on every leg (tl30)", plan(event="repository_dispatch"), "all", FULL_JOBS)
+    expect("T1 a toolchain release, every job on every leg (wolf-book#88)", plan(event="repository_dispatch"), "all", FULL_JOBS)
 # --- end of this repository's ------------------------------------------------------
 WORKFLOW = os.path.join(ROOT, ".github", "workflows", WORKFLOW_FILE)
 NIGHTLY = NIGHTLY or ("all", FULL_JOBS)
@@ -262,7 +262,7 @@ first, last = FULL_JOBS[0], FULL_JOBS[-1]
 vexpect("a green full run", run_of("full", FULL_JOBS), 0)
 vexpect("a green all run", run_of("all", FULL_JOBS), 0)
 if MERGE_HOSTS != ALL_HOSTS:
-    vexpect("a full run on every leg (the merge before tl30)", run_of("full", FULL_JOBS, hosts=ALL_HOSTS), 1)
+    vexpect("a full run on every leg (the merge before wolf-book#88)", run_of("full", FULL_JOBS, hosts=ALL_HOSTS), 1)
     vexpect("an all run on the merge's legs", run_of("all", FULL_JOBS, hosts=MERGE_HOSTS), 1)
 vexpect("an all run that chose less than every job", run_of("all", FULL_JOBS[:-1]), 1)
 vexpect("a green pr run", run_of("pr", in_order(code_jobs)), 0)
@@ -346,14 +346,14 @@ say(re.search(r"^  schedule:\n(\s+#.*\n)*\s+- cron: ", wf, re.M) is not None, "T
 say("    types: [opened, synchronize, reopened, labeled]\n" in wf, "T4 adding a label starts a run")
 say(re.search(r"^  workflow_dispatch:\n    inputs:\n(?:      [a-z_]+:\n(?:        .*\n)+)*      tier:\n", wf, re.M) is not None
     and "        options: [full, all, pr]\n" in wf, "T4 a dispatch takes the tier input, full, all or pr")
-say(plan(event="schedule")["matrix"] == ALL_HOSTS, "T4 the all tier's (the nightly's) legs are the ones before tl28: %s" % json.dumps(BEFORE_HOSTS))
+say(plan(event="schedule")["matrix"] == ALL_HOSTS, "T4 the all tier's (the nightly's) legs are the ones before wolf-book#86: %s" % json.dumps(BEFORE_HOSTS))
 say(all(e in ALL_HOSTS.get(k, []) for k, v in BEFORE_HOSTS.items() for e in v) and
     all(len(ALL_HOSTS[k]) == len(v) for k, v in BEFORE_HOSTS.items()), "T4 no host left the all tier (the nightly's)")
 say(plan(event="push")["matrix"] == MERGE_HOSTS, "T4 the full tier (the merge, a trunk push) runs the merge's legs: %s" % json.dumps(MERGE_HOSTS))
 left = {k: [l for l in v if l not in MERGE_HOSTS.get(k, [])] for k, v in ALL_HOSTS.items()}
 say(left == MOVED and all(l in ALL_HOSTS[k] for k, v in MERGE_HOSTS.items() for l in v),
-    "T4 what the merge leaves is exactly tl30's move, and every leg of it runs in the nightly: %s" % json.dumps({k: v for k, v in left.items() if v}))
-say(any(l.get("os") == "macos-latest" for v in MERGE_HOSTS.values() for l in v), "T4 the merge keeps a macOS smoke (tl30)")
+    "T4 what the merge leaves is exactly wolf-book#88's move, and every leg of it runs in the nightly: %s" % json.dumps({k: v for k, v in left.items() if v}))
+say(any(l.get("os") == "macos-latest" for v in MERGE_HOSTS.values() for l in v), "T4 the merge keeps a macOS smoke (wolf-book#88)")
 
 # --- T7 the change read from git ----------------------------------------------------
 def g_(repo, *args):

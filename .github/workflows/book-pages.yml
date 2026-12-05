@@ -1,7 +1,7 @@
 # GitHub Pages is NOT the book's home. The book lives at
-# https://lupp.us/book/ (nginx on almanta, deployed from wolf-web).
+# https://lupp.us/book/ (nginx on the web host, deployed from wolf-web).
 #
-# Until bs55 this workflow published a full copy of the web edition at
+# Until wolf-book#65 this workflow published a full copy of the web edition at
 # https://wolffe-lang.github.io/wolf-book/ and called it production. It
 # was never what readers saw: Pages sends none of lupp.us's headers, and
 # under lupp.us's `script-src 'self'` the theme's inline scripts never
