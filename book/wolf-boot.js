@@ -1,4 +1,4 @@
-// The Wolf Book — first-paint state (bs55). Loaded synchronously from
+// The Wolf Book — first-paint state. Loaded synchronously from
 // the top of <body>, right after the sidebar's checkbox and before the
 // sidebar itself, so everything here happens before anything is drawn.
 //
