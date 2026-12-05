@@ -1,10 +1,10 @@
-// The Wolf Book — page behavior (bs00). Deliberately small: keyboard
+// The Wolf Book — page behavior. Deliberately small: keyboard
 // prev/next, sidebar state persistence, and the section rail (the
 // Part → chapter → section level of DESIGN.md §3). No themes, no
 // clipboard, no playground, no telemetry.
 "use strict";
 
-// The first-paint state is wolf-boot.js's (bs55); this keeps the class,
+// The first-paint state is wolf-boot.js's; this keeps the class,
 // the ARIA attributes and the links' tab order in step with the checkbox
 // from then on. The ARIA half was an inline script the site's CSP never
 // ran, so assistive tech was told nothing on lupp.us.

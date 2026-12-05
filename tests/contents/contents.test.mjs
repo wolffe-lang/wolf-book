@@ -1,5 +1,5 @@
 // Unit tests for the contents gate's two judges and its server
-// (bs55). `node --test` runs them; no browser is needed.
+//. `node --test` runs them; no browser is needed.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -54,7 +54,7 @@ test("a revalidated landing (304) is a landing, judged by its title and number (
 });
 
 function tree() {
-    const d = fs.mkdtempSync(path.join(os.tmpdir(), "bs55-serve-"));
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), "wb-serve-"));
     fs.mkdirSync(path.join(d, "front"));
     fs.writeFileSync(path.join(d, "index.html"), "<h1>index</h1>");
     fs.writeFileSync(path.join(d, "ch07.html"), "<h1>7. Who owns this?</h1>");

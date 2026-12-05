@@ -66,10 +66,10 @@ struct Outcome {
     /// `samples-os.toml` is compared against.
     stderr: String,
     /// That process's stdout, verbatim. A refusal that reaches the
-    /// program as a D30 ROW rather than as a driver message arrives
+    /// program as a ROW rather than as a driver message arrives
     /// here — `main` propagating one prints `error: <tag>` on stdout
     /// and exits 1 — so a `samples-os.toml` row can pin the words of a
-    /// host refusal that never touches stderr (bs30, chapter 33's
+    /// host refusal that never touches stderr (wolf-book#8, chapter 33's
     /// inherit set on windows).
     stdout: String,
     /// Rendered diagnostic text (fail samples), for snapshots and
@@ -139,7 +139,7 @@ pub fn locate_tools(root: &Path) -> Result<Tools> {
         .or_else(|| sibling("wolf-interp", "target/release", "lupin"))
         .filter(|p| p.is_file());
     // EXERCISES.md §5 pins "the wolf-lang debug build": conformance
-    // diagnostics live on trunk's debug profile until s31's driver ships.
+    // diagnostics live on trunk's debug profile until the driver ships.
     let wolf = from_env("WOLF")
         .or_else(|| sibling("wolf-lang", "target/debug", "wolf"))
         .filter(|p| p.is_file());
@@ -493,7 +493,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<()> {
                 ));
             }
         }
-        // wolf-book#29, bs41: the declined ledger, both ways. A corpus
+        // wolf-book#29, wolf-book#36: the declined ledger, both ways. A corpus
         // block nothing replays and no row explains is a hole; a row
         // whose block replays now is stale. The existence sweep is the
         // same discipline as the one above, and runs on EVERY lane so a
@@ -623,8 +623,8 @@ pub fn run(root: &Path, args: &[String]) -> Result<()> {
     }
     if repl_blocks > 0 {
         println!(
-            "samples: SKIP pending(is08): {repl_blocks} wolf-repl block(s) counted, \
-             not replayed — the REPL replay lane lands with wolf-interp is08"
+            "samples: SKIP pending(wolf-interp REPL replay): {repl_blocks} wolf-repl block(s) counted, \
+             not replayed — the REPL replay lane lands with the wolf-interp REPL replay"
         );
     }
     // wolf-book#21: the warning ledger. Asserted sets are gates; the
@@ -711,9 +711,9 @@ fn collect_corpus(root: &Path) -> Result<(Vec<Sample>, usize)> {
 /// the corpus existed, and the *output the pages paste* was compared
 /// against nothing. Exercise 22-13 rode a stale toolchain stamp and two
 /// wrong interface hashes through a green build at the v0.2.10 bump,
-/// found by a grep rather than by a gate; bs38 then found exercise
+/// found by a grep rather than by a gate; wolf-book#28 then found exercise
 /// 11-2's deadlock roster naming `task@219` where the interpreter says
-/// `task@677`, wrong since the file grew a header comment at bs31 and
+/// `task@677`, wrong since the file grew a header comment at wolf-book#10 and
 /// invisible for the same reason.
 ///
 /// The block is bound to the exercise DIRECTORY rather than to a
@@ -862,7 +862,7 @@ fn harvest_console(
 type DiagCheck = (PathBuf, String, String);
 
 /// What one pass over `book/**/*.md` yields: the executable samples, the
-/// count of REPL transcripts (counted, replayed at is08), the
+/// count of REPL transcripts (counted, replayed at the wolf-interp REPL replay), the
 /// `diagnostic,from(…)` cross-checks, the console blocks (replayed
 /// against the pinned tools), and the Part-1 lint's complaints.
 struct BookScan {
@@ -877,7 +877,7 @@ struct BookScan {
     lint_failures: Vec<String>,
 }
 
-/// The ownership vocabulary Part 1 does not teach (bs02 acceptance 4).
+/// The ownership vocabulary Part 1 does not teach (the chapters 3–6 pass's acceptance 4).
 /// A reader finishes Part 1 writing real single-threaded wolf without
 /// having met any of these; the extractor is what keeps that promise
 /// honest, because prose can drift and a sample cannot.
@@ -901,7 +901,7 @@ fn part1_files(root: &Path) -> Result<std::collections::BTreeSet<PathBuf>> {
 /// worth knowing about, since it is also what a human grepping for a
 /// codebase's move surface has to filter by hand.
 ///
-/// One deliberate exception (bs13): the write-marked receiver,
+/// One deliberate exception: the write-marked receiver,
 /// `(mut xs).push(…)`. Since the wolf-lang/wolf-interp pin at a900b8c /
 /// lupin 0.1.14, BOTH machines enforce X1's call-site mode on method
 /// receivers — the compiler statically (E0804) and the interpreter with
@@ -1044,8 +1044,8 @@ fn collect_book(root: &Path) -> Result<BookScan> {
                 for tok in ownership_annotations(&f.content) {
                     lint_failures.push(format!(
                         "{}:{}: Part-1 sample carries the ownership annotation `{tok}` — \
-                         Part 1 teaches none of `mut`/`take`/`region`/`shared` (bs02 \
-                         acceptance 4, narrowed at bs13: the write-marked receiver \
+                         Part 1 teaches none of `mut`/`take`/`region`/`shared` (the chapters 3–6 pass's \
+                         acceptance 4, narrowed at the a900b8c re-verify: the write-marked receiver \
                          `(mut xs).push(…)` is the one permitted form, because both \
                          machines enforce it at the pin); reshape the sample or move \
                          the material",
@@ -1086,7 +1086,7 @@ fn collect_book(root: &Path) -> Result<BookScan> {
             };
             last_program = Some(program.clone());
             // One directory per sample. Files in one directory are one
-            // module (D32), so two extracted blocks side by side collide
+            // module, so two extracted blocks side by side collide
             // on `main` the moment either declares a `struct` — which is
             // every chapter from Part 2 on. The selftest has always
             // isolated its cases for this reason; book blocks need the
@@ -1264,7 +1264,7 @@ impl Machine {
         }
     }
 
-    /// The status a trapping program carries out of this machine. D60
+    /// The status a trapping program carries out of this machine. The language
     /// rules the exit half of a trap per-machine and documents both:
     /// lupin exits 3, a compiled binary dies at 134. Appendix B prints
     /// the table. The trap KIND is the contract; this number is not.
@@ -1286,7 +1286,7 @@ struct MachineRun {
 
 impl MachineRun {
     /// Refusals and traps reach different streams on the two machines,
-    /// and a refusal that arrives as a D30 row reaches stdout. Both are
+    /// and a refusal that arrives as a row reaches stdout. Both are
     /// searched, always, so a moved stream cannot pass for silence.
     fn says(&self, needle: &str) -> bool {
         self.stderr.contains(needle) || self.stdout.contains(needle)
@@ -1304,7 +1304,7 @@ fn machine_run(m: Machine, tools: &Tools, s: &Sample) -> Result<MachineRun> {
 
 /// A machine the sample's verdict depends on. A program that never
 /// returns has not met its claim, so the timeout is reported as the
-/// failure it is rather than aborting the run: before bs31 only a
+/// failure it is rather than aborting the run: before wolf-book#10 only a
 /// declared `wolf-run(…)` sample could hang the compiler lane, and now
 /// every `run(…)` sample reaches it.
 fn machine_gate(m: Machine, tools: &Tools, s: &Sample) -> MachineRun {
@@ -1332,16 +1332,16 @@ fn machine_probe(m: Machine, tools: &Tools, s: &Sample) -> Option<MachineRun> {
 /// these programs are deadlock exercises whose compiled binaries never
 /// return by design, so a probe that RUNS them is a probe that parks.
 ///
-/// **The workaround this used to carry is retired (bs51).** From bs31
+/// **The workaround this used to carry is retired.** From wolf-book#10
 /// to the 0.2.15 pin the probe could not read the verdict, because the
 /// default lane stamped `unsupported` on a program it had lowered
 /// cleanly as well as on one it declined — the very row chapter 7's
-/// ledger carried as wolf-lang#150 since bs12 ("the compiler has
+/// ledger carried as wolf-lang#150 since the ledger sweep ("the compiler has
 /// exactly one reader-showable voice"). So it reconstructed the answer
 /// from two proxies: a `fail(` prefix, or the presence of
 /// `x-unsupported-construct`.
 ///
-/// s169's `[proto.record.pass]` ends that. A clean lowering on the
+/// wolf-lang#427's `[proto.record.pass]` ends that. A clean lowering on the
 /// default lane is `pass`, measured on both release archives with one
 /// `print` program: `"verdict":"pass"` at `"phase_reached":"wir"` on
 /// 0.2.16, `"verdict":"unsupported"` at the same phase on 0.2.15. The
@@ -1411,9 +1411,9 @@ fn refusal(r: &MachineRun) -> Option<String> {
     line("cannot compile this yet").or_else(|| line("unsupported:"))
 }
 
-/// `[conf.exit]`, and the prose grep it retires (bs51).
+/// `[conf.exit]`, and the prose grep it retires.
 ///
-/// From bs46 to the 0.2.15 pin this rig answered "did the program
+/// From wolf-book#51 to the 0.2.15 pin this rig answered "did the program
 /// actually RUN?" by grepping the driver's own closing line, *the
 /// package does not compile*. It had to: `wolf run` exited **1** when
 /// the package did not compile, which is the same 1 a program that ran
@@ -1423,14 +1423,14 @@ fn refusal(r: &MachineRun) -> Option<String> {
 /// `ch15/ex15-2`, green at wolf 0.2.12 while `wolf run` answered
 /// `E0402: link takes 1 argument, but this call passes 0`).
 ///
-/// s169 ruled it away and named this harness while doing it.
+/// wolf-lang#427 ruled it away and named this harness while doing it.
 /// `[conf.exit.static]` puts a rejection at **2**, `[conf.exit.refused]`
 /// a refusal at **4**, and `[conf.exit.collide]` gives the guarantee in
 /// the one direction a harness needs — "a rejection or a refusal NEVER
 /// exits 0 or 1 … a harness distinguishing outcomes by grepping a
 /// driver's prose is a harness owed this clause."
 ///
-/// Measured on both release archives at the bs51 bump, one rejected
+/// Measured on both release archives at the wolf-book#61 bump, one rejected
 /// program, one command: `wolf run` exits **2** at 0.2.16 and exited
 /// **1** at 0.2.15.
 ///
@@ -1615,7 +1615,7 @@ fn execute(tools: &Tools, s: &Sample) -> Result<Outcome> {
     match &s.check {
         // A `run(…)` fence is a claim about BOTH machines, and a
         // machine that refuses has not met it (TWO-MACHINES.md). Before
-        // bs31 this arm asked lupin alone, so a program the compiler
+        // wolf-book#10 this arm asked lupin alone, so a program the compiler
         // declined by conservatism was scored green and printed at a
         // reader as if `wolf run` served it.
         Check::Run { exit, stdout } => {
@@ -1715,7 +1715,7 @@ fn execute(tools: &Tools, s: &Sample) -> Result<Outcome> {
         }
         // `run(exit=trap(k))` is a `run(…)` fence and carries the same
         // claim: both machines fault, and both name the kind. The exit
-        // status is the one half that is per-machine — D60 rules it so,
+        // status is the one half that is per-machine — the language rules it so,
         // and Appendix B prints the table — hence `trap_exit()` rather
         // than one number.
         Check::Trap { kind } => {
@@ -2052,7 +2052,7 @@ enum SnapshotResult {
 enum DiagVerdict {
     /// The page shows the text the compiler printed.
     Matches,
-    /// The sample is a pending row (bs57): the compiler has not printed
+    /// The sample is a pending row: the compiler has not printed
     /// the diagnostic the page shows yet — or printed a refusal in its
     /// place — and the row's flip is what makes the comparison due.
     /// Reported by name, never skipped silently, like every other
@@ -2105,7 +2105,7 @@ fn check_snapshot(root: &Path, id: &str, diag: &str, bless: bool) -> Result<Snap
 
 /// Build the corpus-export tree wolf-lang's runner can consume
 /// (`samples/export/corpus/book/`): every corpus root and member
-/// verbatim (their headers are already s01-style), plus the extracted
+/// verbatim (their headers are already the style work), plus the extracted
 /// book samples with measured `phase:` headers. The CI job uploads
 /// this tree; the sync PR into wolf-lang `corpus/book/` consumes it.
 fn export_corpus(
@@ -2179,7 +2179,7 @@ fn export_corpus(
             None => text,
         };
         // The warning ledger travels with the sample: wolf-lang's
-        // runner reads the same key (`//! warns:`, s67) and holds the
+        // runner reads the same key (`//! warns:`, wolf-lang `5fb500e`) and holds the
         // file to it, so a book block that asserts a warning is
         // asserted there too rather than arriving as a file that must
         // run warning-clean.
@@ -2236,7 +2236,7 @@ fn selftest_nonzero_true(root: &Path, tools: &Tools, caught: &mut usize) -> Resu
     Ok(())
 }
 
-/// bs51's guard on the guard: the graduation probe, in BOTH
+/// wolf-book#61's guard on the guard: the graduation probe, in BOTH
 /// directions, because it is the one check whose failure mode is
 /// silence. `compiler_still_declines` now reads the record's verdict
 /// (`[proto.record.pass]`) where it used to reconstruct the answer
@@ -2305,7 +2305,7 @@ fn selftest_graduation_probe(root: &Path, tools: &Tools, caught: &mut usize) -> 
 
 /// The acceptance demonstration: a deliberately-broken sample must
 /// fail. Four breakages, one per checker lane, and the fourth is the
-/// bs31 rule — a `run(…)` fence on a program only one machine serves
+/// wolf-book#10 rule — a `run(…)` fence on a program only one machine serves
 /// is a broken sample, not a green one.
 fn selftest(root: &Path, tools: &Tools) -> Result<()> {
     let dir = root.join("samples/selftest");
@@ -2352,12 +2352,12 @@ fn selftest(root: &Path, tools: &Tools) -> Result<()> {
             },
         ),
         (
-            // bs46: the hole that ate four pin bumps. `wolf run` exits
+            // The hole that ate four pin bumps. `wolf run` exits
             // 1 when the PACKAGE DOES NOT COMPILE, which is the same 1
             // a program that ran and returned an error exits with, so a
             // `run(exit=1)` fence was satisfied by a program the
             // compiler never built. Two real samples were living on it
-            // (`book/ch15/s5`, `ch15/ex15-2`), green from bs31 to
+            // (`book/ch15/s5`, `ch15/ex15-2`), green from wolf-book#10 to
             // v0.2.12 while `wolf run` answered E0402 at them.
             "never-compiled.lu",
             "fn main() -> !int {\n    let x: int = \"not an int\"\n    Bad\n}\n",
@@ -2377,9 +2377,9 @@ fn selftest(root: &Path, tools: &Tools) -> Result<()> {
             Check::RunNonzero { stdout: None },
         ),
         (
-            // bs51's third plant, and the branch that did not exist
+            // wolf-book#61's third plant, and the branch that did not exist
             // before `[conf.exit]` did. A REFUSAL is 4, not 2, and 4 is
-            // nonzero: until s169 the compiler spelled both 1, and the
+            // nonzero: until wolf-lang#427 the compiler spelled both 1, and the
             // grep this rig used to tell them apart matched the
             // rejection's prose and never a refusal at all. So the
             // retired workaround had a hole exactly here.
@@ -2405,7 +2405,7 @@ fn selftest(root: &Path, tools: &Tools) -> Result<()> {
     let mut broken_caught = 0;
     for (name, source, check) in cases {
         // One directory per case: files in one directory are one module
-        // (D32), so co-located selftest programs would collide on `main`.
+        //, so co-located selftest programs would collide on `main`.
         let case_dir = dir.join(name.trim_end_matches(".lu"));
         std::fs::create_dir_all(&case_dir)?;
         std::fs::write(case_dir.join(name), source)?;
@@ -2593,7 +2593,7 @@ fn selftest_corpus_console(root: &Path, tools: &Tools, caught: &mut usize) -> Re
     Ok(())
 }
 
-/// bs57's two-sided plant for the book console lane. A block beside a
+/// wolf-book#69's two-sided plant for the book console lane. A block beside a
 /// program that is on `samples-pending.toml` prints the transcript a
 /// future pin produces, so the pinned tools cannot match it: it must be
 /// reported PENDING by name and never red. The same block beside the
@@ -2797,7 +2797,7 @@ mod tests {
         }
     }
 
-    // --- diagnostic,from(…) beside a pending row (bs57) -----------------
+    // --- diagnostic,from(…) beside a pending row -----------------
 
     #[test]
     fn a_pending_sample_s_diagnostic_block_is_reported_not_compared() {
@@ -2934,7 +2934,7 @@ mod tests {
 
     #[test]
     fn ownership_lint_allows_the_write_marked_receiver() {
-        // bs13: `(mut xs).push(…)` is mandatory on both machines at the
+        // `(mut xs).push(…)` is mandatory on both machines at the
         // pin (wolf E0804 statically, lupin trap(exclusivity) at run
         // time), so Part 1 carries exactly this form and no other.
         assert!(ownership_annotations("(mut names).push(\"ada\")\n").is_empty());

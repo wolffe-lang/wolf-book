@@ -1,4 +1,4 @@
-//! `samples-declined.toml` — the declined-transcript ledger (bs41).
+//! `samples-declined.toml` — the declined-transcript ledger.
 //!
 //! The third member of the family. `samples-pending.toml` answers "not
 //! yet, anywhere"; `samples-os.toml` answers "not here, and here is
@@ -15,7 +15,7 @@
 //!     claim by an author. "`lupin` names no solution in this exercise
 //!     directory" is what the rule noticed; it does not say that the
 //!     block is a REPL session, that the REPL replay lane is
-//!     `wolf-interp is08`, or that someone looked; and
+//!     `the wolf-interp REPL replay`, or that someone looked; and
 //!   * nothing was enforced in either direction. A block could join the
 //!     declined set — by an edit, a pin bump, a rule change — and the
 //!     only trace would be one more line in a log that already had
@@ -182,7 +182,7 @@ block = "principles/exercises/ch01/EXERCISES.md:18"
 class = "typed"
 needs = "an interactive session"
 filed = "wolf-book#29"
-retires = "wolf-interp is08"
+retires = "the wolf-interp REPL replay"
 "#;
 
     #[test]
