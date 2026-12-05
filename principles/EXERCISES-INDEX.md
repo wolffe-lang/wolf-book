@@ -3,11 +3,11 @@
 Ledger of every exercise in the corpus: 354 total. The rows, the
 type · checker column and the notes are hand-kept; the **tier column
 and the totals line are generated** by `cargo xtask tiers` from each
-exercise's `//! check:` head (ruling #40, wolf-book#43), and CI runs
+exercise's `//! check:` head (wolf-book#43), and CI runs
 `cargo xtask tiers --check`, so a hand-edited tier fails the build.
 Every other figure on this page is held to the table under it by
 `cargo xtask verify-docs` (wolf-book#40). The page said "generated"
-for eleven bumps before bs61 and nothing generated it; at bs61 168 of
+for eleven bumps before wolf-book#73 and nothing generated it; at wolf-book#73 168 of
 the 237 rows with a program said something other than what their
 heads ask. Sources:
 the exemplar batch in `principles/EXERCISES.md` §5 (26 exercises,
@@ -27,41 +27,41 @@ or a stem with no program yet — see `EXERCISES-PENDING.md` for each
 blocker and owner. `prose`: the solution is discussion, no program.
 A row with no program on disk (prose, the REPL rows, transcripts
 replayed against a fixture) keeps the tier written here; the generator
-says how many — 108 at bs61.
+says how many — 108 at wolf-book#73.
 
 Batches written and **not printed in their chapters**: ch17's 17-6, whose
-section is held for want of fault injection (TOC.md §Deltas, bs07);
+section is held for want of fault injection (TOC.md §Deltas, the chapters 14–17 pass);
 ch20's contracts nine (20-5 … 20-13, the old ch19 set renumbered at
-the bs18 re-draw), which wait for the verifying compiler while their
+the `0f153cd` re-draw), which wait for the verifying compiler while their
 chapter ships its printed four (the old ch20 bench-format eight are
 retired, two re-homed as 19-3 and 19-5 —
 EXERCISES-PENDING.md's re-draw note has the accounting); ch21's 21-4, 21-7 and 21-8, whose sections §21.3 and
 §21.5 are held while the rest of that chapter ships
 (`book/ch21.md`); ch23's 23-2, 23-3, 23-4 and 23-7, whose two sections
 are held (`book/ch23.md`); ch25's eight, unprinted although §25.3
-shipped at bs20, because every stem leans on a subject still held
+shipped at `e6b3dff`, because every stem leans on a subject still held
 (`book/ch25.md`; the masters' header has the accounting); ch07's 7-5,
 whose static verdict does not exist on
-either lane (`samples-pending.toml`); and ch05's 5-8, unprinted at bs11
+either lane (`samples-pending.toml`); and ch05's 5-8, unprinted at the editorial pass
 because its whole subject is the combinator chain, and a stem cannot
 carry a blocker note in a reader's text (TONE.md §Tense discipline).
 All of them stay in the corpus so the day their surface lands the stems
 and the sections arrive together. Two of them carry a `run` tier, not
-`pending`, since bs61: 17-6's `run(exit=0)` and 20-5's `fail(E0817)`
+`pending`, since wolf-book#73: 17-6's `run(exit=0)` and 20-5's `fail(E0817)`
 are met by CI today, so the column says so; what keeps each unprinted
 is its stem's subject, and EXERCISES-PENDING.md carries it. Two more are master-only by curation
-rather than blockage, from the bs21 ladder: 2-15 (entab — the printed
+rather than blockage, from the `530ea21` ladder: 2-15 (entab — the printed
 page carries detab, the master holds the mirror) and 3-13 (a
 `loop`/`break`-value drill beside §3.2's own example). **305 of the 354
 are printed**, and
 `cargo xtask verify-docs` fails the build if a printed stem has no
 published solution.
 
-ch18's 18-3, 18-5 and 18-11 are no longer pending. At the bs09 pin the
+ch18's 18-3, 18-5 and 18-11 are no longer pending. At the chapters 22–25 pass's pin the
 comptime fold reaches a running program, so all three are green samples —
 under the *compiler*, via the `wolf-run(…)` directive the runner grew for
 programs only one implementation executes. They are still not printed in
-chapter 18, which is bs08's chapter and not bs09's footprint; the three
+chapter 18, which is the chapters 18–21 pass's chapter and not the chapters 22–25 pass's footprint; the three
 stems are ready and the section that wants them needs one sentence added.
 Recorded here so the editing pass does not have to rediscover it.
 
@@ -70,7 +70,7 @@ which shipped with its chapter; ch29's batch lands with its chapter. Chapter 31 
 design*: it publishes milestone checkpoints, not exercises (EXERCISES.md
 §4). Chapter 32, the coda, carries no batch.
 
-One reading note for the two machine columns, since bs61 made them
+One reading note for the two machine columns, since wolf-book#73 made them
 mean different things on purpose. The checker tag beside the type
 (`fingers · lupin`) is the stem's: which machine its answer is written
 against and its transcripts show. The tier is the program's: which
@@ -82,16 +82,16 @@ reads `run (wolf)` even where its page prints lupin's refusal too: the
 console gate replays that transcript, but the head asks the compiler
 alone, and the column is the head's. Chapter 26's `count` is the
 mirror case: it prints compiled transcripts (the interpreter's missing
-filesystem until lupin 0.1.36; since bs49 a choice the chapter makes),
+filesystem until lupin 0.1.36; since wolf-book#54 a choice the chapter makes),
 so several of its stems are tagged `· wolf` while the distilled
 solution program on disk is a `run(…)` file both machines execute.
 
 Tier totals: 32 run (lupin) · 9 run (lupin REPL) · 43 run (wolf) · 181 run (wolf + lupin) · 83 prose · 6 pending. That is 354.
 (The totals and the tables were recounted mechanically against the
-masters at bs21 — the previous header said 276/231 while the tables
+masters at `530ea21` — the previous header said 276/231 while the tables
 had drifted from the marker count, ch05's 5-9 and 5-10 among the
 missing rows. It happened again, and this time a gate caught it rather
-than a reader: at bs45 the header said 331, the totals line 327 and the
+than a reader: at wolf-book#46 the header said 331, the totals line 327 and the
 table held 334 rows, while the masters defined 341. Two different
 sevens had been read as one. Chapter 33 shipped seven exercises in
 `673183b` and no section was ever added here for them, which is the gap
@@ -100,7 +100,7 @@ between 334 and 341; separately the totals line was re-based at
 afterwards, which is the gap between 327 and 334. The header tracked
 the table until `0e17afa` and has been exactly three behind since
 `510aa70` added three rows without moving it.)
-Five of the 41 `run (wolf)` are the `wolf-run(…)` lane the bs09 bump
+Five of the 41 `run (wolf)` are the `wolf-run(…)` lane the chapters 22–25 pass's bump
 added — 18-3, 18-5, 18-11, 18-15 and 22-7, each holding a `comptime fn` that the
 reference interpreter declines by design. Twenty-eight are `fail(…)`
 files, the compiler's static verdict. The other eight have no `.lu`
@@ -117,14 +117,14 @@ Four stems are printed under a section other than the one this index
 assigns them, each deliberately: 13-2 (printed in §13.2, where the race
 it feeds lives), 18-6 (printed in §18.4), 18-15 (a chapter-batch stem printed at
 §18.4's end), and 23-6 (printed in §23.1). Two more
-was printed in another *chapter* until bs52 and is not now: chapter
+was printed in another *chapter* until wolf-book#62 and is not now: chapter
 4's 4-3 and 4-4 ended §7.4 and §7.5, because the call-site `mut` they
 need is taught there. 4-3 is chapter 7's 7-6, and 4-4 is retired into
 7-9, which asked the same question with its signatures given; neither
 number is reused (EXERCISES.md §1). 24-8 is a chapter-batch stem printed inside §24.3,
 ahead of 24-7; the batch is the chapter's last two either way.
 
-## ch01 — 11 exercises
+## 11 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -140,7 +140,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | §1.5 — What `run` was doing for you | 1-10 | comprehension · lupin | run (wolf + lupin) |
 | §1.1 — A program worth keeping | 1-11 | fingers · lupin | run (wolf + lupin) |
 
-## ch02 — 15 exercises
+## 15 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -160,7 +160,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | §2.4 — Iterating meaning | 2-14 | fingers · lupin | run (wolf + lupin) |
 | §2.4 — Iterating meaning (master only, not printed) | 2-15 | extension · lupin | run (wolf + lupin) |
 
-## ch03 — 17 exercises
+## 17 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -182,7 +182,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | §3.5 — Enums | 3-16 | extension (break-it-on-purpose) · wolf | run (wolf + lupin) |
 | §3.5 — Enums | 3-17 | comprehension · lupin | run (wolf + lupin) |
 
-## ch04 — 9 exercises
+## 9 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -196,7 +196,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | Chapter batch | 4-8 | fingers · lupin | run (wolf + lupin) |
 | Chapter batch | 4-11 | extension · lupin | run (wolf + lupin) |
 
-## ch05 — 16 exercises
+## 16 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -217,7 +217,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | Chapter batch | 5-13 | extension · lupin | run (wolf + lupin) |
 | Chapter batch | 5-15 | extension · lupin | run (wolf + lupin) |
 
-## ch06 — 15 exercises
+## 15 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -237,7 +237,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | Chapter batch | 6-12 | extension · lupin | run (wolf + lupin) |
 | Chapter batch | 6-13 | extension · lupin | run (wolf + lupin) |
 
-## ch07 — 23 exercises
+## 23 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -265,7 +265,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | Chapter batch | 7-22 | extension · wolf + lupin | run (wolf + lupin) |
 | Chapter batch | 7-23 | comprehension + spelunking · wolf + lupin | run (wolf + lupin) |
 
-## ch08 — 19 exercises
+## 19 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -289,7 +289,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | §8.9 — The ledger, and a budget on it | 8-18 | fingers · lupin | run (wolf + lupin) |
 | §8.9 — The ledger, and a budget on it | 8-19 | extension · lupin | run (wolf + lupin) |
 
-## ch09 — 15 exercises
+## 15 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -309,7 +309,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | Chapter batch | 9-14 | comprehension · lupin | run (lupin) |
 | Chapter batch | 9-15 | fingers · lupin | run (lupin) |
 
-## ch10 — 10 exercises
+## 10 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -324,7 +324,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | Chapter batch | 10-9 | extension · lupin | run (wolf + lupin) |
 | Chapter batch | 10-10 | design | prose |
 
-## ch11 — 8 exercises
+## 8 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -337,7 +337,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | §11.3 — The structured dump | 11-7 | comprehension · lupin REPL | run (lupin REPL) |
 | Chapter batch | 11-8 | design | prose |
 
-## ch12 — 11 exercises
+## 11 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -353,7 +353,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | §12.3 — When channels are the wrong queue | 12-10 | extension · lupin | run (wolf + lupin) |
 | §12.3 — When channels are the wrong queue | 12-11 | extension · wolf + lupin | run (wolf + lupin) |
 
-## ch13 — 11 exercises
+## 11 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -369,7 +369,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | Chapter batch | 13-10 | comprehension + extension · lupin | run (wolf + lupin) |
 | Chapter batch | 13-11 | extension · lupin | run (wolf + lupin) |
 
-## ch14 — 10 exercises
+## 10 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -384,7 +384,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | Chapter batch | 14-9 | comprehension + schedule play · lupin | run (wolf + lupin) |
 | Chapter batch | 14-10 | extension · lupin | run (wolf + lupin) |
 
-## ch15 — 9 exercises
+## 9 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -398,7 +398,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | §15.3 — The root supervisor | 15-8 | spelunking · corpus | prose |
 | Chapter batch | 15-9 | design | prose |
 
-## ch16 — 10 exercises
+## 10 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -413,7 +413,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | Chapter batch | 16-9 | comprehension · wolf + lupin | run (wolf) |
 | Chapter batch | 16-10 | extension · lupin | run (wolf + lupin) |
 
-## ch17 — 9 exercises
+## 9 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -427,7 +427,7 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | §17.3 — Scope honesty (what exploration cannot see) | 17-8 | design | prose |
 | Chapter batch | 17-9 | extension (break-it-on-purpose) · lupin | run (lupin) |
 
-## ch18 — 15 exercises
+## 15 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -447,9 +447,9 @@ ahead of 24-7; the batch is the chapter's last two either way.
 | §18.3 — Where comptime already touched your code | 18-14 | comprehension · wolf | run (wolf) |
 | Chapter batch (printed in §18.4) | 18-15 | extension · wolf | run (wolf) |
 
-## ch19 — 5 exercises
+## 5 exercises
 
-*(the bs18 set; the chapter is Reading the release tier since the
+*(the `0f153cd` set; the chapter is Reading the release tier since the
 re-draw. 19-1's solution transcript also builds and runs the release
 binary; the tier names the directive's executor.)*
 
@@ -461,9 +461,9 @@ binary; the tier names the directive's executor.)*
 | §19.3 — Reading a loss | 19-4 | comprehension · prose | prose |
 | Chapter batch | 19-5 | design | prose |
 
-## ch20 — 13 exercises
+## 13 exercises
 
-*(the bs18 printed four, then the contracts corpus — the old ch19
+*(the `0f153cd` printed four, then the contracts corpus — the old ch19
 nine, renumbered +4 with their subject at the re-draw — unprinted
 until the verifying compiler lands.)*
 
@@ -483,7 +483,7 @@ until the verifying compiler lands.)*
 | Contracts corpus (unprinted) | 20-12 | design | prose |
 | Contracts corpus (unprinted) | 20-13 | extension · lupin | run (wolf + lupin) |
 
-## ch21 — 9 exercises
+## 9 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -497,7 +497,7 @@ until the verifying compiler lands.)*
 | Chapter batch | 21-8 | comprehension · pending | pending |
 | Chapter batch | 21-9 | comprehension · prose | prose |
 
-## ch22 — 14 exercises
+## 14 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -516,7 +516,7 @@ until the verifying compiler lands.)*
 | Chapter batch | 22-10 | extension · lupin | run (wolf + lupin) |
 | Chapter batch | 22-14 | design | prose |
 
-## ch23 — 8 exercises
+## 8 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -529,7 +529,7 @@ until the verifying compiler lands.)*
 | §23.4 (held, not printed) — Script mode, demystified | 23-7 | comprehension · pending | pending |
 | Chapter batch | 23-8 | design | prose |
 
-## ch24 — 8 exercises
+## 8 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -542,9 +542,9 @@ until the verifying compiler lands.)*
 | §24.4 — What the covenant costs | 24-7 | design | prose |
 | Chapter batch | 24-8 | comprehension · prose | prose |
 
-## ch25 — 8 exercises
+## 8 exercises
 
-*§25.3 shipped at bs20; none of these eight is printed — each leans on
+*§25.3 shipped at `e6b3dff`; none of these eight is printed — each leans on
 a held subject (the masters' header has the accounting).*
 
 | section | exercise | type · checker | tier |
@@ -558,7 +558,7 @@ a held subject (the masters' header has the accounting).*
 | §25.3 — Publishing | 25-7 | comprehension · prose | prose |
 | Chapter batch | 25-8 | design | prose |
 
-## ch26 — 6 exercises
+## 6 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -569,7 +569,7 @@ a held subject (the masters' header has the accounting).*
 | §26.5 — Where wolf is not shorter | 26-5 | spelunking · wolf | prose |
 | §26.5 — Where wolf is not shorter | 26-6 | design | prose |
 
-## ch27 — 8 exercises
+## 8 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -582,7 +582,7 @@ a held subject (the masters' header has the accounting).*
 | Chapter batch | 27-7 | design | prose |
 | Chapter batch | 27-8 | design | prose |
 
-## ch28 — 7 exercises
+## 7 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -594,7 +594,7 @@ a held subject (the masters' header has the accounting).*
 | Chapter batch | 28-6 | extension · lupin | run (wolf + lupin) |
 | Chapter batch | 28-7 | design | prose |
 
-## ch30 — 7 exercises
+## 7 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -620,7 +620,7 @@ between runs cannot be a CI sample, so the solution page carries the
 twenty-run measurement instead. Both reasons are stated on the solution
 pages rather than only here.
 
-## ch33 — 7 exercises
+## 7 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -638,7 +638,7 @@ was missed: it sorts after ch30 and before the appendix, where nothing
 walking the chapters in order passes it. All seven stems are printed in
 `book/ch33.md` and five carry programs; 33-5 and 33-6 are prose.
 
-## ch34 — 7 exercises
+## 7 exercises
 
 | section | exercise | type · checker | tier |
 |---|---|---|---|
@@ -651,7 +651,7 @@ walking the chapters in order passes it. All seven stems are printed in
 | Chapter batch | 34-7 | extension · wolf | run (wolf) |
 
 Chapter 34 took the next free number after chapter 33, by the same rule
-(TOC.md §Deltas, bs67). All seven stems are printed in `book/ch34.md`;
+(TOC.md §Deltas, wolf-book#81). All seven stems are printed in `book/ch34.md`;
 34-1 and 34-7 carry programs, and both are `wolf-run(…)`: they import
 `std.signal`, which the interpreter unpacked from its own archive does
 not have.

@@ -2,7 +2,7 @@
 
 Commands run from this directory; outputs are pasted from real runs.
 lupin is the interpreter `wolf-toolchain.toml` pins; proc programs are `unsupported`
-under the compiler's `conform-run` until s34.
+under the compiler's `conform-run` until wolf-lang `b918bad`.
 
 ## §15.1 — Two primitives
 

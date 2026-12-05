@@ -1,4 +1,4 @@
-//! The dialect taxonomy — the ONE source (rp03). The Notation page
+//! The dialect taxonomy — the ONE source. The Notation page
 //! teaches these seven kinds of code block; this table is what the
 //! teaching binds to. The web preprocessor classes and labels fences
 //! from it, `generate_css()` styles those classes from it, and the
@@ -156,7 +156,7 @@ fn check_suffix(check: &Check) -> Option<String> {
 pub fn dialect_css() -> String {
     use std::fmt::Write as _;
     let mut css = String::from(
-        "\n/* The dialect frame (rp03): label + left accent + ground tint,\n\
+        "\n/* The dialect frame: label + left accent + ground tint,\n\
          \x20  generated from the taxonomy in xtask/src/dialects.rs — the\n\
          \x20  same table the typst PDF blocks come from. */\n\
          pre[data-dialect]::before {\n\
@@ -188,7 +188,7 @@ pub fn dialect_css() -> String {
 pub fn typst_defs() -> String {
     use std::fmt::Write as _;
     let mut out = String::from(
-        "// The dialect frame (rp03), generated from xtask/src/dialects.rs —\n\
+        "// The dialect frame, generated from xtask/src/dialects.rs —\n\
          // the same taxonomy the web classes and highlight.css come from.\n\
          #let dialect(dtag, accent, tint, dash, body) = block(\n\
          \x20 fill: tint,\n\

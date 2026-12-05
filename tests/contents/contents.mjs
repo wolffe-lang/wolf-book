@@ -1,4 +1,4 @@
-// The contents gate (bs55). From every page of the web edition, click
+// The contents gate. From every page of the web edition, click
 // every sidebar entry, and hold each click to three things: the landing
 // response is HTTP 200 (or 304, a page the browser already held and the
 // server confirmed — lupp.us serves the book `no-cache`, and Firefox and
@@ -18,7 +18,7 @@
 //
 //   node contents.mjs --root ../../target/render/web
 //   node contents.mjs --base https://lupp.us/book/ --engines webkit
-//   node contents.mjs --retry --base https://lupp.us/book/   (the maintainer's report)
+//   node contents.mjs --retry --base https://lupp.us/book/   (the author's report)
 //
 // Options: --engines a,b  --viewports phone,desktop  --workers N
 //          --json FILE (the full record)  --log FILE (the retry's lines)
@@ -329,7 +329,7 @@ async function gateOne(browser, base, vpName, opt) {
     return r;
 }
 
-/// The maintainer's report, retried: from ch07, every entry, with and
+/// The author's report, retried: from ch07, every entry, with and
 /// without the sidebar toggled; then one more click (entry "1.") from
 /// wherever the first landed — the second hop is where a relative link
 /// written for one directory is read in another.

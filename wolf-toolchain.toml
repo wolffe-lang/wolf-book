@@ -1,10 +1,10 @@
-# The pinned toolchain the book is true for (bs00 contract, target 2).
+# The pinned toolchain the book is true for (the scaffolding sprint's contract, target 2).
 # Bumps are deliberate, in their own commit, CI-green — same policy as
-# wolf-lang s00's rust-toolchain. The colophon repeats these values; the
+# wolf-lang's rust-toolchain. The colophon repeats these values; the
 # doc-truth CI job compares them.
 
 [wolf]
-# wolf-lang at the v0.2.10 release tag (`662b14c`). D57 (r03): a build
+# wolf-lang at the v0.2.10 release tag (`662b14c`). A version names a release: a build
 # made exactly at its own release tag prints the bare version with a pin
 # clause, and every other build prints `+dev.<commit>` and claims
 # nothing. This one is the FIRST kind:
@@ -23,7 +23,7 @@
 # `lupin-pin = 4c60946`.
 #
 # THE PIN CLAUSE IS SEVEN CHARACTERS BY DECISION NOW, and this file is
-# where that decision was bought. bs36 recorded `+dev.e0ce018` locally,
+# where that decision was bought. wolf-book#22 recorded `+dev.e0ce018` locally,
 # went green on every gate, and CI failed both `--version` blocks by one
 # character on two hosts: `git rev-parse --short` takes its width from
 # the clone's object count, so a long-lived checkout said seven and a
@@ -36,7 +36,7 @@
 # coin flip on how many objects a runner happened to fetch.
 #
 # WHAT THIS REVISION IS. Twenty-two commits past the last pin, and
-# `e0ce018` is an ancestor of the tag (checked, not assumed): s148's
+# `e0ce018` is an ancestor of the tag (checked, not assumed): wolf-lang#296's
 # three rulings, the lupin-0.1.31 pairing re-stamp, #301's width, two
 # xtask/bench folds and the release commit. The three rulings are what
 # bound every prediction below:
@@ -55,12 +55,12 @@
 # xtask samples` ran at this pin, before the archive was unpacked, and
 # before any file in this repository was edited.
 #   * THE PAIR POINTS A THIRD WAY, and both halves are computed from the
-#     two stamps rather than typed (ww16).
+#     two stamps rather than typed.
 #       THE COMPILER'S HALF NAMES ONE RELEASE AHEAD. It reads `lupin
 #         0.1.31` and the interpreter beside it is 0.1.30, because the
 #         interpreter published again between this compiler being tested
 #         and this printing being pinned. That half read one BEHIND at
-#         bs35 and EXACT at bs36; this is the first printing it overshoots.
+#         wolf-book#20 and EXACT at wolf-book#22; this is the first printing it overshoots.
 #       THE INTERPRETER'S HALF IS SIXTY-FIVE COMMITS. It names
 #         `2c03ed9`; `git rev-list --count 2c03ed9..662b14c` is 65 on one
 #         line of history. That half read 14, then 43, and opens further.
@@ -71,7 +71,7 @@
 #     `docs/diagnostics.md` at both revisions and diffed BOTH WAYS.
 #     Appendix C's first count is arithmetic on it and moved with it.
 #   * THE ANCHORS GROW 453 -> 458, exactly five, both key sets diffed
-#     both ways per the is30 lesson: `mem.str.imm` into
+#     both ways per the v0.2.4 pin bump's lesson: `mem.str.imm` into
 #     `02-memory-model.md`, and `type.fn`, `type.fn.ret`, `type.row`,
 #     `type.row.operand` into `10-types.md`. Namespaces hold at 12,
 #     documents at 11, the namespace-to-document mapping is unchanged in
@@ -84,8 +84,8 @@
 #     the first time in three bumps. §1.2's and the colophon's
 #     `--version`; §22.2's `wolf interface`; §25.2's `wolf publish`.
 #   * THE INTERFACE HASHES MOVE ONCE, AND THIS IS THE BUMP THAT ENDS IT.
-#     bs35 found the compiler's version was an input to the digest and
-#     filed it; bs36 measured that a `+dev` bump inside a release line
+#     wolf-book#20 found the compiler's version was an input to the digest and
+#     filed it; wolf-book#22 measured that a `+dev` bump inside a release line
 #     moved neither hash, because the digest read the release-line
 #     number. #292 removes the stamp from the digest altogether, so both
 #     numbers move here for a change of SHAPE and never again for a
@@ -105,7 +105,7 @@
 #     is wolf-book#7's mirror: that one was literals with no run behind
 #     them, this one is whole transcripts.
 #   * APPENDIX E'S HELP TRANSCRIPT DOES NOT RE-RECORD, predicted with a
-#     reason and measured. bs37 put the driver's whole `wolf --help` on
+#     reason and measured. wolf-book#23 put the driver's whole `wolf --help` on
 #     the page as a replayed fence — 69 lines, the largest byte-compared
 #     block in the book — and `git diff --stat e0ce018 662b14c --
 #     crates/wolf_driver/` is two files, `PAIRING` (data) and
@@ -147,19 +147,19 @@
 #     replayed.
 #
 # ===================================================================
-# bs40 TAKES s152's DEV SHA, `3d0a6e1`, AND THE STAMP READS `+dev` AGAIN.
+# wolf-book#34 TAKES wolf-lang#324's DEV SHA, `3d0a6e1`, AND THE STAMP READS `+dev` AGAIN.
 # PACING rule 5: a consumption lane launches on a dev sha when the
-# release is not cut, the way bs33 did. Sixty-two commits past the tag
+# release is not cut, the way wolf-book#14 did. Sixty-two commits past the tag
 # (`git rev-list --count 662b14c..3d0a6e1`, ancestry checked), five
-# sprints: s148's tail, s149 (`[os.fs.open]`), s150 (`[type.fn.value]`,
+# sprints: wolf-lang#296's tail, wolf-lang#306 (`[os.fs.open]`), wolf-lang#315 (`[type.fn.value]`,
 # `[conc.chan.payload]` — a struct, enum or tuple of payloads is
-# sendable), s151 (`[gram.expr.if]`, the bare `if … then …`), s152
+# sendable), wolf-lang#317 (`[gram.expr.if]`, the bare `if … then …`), wolf-lang#324
 # (`[type.map]`, `[type.map.key]`, `[mem.map.absent]` — the key
 # protocol this lane's chapter 5 is about). Built from a FRESH CLONE at
 # the sha with `cargo xtask dist` (the archive pair staged whole; the
 # stamp is seven characters by #301) and the whole gauntlet ran against
 # THAT binary and lupin 0.1.32 from the release archive, never
-# ~/.local/bin (bs38's rule).
+# ~/.local/bin (wolf-book#28's rule).
 #
 #   wolf 0.2.10+dev.3d0a6e1 (wolfgang, pin 3d0a6e1)
 #   paired with lupin 0.1.31 (reference interpreter), pin 4c60946
@@ -168,18 +168,18 @@
 # THE PAIR POINTS A FIFTH WAY, both halves computed from the stamps:
 #   THE COMPILER'S HALF IS ONE RELEASE BEHIND. `crates/wolf_driver/
 #     PAIRING` at 3d0a6e1 still reads `lupin-version = 0.1.31`, and
-#     this file now pins 0.1.32. That half read one BEHIND at bs35,
-#     EXACT at bs36 and bs38, one AHEAD at bs36's second bump; behind
-#     again here, and for the same reason as bs35 — the interpreter
+#     this file now pins 0.1.32. That half read one BEHIND at wolf-book#20,
+#     EXACT at wolf-book#22 and wolf-book#28, one AHEAD at wolf-book#22's second bump; behind
+#     again here, and for the same reason as wolf-book#20 — the interpreter
 #     published between this compiler being tested and this printing.
 #   THE INTERPRETER'S HALF IS EIGHTY-FOUR COMMITS, and it OPENS. 0.1.32
-#     declares pin `e0ce018` (s147's dev sha); `git rev-list --count
+#     declares pin `e0ce018` (a dev sha); `git rev-list --count
 #     e0ce018..3d0a6e1` is 84 on one line of history, `merge-base
 #     --is-ancestor` checked. That half read 14, 43, 65, 51; 84 is the
 #     widest yet and it is stated as the fifth data point, no more.
 #
 # WHAT THE BOOK MEASURED, PREDICTION FIRST. Every number was written
-# into the lane's scratchpad (bs40-predictions.md) before `cargo xtask
+# into the lane's scratchpad (wolf-book#34's prediction note) before `cargo xtask
 # samples` ran at the new pins and before any file here was edited; the
 # control ran on the UNEDITED tree (trunk d001309) with the new pair:
 #
@@ -187,14 +187,14 @@
 #
 #   * 8 FLIPS PREDICTED BY NAME AND ALL 8 MEASURED; 8 MORE MEASURED
 #     THAT WERE NOT PREDICTED. Predicted: `book/ch03/s6` (lupin 0.1.32
-#     takes the range arm — the one lupin-side flip, bs38 saw it by
-#     accident), `book/ch05/s8` (the absent-key read, s152),
+#     takes the range arm — the one lupin-side flip, wolf-book#28 saw it by
+#     accident), `book/ch05/s8` (the absent-key read, wolf-lang#324),
 #     `book/ch12/s1`, `s2`, `s5`, `s6`, `book/ch14/s8`, `ch14/ex14-10`
-#     (a struct of payloads is sendable, s150 — the ledgers named these
+#     (a struct of payloads is sendable, wolf-lang#315 — the ledgers named these
 #     as `fail(E1102)` and «channel payloads beyond one word»). Not
 #     predicted, same two sprints, chapters whose ledgers this lane had
 #     not read: `book/ch04/s6`, `s7`, `ch04/ex4-9` (closures returned
-#     and passed as values — s150's `[type.fn.value]`), `ch11/ex11-5`,
+#     and passed as values — wolf-lang#315's `[type.fn.value]`), `ch11/ex11-5`,
 #     `book/ch10/part-served`, `book/ch10/s7`, `book/ch15/part-sup`,
 #     `part-roster` (channel payloads: `Doc`, `str`). The prediction
 #     read the ledgers of the chapters the contract named and stopped;
@@ -215,7 +215,7 @@
 #         the exercise says is the seed's business. `run(exit=0)`.
 #   * 6 FAILURES, 5 PREDICTED BY NAME: §1.2's and the colophon's
 #     `--version` transcripts (both stamps move), and the THREE E1102
-#     snapshots whose note s150 rewrote (`book__ch13__s4`,
+#     snapshots whose note wolf-lang#315 rewrote (`book__ch13__s4`,
 #     `book__ch16__s3`, `ch16__ex16-9` — the payload note now names
 #     `[conc.chan.payload]` and the struct-of-payloads shape). The
 #     sixth was the consequence of the third: §13.2 prints that
@@ -223,7 +223,7 @@
 #     snapshot that moves moves the page under it. Predicted the
 #     snapshot, missed the block.
 #   * 0 PENDING MOVEMENT, predicted and measured: `sorted_by` is still
-#     outside lupin 0.1.32's std subset (bs39 measured it on this
+#     outside lupin 0.1.32's std subset (wolf-book#27 measured it on this
 #     binary), `par` and the two borrow rows stand.
 #   * §22.2's `wolf interface` DOES NOT RE-RECORD, predicted from
 #     source and measured: `build_interfaces` stamps
@@ -231,7 +231,7 @@
 #     interface rather than the stamp. §25.2's `wolf publish` has no
 #     toolchain line. Appendix E's `wolf --help` is byte-identical
 #     (diffed against the new binary before the run).
-#   * E0201's renderings do not move: s151's catalog diff touched the
+#   * E0201's renderings do not move: wolf-lang#317's catalog diff touched the
 #     fixture lists only. Zero E0201 snapshots re-record.
 #   * THE CATALOG MOVES 170 -> 172, `{E0417, E0418}` added, `{}`
 #     removed, derived from `docs/diagnostics.md` at both revisions and
@@ -245,7 +245,7 @@
 #   * `grammar.ebnf` MOVES for the first time in three bumps: `if_expr`
 #     gains its second alternative (the bare branch closed by `then`).
 #     Appendix A regenerates with that one hunk.
-#   * THE CHAPTER THIS LANE IS FOR. s152 types `Map[str, int]` and the
+#   * THE CHAPTER THIS LANE IS FOR. wolf-lang#324 types `Map[str, int]` and the
 #     native tier serves every admitted key, so the count exercise runs
 #     on a map alone — but `m[k] += v` is E0417 now and every tally the
 #     book printed spelled it, and lupin 0.1.32 still reads an absent
@@ -255,12 +255,12 @@
 #     lands. Chapter 5's own record is in its ledger.
 #
 # ===================================================================
-# bs42 TAKES s155's DEV SHA, `5289501`, AND THE STAMP STAYS `+dev`.
+# wolf-book#37 TAKES wolf-lang#328's DEV SHA, `5289501`, AND THE STAMP STAYS `+dev`.
 # Twenty-six commits past 3d0a6e1 (`git rev-list --count 3d0a6e1..
-# 5289501`, ancestry checked), two sprints: s153 (`[exec.checked.budget]`
+# 5289501`, ancestry checked), two sprints: wolf-lang#322 (`[exec.checked.budget]`
 # — steps AND bytes on the checked machine; `[mem.region.escape]` — a
 # `str` built by `+`, `+=` or a holed interpolation is an allocation in
-# the ambient region, E1010 when it leaves its frame) and s155
+# the ambient region, E1010 when it leaves its frame) and wolf-lang#328
 # (`[type.trait.op]` — `+ - * / %`, prefix `-`, `== !=`, the ordering
 # family and `<=>` dispatch through `Add`…`Ord` when the left operand
 # is a type parameter or a user type, never two primitives; E0514 for a
@@ -271,13 +271,13 @@
 # moves). r16 was cutting v0.2.11 on this same revision while this lane
 # held the book; the tag had not landed at the pin commit, so this is a
 # dev sha by PACING rule 5 and the archive is a FRESH CLONE's `cargo
-# xtask dist` at the sha, staged whole beside bs40's control pair.
+# xtask dist` at the sha, staged whole beside wolf-book#34's control pair.
 #
 #   wolf 0.2.10+dev.5289501 (wolfgang, pin 5289501)
 #   paired with lupin 0.1.31 (reference interpreter), pin 4c60946
 #   lupin 0.1.32 (wolf-interp, reference interpreter at pin e0ce018)
 #
-# THE PAIR POINTS THE SAME WAY AS bs40, both halves computed from the
+# THE PAIR POINTS THE SAME WAY AS wolf-book#34, both halves computed from the
 # stamps: `crates/wolf_driver/PAIRING` at 5289501 still reads
 # `lupin-version = 0.1.31` / `lupin-pin = 4c60946`, so the compiler's
 # half stays ONE RELEASE BEHIND and the pair line is byte-identical;
@@ -286,14 +286,14 @@
 # Six data points now: 14, 43, 65, 51, 84, 110.
 #
 # WHAT THE BOOK MEASURED, PREDICTION FIRST. Every number below was
-# written into the lane's scratchpad (bs42-predictions.md) before the
+# written into the lane's scratchpad (wolf-book#37's prediction note) before the
 # archive was unpacked and before any file here was edited; the CONTROL
 # ran on the UNEDITED tree (trunk f1cacec) with the new pair:
 #
 #   482 samples, 476 passed, 5 pending, 4 failed, 0 flips
 #
 #   * 4 FAILURES PREDICTED BY NAME AND EXACTLY THOSE 4 MEASURED. The
-#     `book/ch05/s6` E0501 snapshot (the note s155 reworded: "add `T:
+#     `book/ch05/s6` E0501 snapshot (the note wolf-lang#328 reworded: "add `T:
 #     Add` to the bound", a `T` is declared here label, and a `help:`
 #     with the machine edit — the rendering was predicted byte for byte
 #     from `trait_diagnostics__e0501_operator.snap` and matched), the
@@ -303,7 +303,7 @@
 #   * 0 FLIPS PREDICTED AND 0 MEASURED, with the reason checked: every
 #     block the compiler refused for "operator traits" it refuses still
 #     (E0301 naming `Eq` now, or E0501 naming the trait), and a `fail`
-#     verdict is declining. s153 moves NOTHING in the book: no sample
+#     verdict is declining. wolf-lang#322 moves NOTHING in the book: no sample
 #     builds a `str` inside a `region` and returns it.
 #   * 0 PENDING MOVEMENT, predicted and measured (five rows; the
 #     interpreter did not move).
@@ -323,14 +323,14 @@
 #     RE-RECORD, predicted from source (bare CARGO_PKG_VERSION under
 #     #292; no driver help text in the 26 commits) and measured.
 #   * THE CHAPTER THIS LANE IS FOR. §5.5 is split into §5.5 "Structs"
-#     and §5.6 "Traits" on the maintainer's reading, and `dyn`, E0810
+#     and §5.6 "Traits" on the author's reading, and `dyn`, E0810
 #     and the primitive impl move to a new §7.8. Under lupin 0.1.32 the
 #     alias form is `E0201: expected `{`, found `=`` (exit 2) and a
 #     struct `==` is structural (the `impl Eq for Row` that compares
 #     kinds prints `false false true` where the compiler prints `true
 #     false true`), so those two blocks are `wolf-run(…)` with their
 #     transcripts under `$ wolf run`, the stdout claim load-bearing on
-#     the second, and the rows name wolf-interp#92 (is46). `total[T:
+#     the second, and the rows name wolf-interp#92. `total[T:
 #     Add]` at `int` and `f64` runs on BOTH machines (lupin needs no
 #     dispatch to add two ints), so the section's first block is an
 #     ordinary two-machine sample. Chapter 5's own record is in its
@@ -338,7 +338,7 @@
 #     wolf-interp#94).
 #
 # ===================================================================
-# bs43 TAKES THE v0.2.11 TAG, `c9237c1`, AND THE STAMP GOES BARE AGAIN.
+# wolf-book#38 TAKES THE v0.2.11 TAG, `c9237c1`, AND THE STAMP GOES BARE AGAIN.
 # Three commits past 5289501 (`git rev-list --count 5289501..c9237c1`,
 # ancestry checked), all r16's: the pairing re-stamp (PAIRING ->
 # `lupin-version = 0.1.32` / `lupin-pin = e0ce018`), the CHANGELOG cut,
@@ -347,7 +347,7 @@
 # is what bounds every prediction below. Taken from the release archive
 # (`wolf-0.2.11-aarch64-apple-darwin.tar.gz`, sha256 `a91b77c0…848e`,
 # matched against the release's own digest before unpacking), staged
-# whole at /private/tmp/bs43-bin beside bs42's dev-sha control, never
+# whole at a scratch directory beside wolf-book#37's dev-sha control, never
 # `~/.local/bin`.
 #
 #   wolf 0.2.11 (wolfgang, pin c9237c1)
@@ -361,7 +361,7 @@
 # is NINETY-ONE (ancestor checked), so that half CLOSES from one hundred
 # and ten. Seven data points: 14, 43, 65, 51, 84, 110, 91.
 #
-# WHAT s154 MEANS FOR THIS PIN, stated because a reader of wolf-lang's
+# WHAT wolf-lang#338 MEANS FOR THIS PIN, stated because a reader of wolf-lang's
 # trunk would expect more: the nine papercuts (W1002 retired beside a
 # mode error, W0601 for a `!T` tail with the widened sentence, W0318,
 # E0410 on a `let` binding's field, the one-line body-less trait member)
@@ -372,7 +372,7 @@
 # 5289501 and the tag (diffed, not assumed). They move at the next pin.
 #
 # WHAT THE BOOK MEASURED, PREDICTION FIRST. Every number below was
-# written into the lane's scratchpad (bs43-predictions.md, 20:56Z)
+# written into the lane's scratchpad (wolf-book#38's prediction note, 20:56Z)
 # before the archives were unpacked into the stage and before any file
 # here was edited; the CONTROL ran on the UNEDITED tree (trunk a27b684)
 # with the new pair:
@@ -383,20 +383,20 @@
 #     halves: the compiler carries no language change past 5289501, and
 #     0.1.33 mirrors none of the seven `wolf-run` fences' subjects (the
 #     three `[mem.map.absent]` blocks in ch05, wolf-interp#91; the two
-#     `[type.trait.op]` blocks in §5.6, wolf-interp#92 / is46 — in CI
+#     `[type.trait.op]` blocks in §5.6, wolf-interp#92 / wolf-interp#101 — in CI
 #     as this lane ran, not waited for; ch30's and ch33's process-and-
 #     files blocks). Those seven stay `wolf-run` until 0.1.34.
 #   * 3 CONSOLE RE-RECORDS MEASURED, 4 PREDICTED, and the miss is the
 #     record. Predicted: §1.2's and the colophon's `--version` pairs
 #     (both compiler lines move — the bare stamp and the pair line —
 #     and the interpreter's line), §22.2's `wolf interface` (toolchain
-#     0.2.11) and §25.2's `wolf publish` line, the last two on bs35's
+#     0.2.11) and §25.2's `wolf publish` line, the last two on wolf-book#20's
 #     finding that the release number is an input to the interface
 #     hash. Measured: the first three, and in §22.2 ONLY THE TOOLCHAIN
 #     LINE MOVED — `export_hash` and `pkg_hash` are byte-identical
 #     across 0.2.10 -> 0.2.11 — and §25.2 did not move at all. The
 #     compiler's version is no longer hashed (the ch22 prose already
-#     says so: "the alternative was tried"); bs35's finding is closed
+#     says so: "the alternative was tried"); wolf-book#20's finding is closed
 #     by wolf-lang#292 and this is the first bump across a release
 #     number since, so this pin is the measurement that retires it.
 #   * 0 SAMPLE FAILURES, predicted and measured: 0.1.33's new refusals
@@ -406,7 +406,7 @@
 #     prints only under `fail(…)` or not at all.
 #   * 0 PENDING MOVEMENT (five rows; 0.1.33 grows no std subset) and
 #     0 DECLINED MOVEMENT (twenty rows), predicted and measured.
-#   * 59 SAMPLES WARN UNDECLARED at the control, predicted from bs40's
+#   * 59 SAMPLES WARN UNDECLARED at the control, predicted from wolf-book#34's
 #     count and measured; W0601 at 30 of them (19 corpus, 11 book),
 #     every site then pinned by line with `wolf conform-run` before
 #     wolf-book#21's respelling touched a page. Appendix E's help does
@@ -424,11 +424,11 @@
 #     chapter in the ledgers, and the counts are in the CHANGELOG.
 #
 # ---------------------------------------------------------------------
-# BUMPED TO v0.2.12 (bs44, 2026-09-12). wolf-lang at the v0.2.12 release
+# BUMPED TO v0.2.12 (2026-09-12). wolf-lang at the v0.2.12 release
 # tag (`a7f517e`), TAKEN FROM THE RELEASE ARCHIVE by digest —
 # `wolf-0.2.12-aarch64-apple-darwin.tar.gz`, sha256
 # 6be493a91347b031b0d920786c43e3d263eadda22049aa46210af9e23e40ecc5,
-# unpacked whole at /private/tmp/bs44-bin beside bs43's v0.2.11 stage as
+# unpacked whole at a scratch directory beside wolf-book#38's v0.2.11 stage as
 # the control, never `~/.local/bin`.
 #
 #   wolf 0.2.12 (wolfgang, pin a7f517e)
@@ -451,11 +451,11 @@
 # reach these pages are the formatter's break selection — `wolf fmt`
 # measures a break against the tail of the line, breaks outermost first
 # and BREAKS A BRACED `if` CHAIN AS ONE — and the checked tier's casts
-# converting. s154's nine papercuts (W1002 suppressed beside E0804,
+# converting. wolf-lang#338's nine papercuts (W1002 suppressed beside E0804,
 # W0601 for a discarded `!T` tail, W0318, E0410 on a `let` binding's
 # field, the one-line body-less trait member) are IN this tag, where at
 # v0.2.11 they were still on trunk past it: `git log c9237c1..a7f517e`
-# is thirty-one commits and s154 and s156 are both inside them.
+# is thirty-one commits and wolf-lang#338 and wolf-lang#350 are both inside them.
 #
 # WHAT THE BOOK MEASURED, PREDICTION FIRST. The contract's item 0 named
 # the five ch05 `wolf-run` fences as the FLIPs. The CONTROL ran on the
@@ -468,7 +468,7 @@
 #     eight: `book/ch05/part-bycategory`, `part-top2`, `s9`, `s14`,
 #     `s18` — lupin 0.1.34 mirrors `[mem.map.absent]` (wolf-interp#91)
 #     and dispatches operators through `[type.trait.op]`
-#     (wolf-interp#92), both is46. THE THREE THE CONTRACT DID NOT NAME
+#     (wolf-interp#92), both from wolf-interp#101. THE THREE THE CONTRACT DID NOT NAME
 #     are the same two mirrors seen from the other side and one from
 #     the corpus: `ch05/ex5-6` (the third absent-key tally, a corpus
 #     root rather than a printed block, which the contract's list of
@@ -506,12 +506,12 @@
 #     through a temporary wolf-lang worktree, because the org checkout
 #     was behind. See the CHANGELOG for the three numbers.
 # ---------------------------------------------------------------------
-# BUMPED TO v0.2.13 (bs46, 2026-09-12). wolf-lang at the v0.2.13 release
+# BUMPED TO v0.2.13 (2026-09-12). wolf-lang at the v0.2.13 release
 # tag (`4cc3dcd`), TAKEN FROM THE RELEASE ARCHIVE by digest —
 # `wolf-0.2.13-aarch64-apple-darwin.tar.gz`, sha256
 # 691e05e2abfcfee8c5a67202b6d5c748cca77b8d189d87af49f987065261a203,
 # matched against the release's own digest before unpacking, staged
-# whole at /private/tmp/bs46-stage beside the v0.2.12 archive pair kept
+# whole at a scratch directory beside the v0.2.12 archive pair kept
 # as the CONTROL. Never `~/.local/bin`.
 #
 #   wolf 0.2.13 (wolfgang, pin 4cc3dcd)
@@ -525,7 +525,7 @@
 #
 # THE PAIR OPENS AGAIN ON BOTH HALVES, both computed from the stamps.
 # The compiler names lupin 0.1.35 and this file pins 0.1.36, so its half
-# is ONE RELEASE BEHIND where bs44 closed it to zero — the interpreter
+# is ONE RELEASE BEHIND where wolf-book#41 closed it to zero — the interpreter
 # published twice between this compiler being tested and this printing
 # being pinned. The interpreter names `a7f517e`, which is the v0.2.12
 # tag this file pinned last, and `git rev-list --count a7f517e..4cc3dcd`
@@ -564,14 +564,14 @@
 #     last one-machine file, and because the corpus export is held back
 #     BY DIRECTORY, that one fence carried ELEVEN ch04 files into
 #     wolf-lang's corpus at once.
-#   * `w.link()` COMPILES (s157, `[conc.proc.link.pair]`). This is the
+#   * `w.link()` COMPILES (wolf-lang#358, `[conc.proc.link.pair]`). This is the
 #     one that mattered: see the [lupin] note and ch15's ledger.
 #   * wolf-lang#313's E1101 false positive is FIXED — ch16's 16-7 and
 #     16-8 graduate UNCHANGED, and the `copy` that ledger refused to
 #     write for three pin bumps was never needed.
 #   * wolf-lang#157 is FIXED: E1101's note stops recommending `par`,
 #     which no implementation has, and recommends a private copy per
-#     task. ch13 has carried that row since bs12 through four
+#     task. ch13 has carried that row since the ledger sweep through four
 #     re-verifies.
 #   * E0201 underlines the operand list rather than one caret past it;
 #     E0706's note drops `(X3)`; E0708 says why an aggregate's layout
@@ -602,7 +602,7 @@
 #   * THE TWO THAT WERE NOT DRIFT. `book/ch15/s5` and `ch15/ex15-2`
 #     carried `run(exit=1)` and HAD NEVER COMPILED ON THE COMPILER:
 #     `wolf run` exits 1 when the package does not compile, and the
-#     runner compared the number alone. Green since bs31. The rig now
+#     runner compared the number alone. Green since wolf-book#10. The rig now
 #     refuses to credit an exit code to a program that was not built,
 #     and re-running the WHOLE gate at the OLD pin with that check
 #     turned exactly these two red and nothing else in 495 samples —
@@ -613,13 +613,13 @@
 #     ways and NONE dropped, grammar.ebnf takes `error_item`, `list_lit`
 #     and the alias form.
 # ---------------------------------------------------------------------
-# BUMPED TO v0.2.14 (bs49, 2026-09-15). wolf-lang at the v0.2.14 release
+# BUMPED TO v0.2.14 (2026-09-15). wolf-lang at the v0.2.14 release
 # tag (`30731a6`), TAKEN FROM THE RELEASE ARCHIVE by digest —
 # `wolf-0.2.14-aarch64-apple-darwin.tar.gz`, sha256
 # 80407e31b89cae684163fd9fd79c3935a5fe63873dcb16376c36c8596af61b54,
 # matched against the release's own digest before unpacking, staged
-# whole at /private/tmp/bs49-stage beside the v0.2.13 archive (sha256
-# 691e05e2…, bs46's) kept as the CONTROL. lupin does not move: 0.1.36 is
+# whole at a scratch directory beside the v0.2.13 archive (sha256
+# 691e05e2…, wolf-book#51's) kept as the CONTROL. lupin does not move: 0.1.36 is
 # still the interpreter's latest release, re-fetched by the same digest
 # (41f21002…). Never `~/.local/bin`.
 #
@@ -642,22 +642,22 @@
 # Ten data points now: 14, 43, 65, 51, 84, 110, 91, 31, 43, 72.
 #
 # THE CONTRACT'S PREDICTION WAS WRONG ABOUT WHAT ARRIVES, and the
-# correction is the first finding. bs49's brief listed s158's list
+# correction is the first finding. wolf-book#54's brief listed wolf-lang#357's list
 # literals, `range[int]` and error-set aliases among what this pin
-# brings. They are 0.2.13's, pinned by bs46 above; 0.2.14 carries none of
+# brings. They are 0.2.13's, pinned by wolf-book#51 above; 0.2.14 carries none of
 # them anew, and lupin 0.1.36 still answers `[` with E0201 (re-measured
-# on this archive pair). What 0.2.14 carries is THE STRING RUNTIME (s160:
+# on this archive pair). What 0.2.14 carries is THE STRING RUNTIME (wolf-lang#373:
 # a built `str` charges its region, a proc owns its ambient region
 # `[mem.region.proc]`, `upper`/`lower`/`repeat`/`replace`/`str_from_utf8`
 # and a `str` read through a projection are escape sites
-# `[mem.region.escape]`, `net_writev_head`) and THE PAPERCUTS IV (s159:
+# `[mem.region.escape]`, `net_writev_head`) and THE PAPERCUTS IV (wolf-lang#368:
 # `then`/`error` semantic tokens, a type declaration with no `=` reports
 # once, recovery stops at a contextual `error` item, a function value's
 # stray `-> int` states the rule — wolf-lang#157's ch04 row — and #359
 # ruled with #366 filed).
 #
 # WHAT THE BOOK MEASURED, PREDICTION FIRST (scratch
-# bs49-predictions.txt, written before either archive was unpacked). The
+# wolf-book#54's prediction note, written before either archive was unpacked). The
 # CONTROL ran on the UNEDITED tree (trunk 119b269) with the OLD pair:
 #
 #   495 samples, 490 passed, 5 pending, 0 failed, 0 flips (119.9 s)
@@ -672,7 +672,7 @@
 #   * 4 FAILURES ARE THE STAMP, PREDICTED 2–4: ch01 §1.2's and the
 #     colophon's `--version` blocks, and §22.2's `toolchain 0.2.13` line
 #     twice (the chapter and exercise 22's file).
-#   * 2 FAILURES ARE s160 CATCHING THE BOOK, PREDICTED 0–1, and both
+#   * 2 FAILURES ARE wolf-lang#373 CATCHING THE BOOK, PREDICTED 0–1, and both
 #     are the compiler refusing a program the page taught as sound:
 #       - `book/ch08/s13` (§8.6): `title = parts[1]` copies a `str` out
 #         of the `command` region into a binding that lives in `store`.
@@ -696,7 +696,7 @@
 #     edit to docs/diagnostics.md is E1010's fixture list); anchors
 #     496 -> 498 (`mem.region.proc`, `os.net.writev.head`).
 #
-# ---- bs50, wave 45: wolf 0.2.15 + lupin 0.1.37, and BOTH halves move ----
+# ---- wolf-book#59, wave 45: wolf 0.2.15 + lupin 0.1.37, and BOTH halves move ----
 #
 # wolf-lang at the v0.2.15 release tag (`2e4ca76`), TAKEN FROM THE
 # RELEASE ARCHIVE and matched against the release's own published
@@ -721,7 +721,7 @@
 #   lupin 0.1.37 (wolf-interp, reference interpreter at pin 41695e7)
 #
 # BOTH HALVES MOVE, which is what makes this bump different from
-# bs49's. The compiler's pairing half closes to zero again: it names
+# wolf-book#54's. The compiler's pairing half closes to zero again: it names
 # lupin 0.1.37 and this file pins 0.1.37.
 #
 # THE INTERPRETER'S HALF DOES NOT CLOSE, AND IT CANNOT BE MEASURED THE
@@ -730,8 +730,8 @@
 # quietly. Measured: `41695e7` is **not an ancestor of v0.2.15 at
 # all**. It is 27 commits down a line that reaches NO BRANCH, from a
 # merge base (`4b56441f`) that is itself 110 commits behind the release
-# — an s166 branch head the rebase-merge stranded. So the ten-point
-# series bs35 has kept (14, 43, 65, 51, 84, 110, 91, 31, 43, 72), every
+# — an wolf-lang#409 branch head the rebase-merge stranded. So the ten-point
+# series wolf-book#20 has kept (14, 43, 65, 51, 84, 110, 91, 31, 43, 72), every
 # one of them a distance along one line, gets no eleventh number. The
 # honest entry is "off the line", and `git rev-list --count
 # 41695e7..2e4ca76` answers 110 for a reason that has nothing to do
@@ -748,7 +748,7 @@
 # compiler's repository before concluding the commit is lost.
 #
 # WHAT THE BOOK MEASURED, PREDICTION FIRST (scratch
-# bs50-predictions.txt, written before either archive was unpacked and
+# wolf-book#59's prediction note, written before either archive was unpacked and
 # before any file in this tree was edited). The CONTROL ran on the
 # UNEDITED tree (trunk b3cb0db) with the OLD pair:
 #
@@ -765,14 +765,14 @@
 #     The eight unpredicted are ALL THE INTERPRETER'S: `book/ch03/
 #     part-span`, `book/ch05/s2`, `s5`, `s12`, `s15`, `s17`, `s18` and
 #     `book/ch06/part-readerrors` are `wolf-run(...)` fences that lupin
-#     0.1.37 now serves too. bs49's note said the interpreter's half
+#     0.1.37 now serves too. wolf-book#54's note said the interpreter's half
 #     carries the weight of a bump; this lane predicted two flips
 #     anyway and measured ten. THE INTERPRETER IS THE THING TO PREDICT.
 #   * PENDING 5 -> 3, and the row that did NOT flip was predicted not
 #     to: `ch05/ex5-8` names `sorted_by` AND `take`, and `take` is not
 #     one of `[type.comb.set]`'s ten, so the row half-heals. Its
 #     blocker text is re-measured rather than removed.
-#   * 5 PROGRAMS REFUSED BY s165's LEND RULE, 1 PREDICTED BY NAME —
+#   * 5 PROGRAMS REFUSED BY wolf-lang#401's LEND RULE, 1 PREDICTED BY NAME —
 #     and the miss is a finding about wolf-book#57's sibling #56
 #     rather than about this bump. #56 was measured at THIS VERY TRUNK
 #     and reported "one file is affected": `ch05/ex5-3`. Measured here
@@ -788,7 +788,7 @@
 #     `wolf-run(...)` blocks that the COMPILER now refuses (E1002) and
 #     the INTERPRETER now serves. A compiler-only fence became an
 #     interpreter-only program inside one pin bump.
-#   * 0 OUTPUT CHANGES FROM s167's `push` COPY RULE, PREDICTED 0, and
+#   * 0 OUTPUT CHANGES FROM wolf-lang#410's `push` COPY RULE, PREDICTED 0, and
 #     the reason was written down in advance: lupin has had copy
 #     semantics all along and every book sample already agrees on both
 #     machines, so no book program's printed bytes could depend on the
@@ -806,7 +806,7 @@
 #     `.cost` all arrive in this anchor set. `.cost` is the one the
 #     chapter quotes: speedup is not promised.
 #
-# ---- bs51, wave 46: wolf 0.2.16 + lupin 0.1.38, and the pin the
+# ---- wolf-book#61, wave 46: wolf 0.2.16 + lupin 0.1.38, and the pin the
 #      interpreter's half can finally be READ as a distance ----
 #
 # wolf-lang at the v0.2.16 release tag (`93a5fe5`), TAKEN FROM THE
@@ -832,7 +832,7 @@
 # than taken from ~/.local/bin, which is the reader's install and never
 # a lane's.
 #
-# AND THE `_wolf` RULE IS WIDER THAN ONE FILE. sc51 measured that the
+# AND THE `_wolf` RULE IS WIDER THAN ONE FILE. wolf-std#45 measured that the
 # zsh completion script hashes to 2d1e4801... at every pin on every
 # platform, which makes a check that reads "the first binary it finds"
 # unfalsifiable. Measured here across 0.2.15 -> 0.2.16, TWO MORE
@@ -845,7 +845,7 @@
 #   paired with lupin 0.1.38 (reference interpreter), pin 2e4ca76
 #   lupin 0.1.38 (wolf-interp, reference interpreter at pin 2e4ca76)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs51-prediction-0216.md
+# PREDICTED TO THE CHARACTER in wolf-book#61's prediction note
 # (committed before either archive was downloaded) and measured
 # byte-identical.
 #
@@ -863,10 +863,10 @@
 # being a sentence a reader needs.
 #
 # WHAT THE BOOK MEASURED, PREDICTION FIRST
-# (docs/audit/bs51-prediction-0216.md, committed at f653bb1 before
+# (wolf-book#61's prediction note, committed at f653bb1 before
 # either archive was downloaded and before any other file in this tree
 # was edited). The CONTROL ran on the UNEDITED tree (trunk 44195fc)
-# with the OLD pair, on kasumi, from the release archives:
+# with the OLD pair, on the 16-cpu Linux host, from the release archives:
 #
 #   499 samples, 496 passed, 3 pending, 0 failed, 0 flips (28.3 s)
 #
@@ -878,19 +878,19 @@
 #     That is the inverse of the last two bumps and the direction was
 #     called in advance, with its arithmetic: lupin 0.1.37 -> 0.1.38 is
 #     a RE-PIN release, while wolf 0.2.15 -> 0.2.16 is 148 commits
-#     carrying three separate lowering expansions (s168's place model,
-#     s170's conc handles, s173's pool and unsafe tier). ZERO
+#     carrying three separate lowering expansions (wolf-lang#428's place model,
+#     wolf-lang#430's conc handles, wolf-lang#442's pool and unsafe tier). ZERO
 #     `wolf-run(...)` fences flipped, so the interpreter contributed
-#     nothing to this bump's graduations, against 10 of 10 at bs50.
+#     nothing to this bump's graduations, against 10 of 10 at wolf-book#59.
 #     Two were predicted BY NAME and both landed: `book/ch07/s20` (the
 #     chapter's one "assignment through nested places (c06)" row, which
-#     is s168's element place walk) and `book/ch16/s2` (the frozen
-#     snapshot, which is s170's `[conc.proc.arg]`). The rest scored:
+#     is wolf-lang#428's element place walk) and `book/ch16/s2` (the frozen
+#     snapshot, which is wolf-lang#430's `[conc.proc.arg]`). The rest scored:
 #     ch08 predicted 2, measured 3 (`ex8-15`, `ex8-6`,
 #     `book/ch08/part-ring`); ch09 predicted 2, measured 3 (`ex9-2`,
 #     `book/ch09/s4`, `book/ch09/s5`); `book/ch32/part-alloc` was NOT
 #     predicted; and the four ch28 "mut arguments beyond local places"
-#     rows WERE predicted and did not move — s168 made a container
+#     rows WERE predicted and did not move — wolf-lang#428 made a container
 #     ELEMENT a place, which is not the same thing as a `mut` argument
 #     beyond a local place, and the prediction conflated them.
 #   * 0 SAMPLE FAILURES, PREDICTED 0, and the prediction named the
@@ -902,12 +902,12 @@
 #     SURFACE. §1.2's and the colophon's `--version`; §22.2's `wolf
 #     interface` and exercise 22-13's, whose stamp line alone moves.
 #     The four unpredicted-by-name are ch18's four `wolf test`
-#     summaries, which gain `0 rejected;` from s169's REJECTED column —
+#     summaries, which gain `0 rejected;` from wolf-lang#427's REJECTED column —
 #     named as a surface that would move, without a count, because a
 #     figure no artifact carries is a memory. The count the prediction
 #     did not have is the interesting half: ALL 4 `wolf test` blocks
 #     moved and ZERO of the 23 `wolf conform-run` blocks did, although
-#     s169 rewrote both surfaces. The pages quote the tool's DIAGNOSTIC
+#     wolf-lang#427 rewrote both surfaces. The pages quote the tool's DIAGNOSTIC
 #     stream, and the protocol line they drop is where `pass` and
 #     `trap_message` live.
 #   * APPENDIX E'S HELP TRANSCRIPT DOES NOT RE-RECORD, PREDICTED TO
@@ -932,7 +932,7 @@
 #     `docs/diagnostics.md` at both revisions and diffed both ways.
 #   * `[conf.exit]` CHANGED ZERO FENCES, PREDICTED ZERO. Five
 #     directives carry `exit=1` and all five are programs that RAN and
-#     returned an error; bs46's guard had been holding them. What the
+#     returned an error; wolf-book#51's guard had been holding them. What the
 #     clause DID change is the rig: `wolf run` on a rejected program
 #     exits 2 at this pin and exited 1 at the last one (measured on
 #     both archives), so the two workarounds retire — see
@@ -941,18 +941,18 @@
 #     clean program answers `"verdict":"pass"` at `"phase_reached":
 #     "wir"`, where 0.2.15 answered `"unsupported"` at the same phase.
 #     Predicted, and it is the ch07 ledger row wolf-lang#150 has
-#     carried since bs12: the compiler has a second reader-showable
+#     carried since the ledger sweep: the compiler has a second reader-showable
 #     voice.
 #   * EXERCISE 8-7 DID NOT FLIP, PREDICTED TO FLIP, AND ITS BLOCKER IS
-#     A DIFFERENT ONE NOW. s173 landed `pool[h].next = k` as a place
+#     A DIFFERENT ONE NOW. wolf-lang#442 landed `pool[h].next = k` as a place
 #     write, so the row's stated blocker is false. Measured at this
 #     pair, the LRU walk's `cur != tail` is what stops it: `wolf run`
 #     answers "cannot compile this yet -- `==` on a container, tuple or
 #     handle (no `Eq` for these this edition)" and exits 4, and lupin
 #     answers "unsupported: handle is not a `Map` key" and exits 4.
 #     Both refuse, in different words, at a construct neither the old
-#     blocker nor s173 names. The row is RE-MEASURED, not removed —
-#     the ch05/ex5-8 shape from bs50, one chapter over.
+#     blocker nor wolf-lang#442 names. The row is RE-MEASURED, not removed —
+#     the ch05/ex5-8 shape from wolf-book#59, one chapter over.
 #   * AND wolf-lang#431 REPRODUCES ON LINUX AT THE RELEASED PIN, which
 #     its own issue says it does not. See the ch11 and ch14 rows.
 #   * wolf-lang#449 COSTS THIS BOOK ZERO SITES, and the zero is a
@@ -966,7 +966,7 @@
 #     call's extent": 0 hits. A per-program verdict diff against the
 #     0.2.15 archive, both directions, shows NO program moving from
 #     accepted to refused; the only 29 moves are `unsupported` ->
-#     `pass`, which is s169's default-lane verdict and not a behaviour
+#     `pass`, which is wolf-lang#427's default-lane verdict and not a behaviour
 #     change.
 #     THE SEARCH WAS PROVED CAPABLE OF FINDING IT before the zero was
 #     believed (wave 45's seventh shape: a search that cannot reach the
@@ -980,7 +980,7 @@
 #     `1`, and the same shape with the `else` arm deleted is `pass` at
 #     0.2.16. Four legs, one archive, one grep that fires.
 repo = "wolffe-lang/wolf-lang"
-# ---- bs53, wave 48: wolf 0.2.17 + lupin 0.1.40 — the compiler's
+# ---- wolf-book#63, wave 48: wolf 0.2.17 + lupin 0.1.40 — the compiler's
 #      half exact, the interpreter's half 72 commits ----
 #
 # wolf-lang at the v0.2.17 release tag (`02afce8`), TAKEN FROM THE
@@ -988,7 +988,7 @@ repo = "wolffe-lang/wolf-lang"
 # published digest before unpacking:
 # `wolf-0.2.17-x86_64-unknown-linux-gnu.tar.gz` sha256
 # a95d0f0f8fe384fdb70047bb893c857573cc62dd10b2967ab7788fc9a8ce24ce.
-# Every member hashed BY NAME (docs/audit/bs53-results.md):
+# Every member hashed BY NAME (wolf-book#63's results note):
 #
 #   wolf                 5cdd936e...   <- the pin of record
 #   wolf-cimport-worker  7031dd13...
@@ -1002,7 +1002,7 @@ repo = "wolffe-lang/wolf-lang"
 #   paired with lupin 0.1.40 (reference interpreter), pin 93a5fe5
 #   lupin 0.1.40 (wolf-interp, reference interpreter at pin 93a5fe5)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs53-prediction.md (committed
+# PREDICTED TO THE CHARACTER in wolf-book#63's prediction note (committed
 # at e4991f1, before either archive was downloaded) and measured
 # byte-identical. The compiler's half is EXACT: it names 0.1.40 and this
 # file pins 0.1.40. The interpreter's half names `93a5fe5`, v0.2.16's
@@ -1018,7 +1018,7 @@ repo = "wolffe-lang/wolf-lang"
 # reach no sample: no book program stores a place into an index, the
 # runner reads no record span, and the book's `lupin conform-run`
 # blocks are all the explorer's, which keeps its private root.
-# ---- bs54, wave 50: wolf 0.2.18 + lupin 0.1.41 — the point release,
+# ---- wolf-book#64, wave 50: wolf 0.2.18 + lupin 0.1.41 — the point release,
 #      the compiler's half exact, the interpreter's half 152 commits ----
 #
 # wolf-lang at the v0.2.18 release tag (`ec56a08`), TAKEN FROM THE
@@ -1026,7 +1026,7 @@ repo = "wolffe-lang/wolf-lang"
 # published digest before unpacking:
 # `wolf-0.2.18-x86_64-unknown-linux-gnu.tar.gz` sha256
 # da027bf9da4c5a9dfa42c4ac6c7da3072ffce84922916650f024af83701e6bd4.
-# Every member hashed BY NAME (docs/audit/bs54-results.md):
+# Every member hashed BY NAME (wolf-book#64's results note):
 #
 #   wolf                 a9556245...   <- the pin of record
 #   wolf-cimport-worker  b2525d00...
@@ -1040,7 +1040,7 @@ repo = "wolffe-lang/wolf-lang"
 #   paired with lupin 0.1.41 (reference interpreter), pin 93a5fe5
 #   lupin 0.1.41 (wolf-interp, reference interpreter at pin 93a5fe5)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs54-prediction.md (committed
+# PREDICTED TO THE CHARACTER in wolf-book#64's prediction note (committed
 # at 64a8e35, before either archive was downloaded) and measured
 # byte-identical. The compiler's half is EXACT: it names 0.1.41 and this
 # file pins 0.1.41. The interpreter's half names `93a5fe5`, v0.2.16's
@@ -1061,7 +1061,7 @@ repo = "wolffe-lang/wolf-lang"
 # and C-1). Two prose claims moved with EG1 — §5.3's `best` and ch31's
 # shard papercut said an element binding made `xs.len` unreadable, and
 # it no longer does.
-# ---- bs55, wave 52: wolf 0.2.19 + lupin 0.1.42 — EG2 and the header
+# ---- wolf-book#65, wave 52: wolf 0.2.19 + lupin 0.1.42 — EG2 and the header
 #      reads; both halves of the pair EXACT, the distance one release ----
 #
 # wolf-lang at the v0.2.19 release tag (`c2401f0`), TAKEN FROM THE
@@ -1069,7 +1069,7 @@ repo = "wolffe-lang/wolf-lang"
 # published digest before unpacking:
 # `wolf-0.2.19-x86_64-unknown-linux-gnu.tar.gz` sha256
 # 9f3873d80118681a583a7bc00ead8d00186d447d2584aea75bc65a81f8238c8e.
-# Every member hashed BY NAME (docs/audit/bs55-evidence/members.txt):
+# Every member hashed BY NAME (wolf-book#65's `members.txt`):
 #
 #   wolf                 3821bfaa...   <- the pin of record
 #   wolf-cimport-worker  65498b6a...
@@ -1083,7 +1083,7 @@ repo = "wolffe-lang/wolf-lang"
 #   paired with lupin 0.1.42 (reference interpreter), pin ec56a08
 #   lupin 0.1.42 (wolf-interp, reference interpreter at pin ec56a08)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs55-prediction.md (committed
+# PREDICTED TO THE CHARACTER in wolf-book#65's prediction note (committed
 # at 51725fe, before either archive was downloaded) and measured
 # byte-identical. The compiler's half is EXACT on both fields: it names
 # 0.1.42 and `ec56a08`, and lupin 0.1.42 prints `ec56a08`. The
@@ -1098,7 +1098,7 @@ repo = "wolffe-lang/wolf-lang"
 # push's plain copy, wolf-book#57) or moves an element at all. Control
 # (0.2.18 / 0.1.41) and subject on the unedited tree: 0 program
 # failures, 0 flips; the four console failures are the four stamps.
-# ---- bs58, wave 53: wolf 0.2.21 + lupin 0.1.44 — `match` over the
+# ---- wolf-book#70, wave 53: wolf 0.2.21 + lupin 0.1.44 — `match` over the
 #      value; the compiler's half EXACT, the distance one release ----
 #
 # wolf-lang at the v0.2.21 release tag (`dfcc2f1`), TAKEN FROM THE
@@ -1106,7 +1106,7 @@ repo = "wolffe-lang/wolf-lang"
 # published digest before unpacking:
 # `wolf-0.2.21-x86_64-unknown-linux-gnu.tar.gz` sha256
 # 09e0a6f55d9bc1a707b3eb69b32912e03418c37069fff726eed4685bd5812cd2.
-# Every member hashed BY NAME (docs/audit/bs58-evidence/members.txt):
+# Every member hashed BY NAME (wolf-book#70's `members.txt`):
 #
 #   wolf                 8adbe35d...   <- the pin of record
 #   wolf-cimport-worker  6293a86a...
@@ -1120,7 +1120,7 @@ repo = "wolffe-lang/wolf-lang"
 #   paired with lupin 0.1.44 (reference interpreter), pin cdde128
 #   lupin 0.1.44 (wolf-interp, reference interpreter at pin cdde128)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs58-prediction.md (committed
+# PREDICTED TO THE CHARACTER in wolf-book#70's prediction note (committed
 # at 68563a8, before either archive was downloaded) and measured
 # byte-identical. The book never pinned 0.2.20, so the span is two
 # releases and 246 commits. The compiler's half is EXACT (it names
@@ -1129,7 +1129,7 @@ repo = "wolffe-lang/wolf-lang"
 # `git rev-list --count cdde128a..dfcc2f13` = 91 commits, one release.
 #
 # What the release changed that the book can see: THREE FLIPS, all
-# bs57's pending rows for §6.6 (`match` over a fallible value, ruling
+# wolf-book#69's pending rows for §6.6 (`match` over a fallible value, ruling
 # #21, `[type.row.match]`), and nothing else. Control (0.2.19 / 0.1.42)
 # and subject on the unedited tree 68563a8: 0 program failures; the
 # four console failures are the four stamps; the 19 non-trap
@@ -1138,7 +1138,7 @@ repo = "wolffe-lang/wolf-lang"
 # #486's moving shorthand reach no book program. Spec: anchors 542 ->
 # 546 (none dropped), catalogue 176 -> 178 (E0611, E0816), grammar
 # unchanged.
-# ---- bs59, wave 53: wolf 0.2.22 + lupin 0.1.45 — the attribute set
+# ---- wolf-book#71, wave 53: wolf 0.2.22 + lupin 0.1.45 — the attribute set
 #      closes; the compiler's half EXACT, the distance one release ----
 #
 # wolf-lang at the v0.2.22 release tag (`8e36bc1`), TAKEN FROM THE
@@ -1146,7 +1146,7 @@ repo = "wolffe-lang/wolf-lang"
 # published digest before unpacking:
 # `wolf-0.2.22-x86_64-unknown-linux-gnu.tar.gz` sha256
 # df0f2fea26d9d26de5e577ee5d2cbabeaafe6d93ecfa447cb6be97ae442d8dba.
-# Every member hashed BY NAME (docs/audit/bs59-evidence/members.txt):
+# Every member hashed BY NAME (wolf-book#71's `members.txt`):
 #
 #   wolf                 56f90a92...   <- the pin of record
 #   wolf-cimport-worker  2437fe56...
@@ -1160,7 +1160,7 @@ repo = "wolffe-lang/wolf-lang"
 #   paired with lupin 0.1.45 (reference interpreter), pin dfcc2f1
 #   lupin 0.1.45 (wolf-interp, reference interpreter at pin dfcc2f1)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs59-prediction.md (committed
+# PREDICTED TO THE CHARACTER in wolf-book#71's prediction note (committed
 # at a8a88d3, before either archive was downloaded) and measured
 # byte-identical. The compiler's half is EXACT; the interpreter's names
 # v0.2.21's tag: `git rev-list --count dfcc2f13..8e36bc1a` = 222
@@ -1168,17 +1168,17 @@ repo = "wolffe-lang/wolf-lang"
 #
 # What the release changed that the book can see: NO FLIPS and FOUR
 # PROGRAMS that stopped meeting their fences, all four predicted by
-# name. `#[noalloc]` is E0817 (the attribute set is closed, kw01), so
+# name. `#[noalloc]` is E0817 (the attribute set is closed, wolf-lang#543), so
 # ex20-5 and ex20-8 are refused by `wolf run`; a module-private fn may
-# carry `*T` (K9(b) = B, kw02), so ch09's E1302 sample stopped being
+# carry `*T` (K9(b) = B, wolf-lang#549), so ch09's E1302 sample stopped being
 # refused; and lupin 0.1.45 no longer trims a cutset (wolf-interp#125),
 # so the chapter 6 capstone's `trim(".,;!?")` is declined on the one
 # machine that ran it. Each is rewritten in this bump, not pinned.
 # Narrowing casts, the `for`-piece E1010, the first-diagnostic rule and
-# the handle renumbering reach no book program (bs59-evidence/scan.py).
+# the handle renumbering reach no book program (wolf-book#71's `scan.py`).
 # Spec: anchors 546 -> 569 (none dropped), catalogue 178 -> 181 (E0817,
 # E0818, E1306), grammar unchanged.
-# ---- bs60, wave 53: wolf 0.2.23 + lupin 0.1.46 — module state, exact
+# ---- wolf-book#72, wave 53: wolf 0.2.23 + lupin 0.1.46 — module state, exact
 #      layout, int/pointer; the compiler's half EXACT, the distance one
 #      release ----
 #
@@ -1187,7 +1187,7 @@ repo = "wolffe-lang/wolf-lang"
 # published digest before unpacking:
 # `wolf-0.2.23-x86_64-unknown-linux-gnu.tar.gz` sha256
 # 6f505eb542d340d3f818e6b4de57ef13736d0186b8b4efae999aa4aa1a4e44b0.
-# Every member hashed BY NAME (docs/audit/bs60-evidence/members.txt):
+# Every member hashed BY NAME (wolf-book#72's `members.txt`):
 #
 #   wolf                 97b5404b...   <- the pin of record
 #   wolf-cimport-worker  23599021...
@@ -1201,7 +1201,7 @@ repo = "wolffe-lang/wolf-lang"
 #   paired with lupin 0.1.46 (reference interpreter), pin 8e36bc1
 #   lupin 0.1.46 (wolf-interp, reference interpreter at pin 8e36bc1)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs60-prediction.md (committed
+# PREDICTED TO THE CHARACTER in wolf-book#72's prediction note (committed
 # at aaf28b1, before either archive was downloaded) and measured
 # byte-identical. The compiler's half is EXACT; the interpreter's names
 # v0.2.22's tag: `git rev-list --count 8e36bc1a..8edac3ee` = 200
@@ -1209,22 +1209,22 @@ repo = "wolffe-lang/wolf-lang"
 #
 # What the release changed that the book can see: NO FLIPS and no
 # program that stopped meeting its verdict. Five diagnostics moved
-# under fences that still hold: E0708's headline and note (kw08: a
+# under fences that still hold: E0708's headline and note (wolf-lang#573: a
 # `#[repr(c)]` struct's layout is a comptime fact now, so the note says
 # how to get one; ex18-4), E0817's list of implemented attributes
-# (kw08, kw09; ex20-5, ex20-8), and chapter 18's two module-level
+# (wolf-lang#573, wolf-lang#576; ex20-5, ex20-8), and chapter 18's two module-level
 # `const` witnesses, whose failed comptime `assert` is now reported
-# twice, once at the call site and once by kw09's module-state
+# twice, once at the call site and once by wolf-lang#576's module-state
 # evaluation (wolf-lang#584, filed by this bump; the page prints what
 # the compiler prints). Four of the five predicted by name; the
-# doubling was missed and is explained in bs60-results.md. The
-# int/pointer casts (kw06) compile exercise 9-4 and B-11 natively now,
+# doubling was missed and was explained in a results note at the time. The
+# int/pointer casts compile exercise 9-4 and B-11 natively now,
 # which moves a ledger row and no fence (trap fences carry no
 # graduation probe). Volatile, packed/align, `#[section]` and `extern
-# "c" let` reach no book program (bs60-evidence/scan.py).
+# "c" let` reach no book program (wolf-book#72's `scan.py`).
 # Spec: anchors 569 -> 586 (none dropped), catalogue 181 -> 185 (E0819,
-# E0820, E0821, E1307), grammar MOVES (`extern_let_item`, kw09).
-# ---- bs63, wave 53: wolf 0.2.25 + lupin 0.1.48 — two releases at once
+# E0820, E0821, E1307), grammar MOVES (`extern_let_item`, wolf-lang#576).
+# ---- wolf-book#75, wave 53: wolf 0.2.25 + lupin 0.1.48 — two releases at once
 #      (the book never pinned 0.2.24); the compiler's half EXACT, the
 #      distance one release ----
 #
@@ -1233,12 +1233,12 @@ repo = "wolffe-lang/wolf-lang"
 # published digest before unpacking:
 # `wolf-0.2.25-x86_64-unknown-linux-gnu.tar.gz` sha256
 # 9d91f533ba233bfa0ae5490b567c4b9e15cb77c3e7c997912828ef2b7b2183f8.
-# Every member hashed BY NAME (docs/audit/bs63-evidence/members.txt):
+# Every member hashed BY NAME (wolf-book#75's `members.txt`):
 #
 #   wolf                 8373b0cd...   <- the pin of record
 #   wolf-cimport-worker  9c423c74...
 #   libwolf_rt.a         6ac563e7...
-#   libwolf_rt_none.a    110f062a...   <- new member since 0.2.24 (kw12)
+#   libwolf_rt_none.a    110f062a...   <- new member since 0.2.24
 #   wolf.1               2d9e4aba...   <- the version line moves
 #   _wolf                a368c8ec...   <- same as 0.2.24
 #   wolf.bash            1b1d8853...   <- same as 0.2.24
@@ -1248,24 +1248,24 @@ repo = "wolffe-lang/wolf-lang"
 #   paired with lupin 0.1.48 (reference interpreter), pin 294d626
 #   lupin 0.1.48 (wolf-interp, reference interpreter at pin 294d626)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs63-prediction.md (committed
+# PREDICTED TO THE CHARACTER in wolf-book#75's prediction note (committed
 # at aa1e4b5, before either archive was downloaded) and measured
 # byte-identical. The interpreter's half names v0.2.24's tag:
 # `git rev-list --count 294d626..6710f9e0` = 50 commits, one release.
 #
 # What the two releases changed that the book can see: NO FLIPS and no
 # program that stopped meeting its verdict. 0.2.24 folds the doubled
-# E0710 record bs60 printed in chapter 18 back into one (wolf-lang#584),
-# and `wolf --help` grows `prelude` (s212); 0.2.25 (s214: #598, #601,
+# E0710 record wolf-book#72 printed in chapter 18 back into one (wolf-lang#584),
+# and `wolf --help` grows `prelude`; 0.2.25 (wolf-lang#607: #598, #601,
 # #600) changes no answer any book program prints, on native, checked
 # or release, measured over all 577 programs the runner executes
-# (bs63-evidence/sweep-*.jsonl; release rows that move between two
+# (wolf-book#75's `sweep-*.jsonl`; release rows that move between two
 # identical runs are the scheduler's and UB's, named in the results).
 # No program has a module `var`, `extern "c" let` storage, an atomic, a
 # declared `fence` or a wolf `>>`.
 # Spec: anchors 586 -> 595 (none dropped), catalogue 185 -> 187 (E1308,
 # E1309), grammar unchanged.
-# ---- bs64, wave 53: wolf 0.2.26 + lupin 0.1.49 — the compiler's half
+# ---- wolf-book#76, wave 53: wolf 0.2.26 + lupin 0.1.49 — the compiler's half
 #      EXACT, the interpreter's clause now TWO releases back ----
 #
 # wolf-lang at the v0.2.26 release tag (`89dc139`), TAKEN FROM THE
@@ -1273,11 +1273,11 @@ repo = "wolffe-lang/wolf-lang"
 # published digest before unpacking:
 # `wolf-0.2.26-x86_64-unknown-linux-gnu.tar.gz` sha256
 # 05acdc5ea2f261f67cf48f4a174cff780a8c765e5f447354e1712d488e5a8064.
-# Every member hashed BY NAME (docs/audit/bs64-evidence/members.txt):
+# Every member hashed BY NAME (wolf-book#76's `members.txt`):
 #
 #   wolf                 272e0888...   <- the pin of record
 #   wolf-cimport-worker  f05db3d1...
-#   libwolf_rt.a         679d77e1...   <- s200's byte scan and copy, s215
+#   libwolf_rt.a         679d77e1...   <- the byte scan and copy, the descriptor map
 #   libwolf_rt_none.a    11708550...
 #   wolf.1               99ac2a0a...   <- the version line moves
 #   _wolf                a368c8ec...   <- same as 0.2.25
@@ -1288,7 +1288,7 @@ repo = "wolffe-lang/wolf-lang"
 #   paired with lupin 0.1.49 (reference interpreter), pin 294d626
 #   lupin 0.1.49 (wolf-interp, reference interpreter at pin 294d626)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs64-prediction.md (committed
+# PREDICTED TO THE CHARACTER in wolf-book#76's prediction note (committed
 # at 6d90749, before either archive was downloaded) and measured
 # byte-identical. The interpreter's clause still names v0.2.24's tag,
 # which is now TWO releases back: `git rev-list --count
@@ -1296,9 +1296,9 @@ repo = "wolffe-lang/wolf-lang"
 #
 # What the release changed that the book can see: NO FLIPS and no
 # program that stopped meeting its verdict, measured over all 577
-# programs the runner executes (bs64-evidence/sweep-*.jsonl). E1010's
+# programs the runner executes (wolf-book#76's `sweep-*.jsonl`). E1010's
 # note names `copy region` (ch08's three E1010 transcripts); `wolf audit`
-# prints a reason line per capability (s217: ch24's `pkg/acquired` twice,
+# prints a reason line per capability (ch24's `pkg/acquired` twice,
 # 24-6, appendix E's `pkg/promote`); the stamps and the interface
 # toolchain line. #618 refuses no book program (none holds a call's
 # `str` result past a region). The three ruled spellings are new
@@ -1306,7 +1306,7 @@ repo = "wolffe-lang/wolf-lang"
 # integers (#51, ch02 §2.3, ch05 §5.6), `copy region` (#56, ch08 §8.2).
 # Spec: anchors 595 -> 607 (none dropped), catalogue 187 -> 187,
 # grammar unchanged.
-# ---- bs65, wave 53: wolf 0.2.28 + lupin 0.1.51 — two releases, the
+# ---- wolf-book#77, wave 53: wolf 0.2.28 + lupin 0.1.51 — two releases, the
 #      archive now carries std/, the interpreter's clause FOUR back ----
 #
 # wolf-lang at the v0.2.28 release tag (`f71ece8`), TAKEN FROM THE
@@ -1314,13 +1314,13 @@ repo = "wolffe-lang/wolf-lang"
 # published digest before unpacking:
 # `wolf-0.2.28-x86_64-unknown-linux-gnu.tar.gz` sha256
 # 3215f3219c5c6c3b84f0f9abf421cdaecec5b81cf42d92b6c64475f95ad199aa
-# (kasumi and hasu; nomad-1 took the macOS arm64 archive, 656ab553...).
-# Every member hashed BY NAME (docs/audit/bs65-evidence/*/subject-members.txt):
+# (the 16-cpu Linux host and the second host; the M5 Pro laptop took the macOS arm64 archive, 656ab553...).
+# Every member hashed BY NAME (wolf-book#77's `subject-members.txt`):
 #
 #   wolf                 39644daa...   <- the pin of record
 #   wolf-cimport-worker  d0e63dec...
-#   libwolf_rt.a         d856cb81...   <- s228's handle tables, s230's shims
-#   libwolf_rt_none.a    362c112f...   <- s223's ambient pair
+#   libwolf_rt.a         d856cb81...   <- the handle tables, wolf-lang#712's shims
+#   libwolf_rt_none.a    362c112f...   <- wolf-lang#646's ambient pair
 #   wolf.1               d8d1f28c...   <- the std paragraph, the version
 #   _wolf                a368c8ec...   <- same as 0.2.26
 #   wolf.bash            1b1d8853...   <- same as 0.2.26
@@ -1331,13 +1331,13 @@ repo = "wolffe-lang/wolf-lang"
 #   paired with lupin 0.1.51 (reference interpreter), pin 294d626
 #   lupin 0.1.51 (wolf-interp, reference interpreter at pin 294d626)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs65-prediction.md (committed
+# PREDICTED TO THE CHARACTER in wolf-book#77's prediction note (committed
 # at 94acb67, before either archive was downloaded) and measured
 # byte-identical on three hosts. The interpreter's clause still names
 # v0.2.24's tag, now FOUR releases back: `294d626..f71ece8e` = 541
 # commits, four releases (v0.2.25 .. v0.2.28).
 #
-# THE ARCHIVE CARRIES THE STANDARD LIBRARY (s204, ruling #59, since
+# THE ARCHIVE CARRIES THE STANDARD LIBRARY (wolf-lang#647, since
 # 0.2.27): `std/` beside `wolf` is the default std root, so `use std.io`
 # resolves from the archive whole and is E0301 from a `wolf` with no
 # `std/` beside it. No book program writes `use std.…`, but a method
@@ -1346,7 +1346,7 @@ repo = "wolffe-lang/wolf-lang"
 # interface` lists that module and folds it into the root's hashes
 # (`b7a67a58…` -> `c8e04b6d…`, wolf-lang#721); exercise 5-8, pending,
 # reaches the type checker (E0401, E0403) where a bare `wolf` stops at
-# resolve. RULED (the orchestrator, bs65): the book prints what a reader
+# resolve. RULED (the orchestrator, wolf-book#77): the book prints what a reader
 # installs, the archive whole. The book's CI builds `wolf` from source,
 # so its samples lane now stages `std/` beside that `wolf` exactly as
 # `cargo xtask dist` does (wolf-std at wolf-lang's STD-PIN, the two
@@ -1355,17 +1355,17 @@ repo = "wolffe-lang/wolf-lang"
 #
 # What the two releases changed that the book can see: NO FLIP and no
 # program that stopped meeting its verdict, measured over all 580
-# programs the runner executes on three hosts (bs65-evidence/sweep-*).
+# programs the runner executes on three hosts (wolf-book#77's `sweep-*`).
 # The stamps; the interface toolchain line (ch22, 22-13); E1504's
-# `--explain` (ch24) and `wolf --help`'s std paragraph (appendix E);
+# `--explain` and `wolf --help`'s std paragraph (appendix E);
 # lupin's std-root message (exercise 5-8). The checked machine runs
-# structured concurrency (s226, ruling #63): 93 of the book's programs it
+# structured concurrency (wolf-lang#657): 93 of the book's programs it
 # declined now run there, ex16-7 and ex16-8 among them, and one
 # (exercise 33-7) runs past every timeout there. E1010's new
-# rules (s227, s229) refuse no book program newly; one already refused
+# rules refuse no book program newly; one already refused
 # (§16.1's ring) gains a second E1010. Spec: anchors 607 -> 634 (none
 # dropped), catalogue 187 -> 187, grammar unchanged.
-# ---- bs66, wave 53: wolf 0.2.29 + lupin 0.1.52 — one release, the
+# ---- wolf-book#78, wave 53: wolf 0.2.29 + lupin 0.1.52 — one release, the
 #      bundled std moves to d7c2968, the interpreter's clause FIVE back ----
 #
 # wolf-lang at the v0.2.29 release tag (`6ffe7c6`), TAKEN FROM THE
@@ -1374,13 +1374,13 @@ repo = "wolffe-lang/wolf-lang"
 # fresh download (`sha256sum -c` OK, the unpacked tree identical):
 # `wolf-0.2.29-x86_64-unknown-linux-gnu.tar.gz` sha256
 # ae466e85418a48758460a981c9fab690462f779dae967cface86c555e649d7c1
-# (kasumi; macOS and windows are the book's CI samples lanes, built from
+# (the 16-cpu Linux host; macOS and windows are the book's CI samples lanes, built from
 # this rev). Every member hashed BY NAME
-# (docs/audit/bs66-evidence/kasumi/subject-members.txt):
+# (wolf-book#78's `subject-members.txt`):
 #
 #   wolf                 07f12158...   <- the pin of record
 #   wolf-cimport-worker  ebd3b809...
-#   libwolf_rt.a         fa0a0ae5...   <- s231's pool, s232's signal table
+#   libwolf_rt.a         fa0a0ae5...   <- wolf-lang#716's pool, wolf-lang#715's signal table
 #   libwolf_rt_none.a    fdd229bb...
 #   wolf.1               f51a5b5a...   <- `wolf lsp --std-root`, the version
 #   _wolf                a368c8ec...   <- same as 0.2.28
@@ -1393,7 +1393,7 @@ repo = "wolffe-lang/wolf-lang"
 #   paired with lupin 0.1.52 (reference interpreter), pin 294d626
 #   lupin 0.1.52 (wolf-interp, reference interpreter at pin 294d626)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs66-prediction.md (committed
+# PREDICTED TO THE CHARACTER in wolf-book#78's prediction note (committed
 # at 38b91a3, before either archive was downloaded) and measured
 # byte-identical. The interpreter's clause still names v0.2.24's tag,
 # now FIVE releases back: `294d626..6ffe7c60` = 611 commits, five
@@ -1408,22 +1408,22 @@ repo = "wolffe-lang/wolf-lang"
 #
 # What the release changed that the book can see: NO FLIP and no
 # program that stopped meeting its verdict, measured over all 580
-# programs the runner executes (bs66-evidence/kasumi/sweep-*): lupin 0
+# programs the runner executes (wolf-book#78's `sweep-*`): lupin 0
 # rows, native 0, checked 0, release the scheduler's and UB's noise.
 # The stamps (ch01, colophon) and the interface toolchain line (ch22,
 # 22-13) are the four transcripts that move. Exercise 33-7 still runs
 # past every timeout on the checked machine (wolf-lang#720).
 #
-# What the release ADDS and the book has no page for (bs66-results.md):
+# What the release ADDS and the book has no page for (wolf-book#78's results note):
 # the signal set of twenty listenable meanings and eight send-only, a
 # published bit's permanence ([os.signal.set.stable]), `os_pid`,
 # `os_ppid`, `os_signal_send`, `os_signal_number`, `os_signal_ignored`
-# (measured on the four machines, bs66-evidence/kasumi/probes.txt: lupin
+# (measured on the four machines, wolf-book#78's `probes.txt`: lupin
 # refuses `os_signal_send` and `os_signal_ignored` by name), a worker
-# per parked task (s231), `wolf lsp --std-root` (s235). No book program
+# per parked task, `wolf lsp --std-root`. No book program
 # names any of them. Spec: anchors 634 -> 640 (none dropped), catalogue
 # 187 -> 187, grammar unchanged.
-# ---- bs67, crawl 54: wolf 0.2.30 + lupin 0.1.53 — one release, the
+# ---- wolf-book#81, crawl 54: wolf 0.2.30 + lupin 0.1.53 — one release, the
 #      bundled std moves to fd6bcdc, the interpreter's clause SIX back ----
 #
 # wolf-lang at the v0.2.30 release tag (`1b37f36`), TAKEN FROM THE
@@ -1432,13 +1432,13 @@ repo = "wolffe-lang/wolf-lang"
 # fresh download (`sha256sum -c` OK, the unpacked tree identical):
 # `wolf-0.2.30-x86_64-unknown-linux-gnu.tar.gz` sha256
 # 4e55b39ed243d3e8ed3be24f716186529e1942935464476d47c4bc983329fe89
-# (kasumi; macOS and windows are the book's CI samples lanes, built from
+# (the 16-cpu Linux host; macOS and windows are the book's CI samples lanes, built from
 # this rev). Every member hashed BY NAME
-# (docs/audit/bs67-evidence/kasumi/subject-members.txt):
+# (wolf-book#81's `subject-members.txt`):
 #
 #   wolf                 06164156...   <- the pin of record
 #   wolf-cimport-worker  c12dd092...
-#   libwolf_rt.a         b0fb9bce...   <- s234's and s236's shims, s755
+#   libwolf_rt.a         b0fb9bce...   <- wolf-lang#725's and wolf-lang#747's shims, wolf-lang#757
 #   libwolf_rt_none.a    4c9650a1...
 #   wolf.1               d3687313...   <- the version
 #   _wolf                a368c8ec...   <- same as 0.2.29
@@ -1451,7 +1451,7 @@ repo = "wolffe-lang/wolf-lang"
 #   paired with lupin 0.1.53 (reference interpreter), pin 294d626
 #   lupin 0.1.53 (wolf-interp, reference interpreter at pin 294d626)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs67-prediction.md (committed
+# PREDICTED TO THE CHARACTER in wolf-book#81's prediction note (committed
 # at 27d6dff, before either archive was downloaded) and measured
 # byte-identical. The interpreter's clause still names v0.2.24's tag,
 # now SIX releases back: `294d626..1b37f368` = 717 commits, six
@@ -1465,17 +1465,17 @@ repo = "wolffe-lang/wolf-lang"
 # reaches `std.range`, which did not move: both of its hashes hold.
 #
 # What the release changed that the book can see, measured in
-# docs/audit/bs67-results.md (the sweep of every program the runner
-# executes, bs67-evidence/kasumi/sweep-*): at the unedited head, the
+# wolf-book#81's results note (the sweep of every program the runner
+# executes, wolf-book#81's `sweep-*`): at the unedited head, the
 # stamps (ch01, colophon) and the interface toolchain line (ch22, 22-13)
 # and nothing else in the samples gate.
 # What the release ADDS is chapter 34's subject: the std that names all
-# twenty-eight meanings (ruling #74), `signal.send`, `number`,
+# twenty-eight meanings, `signal.send`, `number`,
 # `ignored`, `env.pid`, `ppid`; and, with no std wrapper in this
-# archive, s236's ids and owners and s234's terminal size, characters
+# archive, wolf-lang#747's ids and owners and wolf-lang#725's terminal size, characters
 # and wait. Spec: anchors 640 -> 648 (none dropped), catalogue 187 ->
 # 187 (E1010's explanation grows), grammar unchanged.
-# ---- bs68, crawl 54: wolf 0.2.32 + lupin 0.1.54 — two releases (0.2.31,
+# ---- wolf-book#82, crawl 54: wolf 0.2.32 + lupin 0.1.54 — two releases (0.2.31,
 #      0.2.32), the bundled std moves to d37c911, the interpreter's clause
 #      EIGHT back ----
 #
@@ -1485,9 +1485,9 @@ repo = "wolffe-lang/wolf-lang"
 # fresh download (`sha256sum -c` OK, the unpacked tree identical):
 # `wolf-0.2.32-x86_64-unknown-linux-gnu.tar.gz` sha256
 # 4c37f9c5dc3d8830c06810948027d38bdbc375dc5524ab23127b0ada0907d851
-# (kasumi; macOS and windows are the book's CI samples lanes, built from
+# (the 16-cpu Linux host; macOS and windows are the book's CI samples lanes, built from
 # this rev). Every member hashed BY NAME
-# (docs/audit/bs68-evidence/kasumi/subject-members.txt):
+# (wolf-book#82's `subject-members.txt`):
 #
 #   wolf                 81bdf8d4...   <- the pin of record
 #   wolf-cimport-worker  0498e8e1...
@@ -1505,7 +1505,7 @@ repo = "wolffe-lang/wolf-lang"
 #   paired with lupin 0.1.54 (reference interpreter), pin 294d626
 #   lupin 0.1.54 (wolf-interp, reference interpreter at pin 294d626)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs68-prediction.md (committed
+# PREDICTED TO THE CHARACTER in wolf-book#82's prediction note (committed
 # at b42f6a9, before either archive was downloaded) and measured
 # byte-identical. The interpreter's clause still names v0.2.24's tag,
 # now EIGHT releases back: `294d626..72de141f` = 913 commits, eight
@@ -1520,33 +1520,33 @@ repo = "wolffe-lang/wolf-lang"
 # ch22's interface listing reaches `std.range`, which did not move.
 #
 # What the two releases changed that the book can see, measured in
-# docs/audit/bs68-results.md (the sweep of every program the runner
-# executes, bs68-evidence/kasumi/sweep-*): at the unedited head, the
+# wolf-book#82's results note (the sweep of every program the runner
+# executes, wolf-book#82's `sweep-*`): at the unedited head, the
 # stamps (ch01, colophon) and the interface toolchain line (ch22, 22-13)
 # in the samples gate; and on the checked machine, exercise 33-7, which
 # answers `answered 4 questions on 2 connections` now where every
-# earlier pin ran it past the timeout (s244, wolf-lang#720, closed).
+# earlier pin ran it past the timeout (wolf-lang#776, wolf-lang#720, closed).
 # What they ADD and the book now teaches: the shift rule (§3.3,
-# `[type.int.shift]`, ruling #77 A); exit 71 when the runtime cannot make
+# `[type.int.shift]`); exit 71 when the runtime cannot make
 # its readiness set or signal hub before `main` (§33.3, §34.1, ruling
 # #80); the poll of the children (`os_wait_poll`, a stop as `256 + N`,
-# ruling #84) and the group calls (ruling #79) as builtins (§34.5). Spec:
+# as decided) and the group calls as builtins (§34.5). Spec:
 # anchors 648 -> 661 (none dropped), catalogue 187 -> 187, grammar
 # unchanged.
-# ---- bs69, crawl 54: wolf 0.2.33 + lupin 0.1.54 — one release, the five
-#      calls (s246, ruling #88), the bundled std moves to cceda63; the
+# ---- wolf-book#85, crawl 54: wolf 0.2.33 + lupin 0.1.54 — one release, the five
+#      calls (wolf-lang#789), the bundled std moves to cceda63; the
 #      interpreter's clause NINE back ----
 #
 # wolf-lang at the v0.2.33 release tag (`85dab5d`), TAKEN FROM THE
 # RELEASE ARCHIVE (release 417610226) and matched against the release's
 # published digest before unpacking, then read a second time from a
 # fresh download (`sha256sum -c` OK, the unpacked tree identical), on
-# kasumi (gh) and on hasu (curl against the public API):
+# On the 16-cpu Linux host (gh) and on the second host (curl against the public API):
 # `wolf-0.2.33-x86_64-unknown-linux-gnu.tar.gz` sha256
 # 4f955e8dfe6eaafa441903eeba43c009c4ec2b45a8da09fe13431e8b12340af8
 # (macOS and windows are the book's CI samples lanes, built from this
 # rev). Every member hashed BY NAME
-# (docs/audit/bs69-evidence/kasumi/subject-members.txt, and hasu's,
+# (wolf-book#85's `subject-members.txt`, and the second host's,
 # identical):
 #
 #   wolf                 58e4ade4...   <- the pin of record
@@ -1566,7 +1566,7 @@ repo = "wolffe-lang/wolf-lang"
 #   paired with lupin 0.1.54 (reference interpreter), pin 294d626
 #   lupin 0.1.54 (wolf-interp, reference interpreter at pin 294d626)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs69-prediction.md (committed
+# PREDICTED TO THE CHARACTER in wolf-book#85's prediction note (committed
 # at d9b804b, before the archive was downloaded) and measured
 # byte-identical. The interpreter's clause still names v0.2.24's tag,
 # now NINE releases back: `294d626..85dab5d7` = 955 commits, nine
@@ -1574,7 +1574,7 @@ repo = "wolffe-lang/wolf-lang"
 #
 # THE BUNDLED STD IS wolf-std `cceda63` (0.2.31 and 0.2.32 shipped
 # `d37c911`); the tree differs in `std/process/process.lu`,
-# `std/signal/signal.lu` and `STD-REV` only: ruling #85's
+# `std/signal/signal.lu` and `STD-REV` only: the
 # `process.Status`, `process.poll`, `Group` and its four calls, and
 # `signal.send_group`, `send_all`, `last`, `realtime`, `text`, `host`.
 # The book's CI stages that tree beside its source-built `wolf` and holds
@@ -1582,8 +1582,8 @@ repo = "wolffe-lang/wolf-lang"
 # ch22's interface listing reaches `std.range`, which did not move.
 #
 # What the release changed that the book can see, measured in
-# docs/audit/bs69-results.md (the sweep of every program the runner
-# executes, bs69-evidence/kasumi/sweep-*): at the unedited head, the
+# wolf-book#85's results note (the sweep of every program the runner
+# executes, wolf-book#85's `sweep-*`): at the unedited head, the
 # stamps (ch01, colophon) and the interface toolchain line (ch22, 22-13)
 # in the samples gate, and nothing else on any machine. What it ADDS and
 # the book now teaches: chapter 34 on the std this archive bundles (the
@@ -1592,8 +1592,8 @@ repo = "wolffe-lang/wolf-lang"
 # `os_exit_signal`, `os_wait_status_core`, `os_wait_poll_core`). Spec:
 # anchors 661 -> 664 (none dropped), catalogue 187 -> 187, grammar
 # unchanged.
-# ---- bs70, crawl 54: wolf 0.2.34 + lupin 0.1.55 — one release each, the
-#      fork (s247, rulings #90, #95) and the editor's calls (s248, ruling
+# ---- wolf-book#90, crawl 54: wolf 0.2.34 + lupin 0.1.55 — one release each, the
+#      fork (wolf-lang#803) and the editor's calls (wolf-lang#804, ruling
 #      #97), the bundled std moves to e036bec; the interpreter's clause
 #      TEN back ----
 #
@@ -1601,11 +1601,11 @@ repo = "wolffe-lang/wolf-lang"
 # RELEASE ARCHIVE (release 419552903) and matched against the release's
 # published digest before unpacking, then read a second time from a
 # fresh download (`sha256sum -c` OK, the unpacked tree identical), on
-# kasumi (gh): `wolf-0.2.34-x86_64-unknown-linux-gnu.tar.gz` sha256
+# On the 16-cpu Linux host (gh): `wolf-0.2.34-x86_64-unknown-linux-gnu.tar.gz` sha256
 # 88a9dd3da1c9a0e38c08eb6e2de9c1ef04d1ed93dcf51024d8dbbb76890c1821
 # (macOS `29c8331f…`, aarch64 `ca5cadf9…` and windows `77bb8403…` are the
 # release's; the book's CI samples lanes build from this rev). Every
-# member hashed BY NAME (docs/audit/bs70-evidence/kasumi/subject-members.txt):
+# member hashed BY NAME (wolf-book#90's `subject-members.txt`):
 #
 #   wolf                 2bfaf7b8...   <- the pin of record
 #   wolf-cimport-worker  2e37607a...
@@ -1624,7 +1624,7 @@ repo = "wolffe-lang/wolf-lang"
 #   paired with lupin 0.1.55 (reference interpreter), pin 294d626
 #   lupin 0.1.55 (wolf-interp, reference interpreter at pin 294d626)
 #
-# PREDICTED TO THE CHARACTER in docs/audit/bs70-prediction.md (committed
+# PREDICTED TO THE CHARACTER in wolf-book#90's prediction note (committed
 # at 0166b29, before the archives were downloaded) and measured
 # byte-identical, the std manifest too (computed beforehand from
 # wolf-std's objects with CI's recipe). The interpreter's clause still
@@ -1634,15 +1634,15 @@ repo = "wolffe-lang/wolf-lang"
 # THE BUNDLED STD IS wolf-std `e036bec` (0.2.33 shipped `cceda63`); the
 # tree differs in `std/net/net.lu`, `std/os/users/users.lu`,
 # `std/process/process.lu`, `std/signal/signal.lu` and `STD-REV` only,
-# and every change to a public item is an addition (sc66's wrappers for
-# 0.2.33's five calls, sc67's `net.Addr`). The book's CI stages that tree
+# and every change to a public item is an addition (wolf-std#78's wrappers for
+# 0.2.33's five calls, wolf-std#81's `net.Addr`). The book's CI stages that tree
 # beside its source-built `wolf` and holds it to the archive's manifest,
 # `5d6253b6…` now (.github/workflows/book.yml). ch22's interface listing
 # reaches `std.range`, which did not move.
 #
 # What the release changed that the book can see, measured in
-# docs/audit/bs70-results.md (the sweep of every program the runner
-# executes, bs70-evidence/kasumi/sweep-*): at the unedited head, the
+# wolf-book#90's results note (the sweep of every program the runner
+# executes, wolf-book#90's `sweep-*`): at the unedited head, the
 # stamps (ch01, colophon) and the interface toolchain line (ch22, 22-13)
 # in the samples gate, and nothing else on any machine. What it ADDS and
 # the book now teaches: the fork as a builtin (§34.7, `os_fork`, the
@@ -1651,9 +1651,9 @@ repo = "wolffe-lang/wolf-lang"
 # `os_term_restore_at_exit`; §34.8: `os_signal_wait_fds`, `os_clock_ns`,
 # `fs_sync`, `fs_sync_dir`, `fs_realpath`). Spec: anchors 664 -> 672
 # (none dropped), catalogue unchanged, grammar unchanged.
-# bs72: wolf 0.2.35, published archive SHA-256 read twice:
+# Wolf 0.2.35, published archive SHA-256 read twice:
 # linux x86-64 4cc4045bbbb605c07835bc4f32685953c784eeef4cd3139a48b457dfc90dad1a
-# r41q: wolf 0.2.36 (tag object 86d61559), published archive SHA-256 read
+# Wolf 0.2.36 (tag object 86d61559), published archive SHA-256 read
 # twice:
 # linux x86-64 d383c74c8cd123b9d9dfaa268271d4f004294f85c2b230237d0ef07027d9500d
 # wolf 0.2.41 (tag object 3bd13cc3), release 458496472; each archive's
@@ -1668,16 +1668,16 @@ rev = "95e4053fc4cb818e18454057bc5557f75d5571c3"
 impl_version = "0.2.42"
 
 [lupin]
-# wolf-interp at the v0.1.30 release tag (is42): the stamped line names
+# wolf-interp at the v0.1.30 release tag: the stamped line names
 # lupin 0.1.30 at pin 2c03ed9. A lupin release's pin is the wolf-lang
-# revision it was built and differentially tested against, and is42
+# revision it was built and differentially tested against, and wolf-interp#80
 # released against `2c03ed9` — THE EXACT REVISION [wolf] PINS ABOVE.
 #
 #   wolf 0.2.8+dev.2c03ed9 (wolfgang, pin 2c03ed9)
 #   paired with lupin 0.1.28 (reference interpreter), pin 5c729e8
 #   lupin 0.1.30 (wolf-interp, reference interpreter at pin 2c03ed9)
 #
-# AT bs35 THE LUPIN PIN DOES NOT MOVE, and the pairing paragraph below
+# AT wolf-book#20 THE LUPIN PIN DOES NOT MOVE, and the pairing paragraph below
 # is rewritten because the OTHER half did. The stamped lines this
 # printing is graded on are:
 #
@@ -1686,7 +1686,7 @@ impl_version = "0.2.42"
 #   lupin 0.1.30 (wolf-interp, reference interpreter at pin 2c03ed9)
 #
 # NEITHER HALF IS EXACT. Both computed from the two stamps, never
-# hand-written (ww16):
+# hand-written:
 #
 #   THE COMPILER'S HALF IS ONE RELEASE. It names lupin 0.1.29 and the
 #     interpreter beside it is 0.1.30, because the interpreter
@@ -1703,14 +1703,14 @@ impl_version = "0.2.42"
 # exact. Nothing in this file's history supports that and nothing was
 # measured to support it, so §1.2 and the colophon say what each half
 # reads and stop. This file's own history is where a claimed first was
-# caught (the bs32 contract's "a gap of zero for the first time", which
+# caught (the wolf-book#11 contract's "a gap of zero for the first time", which
 # the log disproved), and the halves have swapped direction on three
 # consecutive bumps before this one — this bump does not swap them, it
 # moves both.
 #
-# WHAT THE BOOK MEASURED AT THIS PIN, prediction first (bs34). All of
+# WHAT THE BOOK MEASURED AT THIS PIN, prediction first. All of
 # it was written down BEFORE the binary was installed, in
-# /private/tmp/bs34-predictions-0130.md, and every line held:
+# wolf-book#18's prediction note, and every line held:
 #   * PREDICTED 1 FLIP AND 1 FAILURE, and the difference between them
 #     is the whole point. MEASURED exactly that.
 #   * THE FLIP: ch03 §3.2's aligned `if` / `else if` / `else` block.
@@ -1752,7 +1752,7 @@ impl_version = "0.2.42"
 #     `run(exit=0)` block was the risky one — it prints `popped 100`
 #     and is served by both machines — and it was PREDICTED unchanged
 #     on the reasoning that the compiler has typed `pop` as `T ! {none}`
-#     since s37 and renders `{last}` as `100`. MEASURED unchanged on
+#     since wolf-lang `01ab40c` and renders `{last}` as `100`. MEASURED unchanged on
 #     both binaries. ch12's §12.4 pop, ch27 §27.5's four (all already
 #     `… else { return … }`) and the corpus files in ch04, ch05, ch12,
 #     ch16, ch18 and ch27 were all predicted unchanged and all measured
@@ -1761,7 +1761,7 @@ impl_version = "0.2.42"
 #     §12.1's two tag lines, and the two version transcripts (ch01 §1.2
 #     and the colophon), which move because the interpreter's stamp
 #     moves.
-#   * 0 PENDING MOVEMENT. is42 mirrors three rulings and grows no std
+#   * 0 PENDING MOVEMENT. wolf-interp#80 mirrors three rulings and grows no std
 #     subset, so `sorted_by`/`take` (ch05 ex5-8) and `par` (ch13 ex13-1,
 #     ex13-6) stay pending, as do ch07 ex7-5 and ch08 ex8-7.
 #   * WHAT DID NOT LAND: wolf-interp#73. Nothing in the book is written
@@ -1773,14 +1773,14 @@ impl_version = "0.2.42"
 # THAT NEWER COMPILER IS PINNED NOW. The paragraph that stood here said
 # `wolf 0.2.9 (wolfgang, pin 4c60946)` was installed on the box and not
 # pinned, and that taking it would be a deliberate bump of its own. It
-# is, and bs35 is it: [wolf] above names the tag, and the numbers in
+# is, and wolf-book#20 is it: [wolf] above names the tag, and the numbers in
 # the [wolf] note were measured with the release archive's own binary
 # rather than a dist build, because at a release tag those are the same
 # build.
 #
-# AT bs36 THIS PIN DOES NOT MOVE EITHER, and this time that is a
+# AT wolf-book#22 THIS PIN DOES NOT MOVE EITHER, and this time that is a
 # decision with a measurement behind it rather than a bump that had no
-# reason to happen. lupin 0.1.31 (is43, `772099c`) is released and is
+# reason to happen. lupin 0.1.31 (`772099c`) is released and is
 # what the box carries. It was run against the WHOLE BOOK at the
 # unchanged [wolf] pin, as a control, before this bump touched
 # anything, and it came back:
@@ -1814,13 +1814,13 @@ impl_version = "0.2.42"
 # with was built from `08d787a`, the rev below, so what CI builds and
 # what graded these pages are the same interpreter.
 #
-# ONE THING bs35 SAID TO REVISIT AT THIS TAG, AND THE ANSWER IS NOT
+# ONE THING wolf-book#20 SAID TO REVISIT AT THIS TAG, AND THE ANSWER IS NOT
 # YET FOR THE SAME REASON. 0.1.31 mirrors wolf-interp#78, so `str +
-# char` is served by both machines there — which is what bs35 said
+# char` is served by both machines there — which is what wolf-book#20 said
 # would let chapter 2's four `"{c}"` solutions get shorter. They stay,
 # because this pin is not that tag.
 #
-# AND IT DOES NOT MOVE AT bs36's SECOND BUMP EITHER, for the third
+# AND IT DOES NOT MOVE AT wolf-book#22's SECOND BUMP EITHER, for the third
 # printing running and still on the measurement above. The compiler
 # this file now pins NAMES 0.1.31 in its second line — it was
 # differentially tested against it — and this file pins 0.1.30 beside
@@ -1835,18 +1835,18 @@ impl_version = "0.2.42"
 # Both names resolve to nothing in EITHER implementation, the compiler
 # has said so all along, and 0.1.31 is the release that stopped
 # papering over it. That is a book defect with a book fix, and it is
-# a lane of its own. is44's 0.1.32, which mirrors the range arms and
+# a lane of its own. wolf-interp#87's 0.1.32, which mirrors the range arms and
 # would flip §3.2's fence, is a second reason to take the interpreter
 # soon and not a reason to take it here.
 #
 # ===================================================================
-# bs38 TAKES 0.1.31, AND THE LANE THE PARAGRAPH ABOVE ASKED FOR IS
+# wolf-book#28 TAKES 0.1.31, AND THE LANE THE PARAGRAPH ABOVE ASKED FOR IS
 # THIS ONE. Four printings sat at 0.1.30 for one reason and the reason
 # is now closed: `Scope` and `Proc` are re-homed, and the six samples
 # that refused pass.
 #
 # THE REV IS A COMMIT, AND THE PARAGRAPH ABOVE NAMED A TAG OBJECT. The
-# note above calls 0.1.31 "is43, `772099c`". `git cat-file -t
+# note above calls 0.1.31 "wolf-interp#82, `772099c`". `git cat-file -t
 # 772099cf661e0d04b1997a013d5b2ee48f69d100` answers **tag** — it is the
 # annotated tag object for `v0.1.31`, and the commit it points at is
 # `e9c55b4a388f5ace9a3cc0a4f412ce7d0e474290`. The 0.1.30 rev this file
@@ -1861,10 +1861,10 @@ impl_version = "0.2.42"
 #   lupin 0.1.31 (wolf-interp, reference interpreter at pin 4c60946)
 #
 # THE PAIR POINTS A FOURTH WAY, both halves computed from the two
-# stamps rather than typed (ww16):
+# stamps rather than typed:
 #   THE COMPILER'S HALF IS EXACT. It names `lupin 0.1.31` and this file
-#     now pins 0.1.31. That half read one BEHIND at bs35, EXACT at
-#     bs36, one AHEAD at bs36's second bump, and closes back to exact
+#     now pins 0.1.31. That half read one BEHIND at wolf-book#20, EXACT at
+#     wolf-book#22, one AHEAD at wolf-book#22's second bump, and closes back to exact
 #     here. No superlative and none was measured: exact has happened
 #     before and the line above this one says so.
 #   THE INTERPRETER'S HALF IS FIFTY-ONE COMMITS, and it CLOSES. It
@@ -1875,10 +1875,10 @@ impl_version = "0.2.42"
 #     points, stated as four data points.
 #
 # WHAT THE BOOK MEASURED, PREDICTION FIRST. Every number below was
-# written into /private/tmp/bs38-predictions-0131.md before a single
+# written into wolf-book#28's prediction note before a single
 # file in this repository was edited, and the CONTROL was re-run at the
 # unchanged pin first: 479 samples, 468 passed, 5 pending, 12 failed,
-# 0 flips — bs36's control reproduced to the number, with the twelve
+# 0 flips — wolf-book#22's control reproduced to the number, with the twelve
 # named.
 #   * SIX SAMPLES GO RED -> GREEN, by name, and no others move:
 #     `ch11/ex11-1`, `ch11/ex11-2`, `book/ch11/part-capability`,
@@ -1914,7 +1914,7 @@ impl_version = "0.2.42"
 #     declares, nor a generic parameter of `launch`". `fn
 #     tally_into[S](s: S, …)` and `fn reason_of[P](p: P, …)` run under
 #     the interpreter and are `E0501` on the compiler ("the bounds on
-#     `S` do not provide a method `spawn`"), correct by D28. The prose
+#     `S` do not provide a method `spawn`"), correct by the type rules. The prose
 #     is re-homed on spec/03's own words rather than on the old
 #     invention: `[conc.task.scope]` says a scope handle is an ordinary
 #     value and that "lifetime extension is visible at every call
@@ -1947,7 +1947,7 @@ impl_version = "0.2.42"
 #     Exercise 11-2's deadlock roster in the corpus prints `task@219`
 #     — a BYTE OFFSET into the program — and `at 11:5`. At lupin
 #     0.1.30 on the UNEDITED corpus file the interpreter answers
-#     `task@677` and `at 18:5`: the page has been wrong since bs31
+#     `task@677` and `at 18:5`: the page has been wrong since wolf-book#10
 #     added the file's per-machine header comment, which moved every
 #     offset in it. Predicted before it was run, from the shape of the
 #     string. This is wolf-book#24's argument with a second witness,
@@ -1957,25 +1957,25 @@ impl_version = "0.2.42"
 #     catalog stays 170, the anchors stay 458, `grammar.ebnf` is
 #     untouched, Appendices A/C/D regenerate to themselves, and zero
 #     diagnostic snapshots re-record.
-#   * 0 PENDING MOVEMENT, predicted and measured. Five rows; is43 grows
+#   * 0 PENDING MOVEMENT, predicted and measured. Five rows; wolf-interp#82 grows
 #     no std subset, so `sorted_by`/`take` (ch05 ex5-8), `par` (ch13
 #     ex13-1, ex13-6), ch07 ex7-5's borrow-escape and ch08 ex8-7's pool
 #     place all stand.
 #   * `str + char` STILL DOES NOT SHORTEN chapter 2's four `"{c}"`
-#     solutions, and now for a different reason than bs36's. 0.1.31
+#     solutions, and now for a different reason than wolf-book#22's. 0.1.31
 #     mirrors wolf-interp#78 and this file pins 0.1.31, so the
 #     interpreter serves it — and the fences there are `run(…)`, a
 #     claim about BOTH machines, so they move when the COMPILER does.
 #     Not this bump's business and not deferred prose: nothing on the
 #     page says otherwise.
-#   * is44's 0.1.32 IS NOT THIS PIN, AND IT TAGGED WHILE THIS LANE HELD
+#   * wolf-interp#87's 0.1.32 IS NOT THIS PIN, AND IT TAGGED WHILE THIS LANE HELD
 #     THE BOOK. Recorded here so the next bump does not rediscover it:
 #     lupin 0.1.32 is wolf-interp `c3dd607` and declares the wolf pin
-#     `e0ce018` — s147's DEV sha, one revision shy of the v0.2.10 tag
+#     `e0ce018` — a DEV sha, one revision shy of the v0.2.10 tag
 #     this file pins, which is a thing to read before taking it. Range
 #     arms run under the interpreter there, so ch03 §3.2's
 #     `wolf-run(…)` fence FLIPS at that bump and the six-pin papercut
-#     row bs36 opened closes with it. That is the next book lane's
+#     row wolf-book#22 opened closes with it. That is the next book lane's
 #     prediction, not this one's: this contract's pin is 0.1.31, and a
 #     bump that flips a fence is a bump that has to predict the flip.
 #     THE FLIP IS MEASURED ALREADY, by accident, and the next lane
@@ -1993,20 +1993,20 @@ impl_version = "0.2.42"
 #     clones wolf-interp at `[lupin].rev` and builds it — so a local run
 #     that borrows `~/.local/bin` is measuring a different book from the
 #     one CI measures. The final numbers here come from
-#     `LUPIN=/private/tmp/bs38-bin/lupin-0.1.31`, built at `e9c55b4`,
-#     and the binary is kept beside bs36's 0.1.30 control for the next
+#     `LUPIN` set to a scratch build of `lupin-0.1.31`, built at `e9c55b4`,
+#     and the binary is kept beside wolf-book#22's 0.1.30 control for the next
 #     lane that needs to reproduce this printing.
 #
 # ===================================================================
-# bs40 TAKES 0.1.32, THE BUMP THE PARAGRAPH ABOVE PREDICTED. is44's
+# wolf-book#34 TAKES 0.1.32, THE BUMP THE PARAGRAPH ABOVE PREDICTED. wolf-interp#87's
 # release, wolf-interp `c3dd607` — the COMMIT the annotated tag
 # `v0.1.32` points at (`gh api …/git/ref/tags/v0.1.32` answers the tag
 # object `19687ef`, whose target is `c3dd6077…`; checked, not copied).
-# It declares pin `e0ce018`, s147's dev sha. Taken from the release
+# It declares pin `e0ce018`, a dev sha. Taken from the release
 # archive (`lupin-0.1.32-aarch64-apple-darwin.tar.gz`, sha256
 # `9ca0f9f3…1097`, matched against the release's own digest before
 # unpacking) and staged under the FILENAME `lupin`, because a transcript
-# that quotes a tool's usage line is bound to argv[0] (bs38-bin/README).
+# that quotes a tool's usage line is bound to argv[0] (the scratch build's README).
 #
 #   lupin 0.1.32 (wolf-interp, reference interpreter at pin e0ce018)
 #
@@ -2027,12 +2027,12 @@ impl_version = "0.2.42"
 #     `[()]` where the compiler prints `[none]`), `m[k] += v` still
 #     executes, and `(m[k] else 0) + v` refuses at run time (`+` is not
 #     defined on () and i32`, exit 4). That is wolf-interp#91, filed
-#     with the clause by s152; every tally block this bump respells is
+#     with the clause by wolf-lang#324; every tally block this bump respells is
 #     `wolf-run(…)` until it lands, and each ledger row says so.
 #   * 0 PENDING MOVEMENT: no std subset grew.
 #
 # ===================================================================
-# bs43 TAKES 0.1.33. is45's release, wolf-interp `18de030` — the COMMIT
+# wolf-book#38 TAKES 0.1.33. wolf-interp#93's release, wolf-interp `18de030` — the COMMIT
 # the annotated tag `v0.1.33` points at (`gh api …/git/ref/tags/v0.1.33`
 # answers the tag object `8f573c3`, whose target is `18de0308…`; checked,
 # not copied). It declares pin `662b14c`, the v0.2.10 TAG, closing the
@@ -2045,12 +2045,12 @@ impl_version = "0.2.42"
 #
 # WHAT 0.1.33 CARRIES, read from its CHANGELOG and probed on the box
 # before the pin moved: the one-line `if … then … else …` (wolf-interp
-# #90, s151) — §3.2's new block runs on both machines, measured before
+# #90, wolf-lang#317) — §3.2's new block runs on both machines, measured before
 # the fence was written; E0409 on either operand side and E0416 at a
 # `str` slice write (#85); `List[Nonesuch]()` E0301 and E0206 for a
 # keyword in type position (#89); one `T` bound once per call (#84).
 # WHAT IT DOES NOT MIRROR: `[type.trait.op]` and the alias form
-# (wolf-interp#92, is46 — in CI as this lane ran) and `[mem.map.absent]`
+# (wolf-interp#92, wolf-interp#101 — in CI as this lane ran) and `[mem.map.absent]`
 # (wolf-interp#91), so the five ch05 `wolf-run` fences hold; and an
 # unresolved bound name is still accepted silently (wolf-interp#95),
 # which the book never leans on — every bound it writes is declared on
@@ -2059,7 +2059,7 @@ impl_version = "0.2.42"
 # flips, 0 failures, 0 pending movement.
 #
 # ---------------------------------------------------------------------
-# BUMPED TO 0.1.34 (bs44, 2026-09-12). wolf-interp at the v0.1.34
+# BUMPED TO 0.1.34 (2026-09-12). wolf-interp at the v0.1.34
 # release tag (`b83049a`), TAKEN FROM THE RELEASE ARCHIVE by digest —
 # `lupin-0.1.34-aarch64-apple-darwin.tar.gz`, sha256
 # 51d05b703fce5e13cbfd10a292b48f0e34208c5712a871c42ca017546eb48e19.
@@ -2068,7 +2068,7 @@ impl_version = "0.2.42"
 # the pair are named at tags for the first time.
 #
 # WHAT 0.1.34 CARRIES, read from its CHANGELOG and probed on the box
-# before the pin moved — is46, and it is the mirror release the last
+# before the pin moved — wolf-interp#101, and it is the mirror release the last
 # three pins were waiting on:
 #   * `[mem.map.absent]` (wolf-interp#91): an absent key reads `none`,
 #     not `()`, and `m[k] += v` is E0417 by the compiler's own code.
@@ -2092,7 +2092,7 @@ impl_version = "0.2.42"
 # compiler's on three; 4 of the 8 failures (ch06 twice, ch15 twice);
 # 1 console re-record (its own `--version` line, twice printed).
 # ---------------------------------------------------------------------
-# BUMPED TO 0.1.36 (bs46, 2026-09-12). wolf-interp at the v0.1.36
+# BUMPED TO 0.1.36 (2026-09-12). wolf-interp at the v0.1.36
 # release tag (`6e94436`), TAKEN FROM THE RELEASE ARCHIVE by digest —
 # `lupin-0.1.36-aarch64-apple-darwin.tar.gz`, sha256
 # 41f21002598dec61cd8600fe3ab28e3a882c41b482a35ca417e2467e20fc8e2a,
@@ -2102,17 +2102,17 @@ impl_version = "0.2.42"
 # witness to establish that the gap is the interpreter's and not a
 # one-release lag.
 #
-# THE INTERPRETER GREW A FILESYSTEM (is48), AND THAT IS THIS BUMP'S
+# THE INTERPRETER GREW A FILESYSTEM, AND THAT IS THIS BUMP'S
 # LARGEST CONSEQUENCE FOR THIS BOOK — larger than the compiler's three
 # surface additions, none of which reach a page. Measured on both
 # binaries, same program, same directory:
-#   lupin 0.1.34: `unsupported: `fs_write_text` is the s38 io/fs
+#   lupin 0.1.34: `unsupported: `fs_write_text` is the wolf-lang `5be3dd2` io/fs
 #     surface; this machine has no filesystem (or injectable stdin) by
 #     design, so the fs tier is declined rather than mocked` (exit 4)
 #   lupin 0.1.36: writes the file, reads it back, exits 0
 # SIXTEEN SITES WENT FALSE IN ONE RELEASE, FOUR OF THEM ON THE BOOK'S
 # OWN PAGES. "The reference interpreter has no filesystem, by design"
-# is a sentence this book has leaned on since bs10. Counted one by one,
+# is a sentence this book has leaned on since the Part 5 pass. Counted one by one,
 # because a number in prose is as likely to be stale as a number in a
 # table:
 #     4  book pages — ch04's reason for printing instead of closing a
@@ -2122,9 +2122,9 @@ impl_version = "0.2.42"
 #     1  ch30's HTML ledger comment, the only place quoting the 0.1.34
 #        decline verbatim
 #     3  principles/TOC.md rows (the ch26 row, the ch30 row, and the
-#        bs17 wolf-run sweep's trailing clause)
+#        `021f738` wolf-run sweep's trailing clause)
 #     1  principles/EXERCISES-INDEX.md's ch26 sentence
-#     2  exercise-file headers (ch26, ch30)
+#     2  exercise-file headers
 #     3  corpus `.lu` headers (ex30-3, ex30-4, ex30-5)
 #     1  docs/audit/promissory-prose-audit.md
 #     1  audit/tells/ch04.md, which had explicitly DEFENDED the
@@ -2138,7 +2138,7 @@ impl_version = "0.2.42"
 # THE HALF THAT DID NOT LAND, and it matters because the old sentence
 # bundled the two: `read_line` still answers `unsupported` — "no pinned
 # clause names an injectable stdin for this machine, so it is declined
-# rather than mocked (the fs tier itself landed at is48)". So the
+# rather than mocked (the fs tier itself landed at wolf-interp#109)". So the
 # interpreter's decline is now narrower and the book says so in those
 # words rather than repeating the old one.
 #
@@ -2153,7 +2153,7 @@ impl_version = "0.2.42"
 # LIST LITERALS ARE NOT IN THIS RELEASE. `[1, 2, 3]` is `E0201:
 # expected an expression, found `[`` on 0.1.36 and on 0.1.35, which is
 # why wolf-book#42's conversion does not land at this pin.
-# wolf-interp#106 is the open mirror (s158's three clauses: list
+# wolf-interp#106 is the open mirror (wolf-lang#357's three clauses: list
 # literals, `range[int]`, transparent error-set aliases).
 #
 # THE INTERPRETER'S SHARE OF THE CONTROL: 7 of the 8 flips are its
@@ -2162,7 +2162,7 @@ impl_version = "0.2.42"
 # the 24 failures are its doing, which is unusual and is the mark of a
 # release that added a tier instead of changing a rendering.
 #
-# ---- bs50, wave 45: 0.1.36 -> 0.1.37, and the largest bump measured ----
+# ---- wolf-book#59, wave 45: 0.1.36 -> 0.1.37, and the largest bump measured ----
 #
 # THE INTERPRETER TOOK TWO PIN MOVES INSIDE ONE RELEASE
 # (`a7f517e` -> `30731a6` -> `41695e7`), so three wolf-interp lanes land
@@ -2184,7 +2184,7 @@ impl_version = "0.2.42"
 # shortfall), which is why §13.1 can carry a `run(...)` fence for the
 # parallel wordcount and must take its TIMES from the compiler alone.
 #
-# ---- bs51, wave 46: 0.1.37 -> 0.1.38, the re-pin, and the smallest
+# ---- wolf-book#61, wave 46: 0.1.37 -> 0.1.38, the re-pin, and the smallest
 #      bump this book has measured ----
 #
 # THE RELEASE IS A RE-PIN. lupin 0.1.37 declared `41695e7`, a branch
@@ -2196,20 +2196,20 @@ impl_version = "0.2.42"
 #
 # THE INTERPRETER'S SHARE OF THE MEASUREMENT: 0 of the 9 flips and 0 of
 # the 8 failures. Not one book fence moved because of the interpreter,
-# against 10 of 10 flips at bs50 and 7 of 8 at bs49. Three bumps, three
+# against 10 of 10 flips at wolf-book#59 and 7 of 8 at wolf-book#54. Three bumps, three
 # different answers to the same question, which is the argument for
 # measuring it every time rather than carrying last bump's shape
 # forward.
 #
 # WHAT THE INTERPRETER DOES NOT HAVE, AND THE BOOK NOW SAYS SO IN TWO
-# CHAPTERS. s170 gave the compiler prelude type names for the two
+# CHAPTERS. wolf-lang#430 gave the compiler prelude type names for the two
 # concurrency handles — `Scope` and `Proc[T]` (`[conc.proc.handle]`) —
 # and a typed `p.join()` (`[conc.proc.join]`). Measured here at this
 # pair: `fn watch(p: Proc[int])` is `verdict: "pass"` on the compiler
 # and `E0301: nothing named `Proc` is in scope` on lupin 0.1.38, exit
 # 2, and the same for `fn fan_out(s: Scope, ...)`. The open mirror is
 # wolf-interp#130, which is what ch11's and ch14's ledger rows name.
-# ---- bs53, wave 48: 0.1.38 -> 0.1.40, two releases, and the handles
+# ---- wolf-book#63, wave 48: 0.1.38 -> 0.1.40, two releases, and the handles
 #      get their names ----
 #
 # `lupin-0.1.40-x86_64-unknown-linux-gnu.tar.gz` (release 397033025)
@@ -2221,7 +2221,7 @@ impl_version = "0.2.42"
 # ch11's and ch14's generic `[S]`/`[P]` parameters take the handles'
 # real names and run on both machines. 0.1.40's own content (#438's
 # index store, #386's resolved confinement and cwd) moves no sample.
-# ---- bs54, wave 50: 0.1.40 -> 0.1.41, the moved-element traps ----
+# ---- wolf-book#64, wave 50: 0.1.40 -> 0.1.41, the moved-element traps ----
 #
 # `lupin-0.1.41-x86_64-unknown-linux-gnu.tar.gz` (release 397709135)
 # sha256 18848901a5202162c9d0c3001a62fa3ac57276d8c0fce9c2d4f43d8d50b4e8d4,
@@ -2232,7 +2232,7 @@ impl_version = "0.2.42"
 # book reads an `int`, `char`, `str`, handle or raw pointer, all `Copy`
 # in lupin's `is_copy` — so no sample meets the new trap. #143-#146
 # stay open and reach nothing here either.
-# ---- bs55, wave 52: 0.1.41 -> 0.1.42, the re-pin and the mirrors ----
+# ---- wolf-book#65, wave 52: 0.1.41 -> 0.1.42, the re-pin and the mirrors ----
 #
 # `lupin-0.1.42-x86_64-unknown-linux-gnu.tar.gz` (release 400022505)
 # sha256 9856335aacbb26d22bd3fde867f28238c6ffde98e5d9fc15ecdedf4103998ab6,
@@ -2242,26 +2242,26 @@ impl_version = "0.2.42"
 # out (#144), the caller seeing a callee's move-out (#146). None reaches
 # a sample: the book moves no element, every spelled `Map` is
 # `Map[str, int]`, and no `mut` parameter is left moved-out.
-# ---- bs58, wave 53: 0.1.42 -> 0.1.44, two re-pins and the mirrors ----
+# ---- wolf-book#70, wave 53: 0.1.42 -> 0.1.44, two re-pins and the mirrors ----
 #
 # `lupin-0.1.44-x86_64-unknown-linux-gnu.tar.gz` (release 402215729)
 # sha256 e44aae0651693364fe9dc8943fed9b44eb4e9f17ac9362aef4b570ed85387dc0,
 # member `lupin` be9bf9fc.... Pin MOVES `ec56a08` -> `cdde128` (v0.2.20's
 # tag, r26's re-pin; 0.1.43 pinned v0.2.19). What reaches the book: a
-# `match` over a fallible value has two halves (is67), so §6.6's worked
+# `match` over a fallible value has two halves, so §6.6's worked
 # sample prints its four lines, s7 is E0801 naming `no_comma`, and 6-15
 # prints `7 -4 -99` — the three rows that flip. wolf-interp#176 (an
 # inferred empty row read as open) reaches nothing: every `match` over a
 # fallible value in the book spells its row. Two-phase arguments, the
 # shorthand-as-longhand and the receiver claims (0.1.43) meet no sample;
 # appendix B-5's path-and-prefix re-claim still traps `exclusivity`.
-# ---- bs59, wave 53: 0.1.44 -> 0.1.45, the re-pin, #176 and the mirror ----
+# ---- wolf-book#71, wave 53: 0.1.44 -> 0.1.45, the re-pin, #176 and the mirror ----
 #
 # `lupin-0.1.45-x86_64-unknown-linux-gnu.tar.gz` (release 402670966)
 # sha256 907cfb1ac473c82a36013064ae3cee7b03d879b44a6ce6ad775e2e26353424c7,
 # member `lupin` 6b88de73.... Pin MOVES `cdde128` -> `dfcc2f1` (v0.2.21's
 # tag, r27's re-pin). What reaches the book: `trim` and its family take
-# no argument (is68, #125), so §6.5's capstone, which trimmed a cutset on
+# no argument (#125), so §6.5's capstone, which trimmed a cutset on
 # this machine alone, is declined by name and rewritten. Still reading
 # no attribute (wolf-interp#174), so the ch20 `#[noalloc]` programs run
 # here as before; still pinned at v0.2.21, so a module-private `*T`
@@ -2269,7 +2269,7 @@ impl_version = "0.2.42"
 # #176's healing, the view traps (#126), the unit value (#103), the
 # declared scalars (#138), nested-fn modes (#169) and the offset calls
 # meet no sample.
-# ---- bs60, wave 53: 0.1.45 -> 0.1.46, is70 and ruling #34's mirror ----
+# ---- wolf-book#72, wave 53: 0.1.45 -> 0.1.46, the mirror of a compiler pass and the else-less `if` rule ----
 #
 # `lupin-0.1.46-x86_64-unknown-linux-gnu.tar.gz` (release 403040421)
 # sha256 d13a03790f35f2033570c6284795802dccdb6a0833f1ebdbd132dd4b8049be32,
@@ -2284,89 +2284,89 @@ impl_version = "0.2.42"
 # binding (#180), the region-block `return` trap (#178) and the
 # provenance methods (#184) meet no sample; every other lupin transcript
 # in the book replays byte for byte.
-# ---- bs63, wave 53: 0.1.46 -> 0.1.48, the re-pin, is73 and the trace ----
+# ---- wolf-book#75, wave 53: 0.1.46 -> 0.1.48, the re-pin, wolf-interp#199 and the trace ----
 #
 # `lupin-0.1.48-x86_64-unknown-linux-gnu.tar.gz` (release 405340127)
 # sha256 81cfd77af5c983830b3bc8ddab2a5ba762408ac770e3229032c36d54958d93d8,
 # member `lupin` 734caee6.... Pin MOVES `8e36bc1` -> `294d626` (v0.2.24's
 # tag, r30's re-pin; 0.1.47 kept v0.2.22). What reaches the book: the
 # closed attribute set lupin reads grows `repr(c)` with `packed` or
-# `align(N)` and `section` (is73, #188/#190), so the ch20 `#[noalloc]`
+# `align(N)` and `section` (#188/#190), so the ch20 `#[noalloc]`
 # refusals print the longer list, and the two machines' lists now name
 # the same set; `size_of` on a native layout is E0708 here too (ex18-4's
 # answer is the compiler's on both machines now, its fence reads only
 # the compiler). Module state (#190) meets no sample: ch06's `USAGE` has
-# no written type. The place trace (is72) is in this release, so
+# no written type. The place trace is in this release, so
 # [lupin-trace] below is this rev. Row L4 (0.1.47) meets no sample.
-# ---- bs64, wave 53: 0.1.48 -> 0.1.49, the lupin half of 0.2.26 ----
+# ---- wolf-book#76, wave 53: 0.1.48 -> 0.1.49, the lupin half of 0.2.26 ----
 #
 # `lupin-0.1.49-x86_64-unknown-linux-gnu.tar.gz` (release 408028965)
 # sha256 84911a353a03878c630762896ca2a19c2e2e20bf1a774d3f13858c99c9f56d6d,
 # member `lupin` 6d057eb1.... Pin UNCHANGED `294d626` (v0.2.24's tag).
-# It mirrors s200, s213, s215 and s216 and carries is74's volatile and
+# It mirrors four compiler sprints and carries the volatile and
 # atomics: `-> never`, `!` on integers and `copy region` run here as on
 # the compiler (the three new fences in ch02, ch06 and ch08 run on both
 # machines). No other lupin transcript in the book moves.
-# ---- bs65, wave 53: 0.1.49 -> 0.1.51, the lupin halves of 0.2.27 and
+# ---- wolf-book#77, wave 53: 0.1.49 -> 0.1.51, the lupin halves of 0.2.27 and
 #      0.2.28 ----
 #
 # `lupin-0.1.51-x86_64-unknown-linux-gnu.tar.gz` (release 409991647)
 # sha256 d8f62dd1175b3171d900700ab033f07ba4987a8d545897c5e587314657c69509,
 # member `lupin` 583c573b.... Pin UNCHANGED `294d626` (v0.2.24's tag).
-# It mirrors s218, s219, s220, s224, s225 and s230; no book program
+# It mirrors wolf-lang#637, wolf-lang#636, wolf-lang#638, wolf-lang#648, wolf-lang#651 and wolf-lang#712; no book program
 # reaches them, and every lupin answer in the 580-program sweep is
-# 0.1.49's byte for byte. One transcript moves: s204's std-root message
+# 0.1.49's byte for byte. One transcript moves: wolf-lang#647's std-root message
 # names a `std/` beside the binary (exercise 5-8). A `lupin` unpacked
 # from its own archive has no std; one placed beside the 0.2.28 `wolf`
-# reads that archive's `std/` (bs65-evidence/*/probes.txt).
-# ---- bs66, wave 53: 0.1.51 -> 0.1.52, the lupin half of 0.2.29 ----
+# reads that archive's `std/` (wolf-book#77's `probes.txt`).
+# ---- wolf-book#78, wave 53: 0.1.51 -> 0.1.52, the lupin half of 0.2.29 ----
 #
 # `lupin-0.1.52-x86_64-unknown-linux-gnu.tar.gz` (release 410845419)
 # sha256 f5194b74879c45ad96484566950b4ae59fe1faa7ccd86461c6656f9e662b698f
 # (read twice), member `lupin` 74043b0a.... Pin UNCHANGED `294d626`
-# (v0.2.24's tag). It mirrors s232: it serves `os_pid`, `os_ppid` and
+# (v0.2.24's tag). It mirrors wolf-lang#715: it serves `os_pid`, `os_ppid` and
 # `os_signal_number` and refuses `os_signal_send` and
 # `os_signal_ignored` by name. No book program reaches them, and every
 # lupin answer in the 580-program sweep is 0.1.51's byte for byte; no
 # lupin transcript in the book moves.
-# ---- bs67, crawl 54: 0.1.52 -> 0.1.53, the lupin half of 0.2.30 ----
+# ---- wolf-book#81, crawl 54: 0.1.52 -> 0.1.53, the lupin half of 0.2.30 ----
 #
 # `lupin-0.1.53-x86_64-unknown-linux-gnu.tar.gz` (release 413375414)
 # sha256 5db5533236578008625885c7e3ed0a21084b8fa064219808ae668dedb0edccaa
 # (read twice), member `lupin` c373156b.... Pin UNCHANGED `294d626`
-# (v0.2.24's tag). It mirrors s234 and s236: it serves the two owner
+# (v0.2.24's tag). It mirrors wolf-lang#725 and wolf-lang#747: it serves the two owner
 # calls and every shape row, and refuses the five id reads, `os_set_ids`,
 # `os_term_size`, `os_term_chars` and `os_signal_wait_fd` by name. It
 # still declines `os_signal_send` and `os_signal_ignored` by name and
 # resolves no `os_signal_listen`; chapter 34 prints its `os_signal_send`
 # refusal, replayed.
-# ---- bs68, crawl 54: 0.1.53 -> 0.1.54, the lupin half of 0.2.31 (0.2.32
+# ---- wolf-book#82, crawl 54: 0.1.53 -> 0.1.54, the lupin half of 0.2.31 (0.2.32
 #      has none) ----
 #
 # `lupin-0.1.54-x86_64-unknown-linux-gnu.tar.gz` (release 415937354)
 # sha256 175df23880cd5bb993b778e5c8fdd7d0d96c176696802e640f6fc87d3dab40dd
 # (read twice), member `lupin` a9856dd4.... Pin UNCHANGED `294d626`
-# (v0.2.24's tag). It mirrors s241 and s242 and carries is76: a plain
+# (v0.2.24's tag). It mirrors wolf-lang#768 and wolf-lang#771 and carries wolf-lang#773: a plain
 # shift by the shift rule (#251), the net family's `os_error()` (#250), a
 # refused run ends the processes it started (#249). It answers the group
 # calls' shape rows and refuses each well-formed call by name, and
 # answers `os_wait_poll` with `(-1, 0)` while it holds no live child (the
 # §34.5 program that runs on both machines).
-# ---- bs69, crawl 54: 0.1.54 stays (wolf 0.2.33 pairs it; s246 has no
+# ---- wolf-book#85, crawl 54: 0.1.54 stays (wolf 0.2.33 pairs it; wolf-lang#789 has no
 #      lupin half) ----
 #
-# The same archive, read twice again on kasumi and hasu (`175df238…`,
+# The same archive, read twice again on the 16-cpu Linux host and the second host (`175df238…`,
 # the unpacked tree identical to the control's). It does not resolve the
 # five new names (wolf-interp#261, #263) and still answers
 # `os_signal_text(0)` with `invalid` (#262); chapter 34 shows none of
 # those on lupin.
-# ---- bs70, crawl 54: 0.1.54 -> 0.1.55, the lupin half of 0.2.33 (is77);
+# ---- wolf-book#90, crawl 54: 0.1.54 -> 0.1.55, the lupin half of 0.2.33;
 #      0.2.34's names have none yet ----
 #
 # `lupin-0.1.55-x86_64-unknown-linux-gnu.tar.gz` (release 418932753)
 # sha256 1152abc0bef65d334b94bc881a26463fac345919cc2ca07a291796e6048a8a38
 # (read twice), member `lupin` ad52ee96.... Pin UNCHANGED `294d626`
-# (v0.2.24's tag). It mirrors s246: 0.2.33's five calls resolve (the
+# (v0.2.24's tag). It mirrors wolf-lang#789: 0.2.33's five calls resolve (the
 # shape rows answered, the core siblings answered, a well-formed
 # disposition or end refused by name), the listen, wait and raise
 # resolve with their shape rows and refuse a well-formed call by name,
@@ -2378,10 +2378,10 @@ impl_version = "0.2.42"
 # book moves; §34.4 says what it now answers.
 repo = "wolffe-lang/wolf-interp"
 rev = "2becebc40bfb897de99c8e38f972566a5ae3059b"
-# bs72: lupin 0.1.56 linux x86-64 archive, read twice against r40:
+# Lupin 0.1.56 linux x86-64 archive, read twice against wolf-lang#897:
 # ad703550ac4787e8e4bb26989d591a731410274d7332f2b4e8b9a64c878822cc
-# r41q: lupin 0.1.58 (tag object dc4689e3, spec pin a5378e3) linux x86-64
-# archive, read twice against r41:
+# Lupin 0.1.58 (tag object dc4689e3, spec pin a5378e3) linux x86-64
+# archive, read twice against the release:
 # 34f52792bb59bc7565e0edc1235cd47d9a6ad13d5e6528993627f2e699b62193
 # lupin 0.1.63 (tag object 0c0f47d3, spec pin 5f1f1c9), release 456389804;
 # each archive's SHA-256 hashed twice and equal to the published digest:
@@ -2390,38 +2390,38 @@ rev = "2becebc40bfb897de99c8e38f972566a5ae3059b"
 version = "lupin 0.1.63 (wolf-interp, reference interpreter at pin 5f1f1c9)"
 
 [lupin-trace]
-# bs62: chapter 7's memory diagrams are drawn from lupin's place trace
-# (`--trace-places`, schema version 1, wolf-interp is72, PR #195), which no
+# Chapter 7's memory diagrams are drawn from lupin's place trace
+# (`--trace-places`, schema version 1, wolf-interp#195), which no
 # release carries yet. CI builds lupin at this rev for `cargo xtask
 # diagrams --check` alone; every sample still runs on [lupin]. When a
 # release carries the trace and [lupin] moves to it, this rev becomes
 # [lupin].rev (the one line to move) and the CI step builds nothing extra.
-# b7b7ddb: wolf-interp trunk with is72 merged (2026-10-06), schema still
-# version 1; first pinned at is72's head a56f924, whose traces were
+# b7b7ddb: wolf-interp trunk with wolf-interp#195 merged (2026-10-06), schema still
+# version 1; first pinned at wolf-interp#195's head a56f924, whose traces were
 # byte-identical to the ones under snapshots/traces/.
-# bs63: lupin 0.1.48 carries is72 (`b7b7ddb` is an ancestor of v0.1.48;
+# Lupin 0.1.48 carries wolf-interp#195 (`b7b7ddb` is an ancestor of v0.1.48;
 # src/eval/placetrace.rs byte-identical between them), so this rev is
 # [lupin].rev and CI builds no second lupin. The four traces re-taken
 # with the 0.1.48 release archive are byte-identical to the ones under
-# snapshots/traces/ (docs/audit/bs63-evidence/diagrams-subject.txt).
-# bs64: follows [lupin].rev to 0.1.49 (placetrace.rs byte-identical
+# snapshots/traces/ (wolf-book#75's `diagrams-subject.txt`).
+# Follows [lupin].rev to 0.1.49 (placetrace.rs byte-identical
 # between v0.1.48 and v0.1.49); the traces re-take byte-identical.
-# bs65: follows [lupin].rev to 0.1.51 (placetrace.rs byte-identical
+# Follows [lupin].rev to 0.1.51 (placetrace.rs byte-identical
 # between v0.1.49 and v0.1.51); the traces re-take byte-identical.
-# bs66: follows [lupin].rev to 0.1.52 (placetrace.rs byte-identical
+# Follows [lupin].rev to 0.1.52 (placetrace.rs byte-identical
 # between v0.1.51 and v0.1.52); the traces re-take byte-identical.
-# bs67: follows [lupin].rev to 0.1.53 (placetrace.rs byte-identical
+# Follows [lupin].rev to 0.1.53 (placetrace.rs byte-identical
 # between v0.1.52 and v0.1.53).
-# bs68: follows [lupin].rev to 0.1.54 (placetrace.rs byte-identical
+# Follows [lupin].rev to 0.1.54 (placetrace.rs byte-identical
 # between v0.1.53 and v0.1.54).
-# bs69: unchanged ([lupin] did not move; the traces re-take byte-identical).
-# bs70: follows [lupin].rev to 0.1.55 (placetrace.rs byte-identical
+# Unchanged ([lupin] did not move; the traces re-take byte-identical).
+# Follows [lupin].rev to 0.1.55 (placetrace.rs byte-identical
 # between v0.1.54 and v0.1.55); the traces re-take byte-identical.
-# r41q: follows [lupin].rev to 0.1.58. placetrace.rs CHANGED between
+# Follows [lupin].rev to 0.1.58. placetrace.rs CHANGED between
 # v0.1.56 and v0.1.58, so the traces were re-taken with the 0.1.58
 # release archive instead of assumed: `cargo xtask diagrams --check`
 # against it, 6 diagrams from 4 traces, checked, byte-identical
-# (docs/audit/r41q-evidence/trace-lupin-0.1.58.log). CI builds no second
+# (wolf-book#100's `trace-lupin-0.1.58.log`). CI builds no second
 # lupin.
 # 0.1.63: follows [lupin].rev (src/eval/placetrace.rs is blob 60b8866b at
 # v0.1.58 and at v0.1.63), and the traces were re-taken anyway with the
@@ -2433,10 +2433,10 @@ rev = "2becebc40bfb897de99c8e38f972566a5ae3059b"
 [wolf-lsp]
 # Source of the vendored tmLanguage grammars under highlight/.
 # `cargo xtask grammar-sync --check` fails on drift against this pin.
-# Bumped with the bs24 pin move (le05, wolf-lsp trunk). The bs13 pin
-# predated s121: it knew no `char` type and no `'…'` literal, so every
+# Bumped with the `520c065` pin move (wolf-lsp trunk, `c97b81c`). The a900b8c re-verify's pin
+# predated wolf-lang `a900b8c`: it knew no `char` type and no `'…'` literal, so every
 # char literal in the book painted as body ink — the rendering gap
-# bs13 recorded and bs23 re-stated at its closeout. This rev closes it.
+# The a900b8c re-verify recorded and `90852c8` re-stated at its closeout. This rev closes it.
 # The vendored tmLanguage moves in exactly three places, all in
 # wolf.tmLanguage.json (wolfi and wolf-pkg are byte-identical):
 #   * a `chars` rule — `'a'`, `'\n'`, `'\x41'`, `'\u{1F41B}'` — scoped
@@ -2447,8 +2447,8 @@ rev = "2becebc40bfb897de99c8e38f972566a5ae3059b"
 #   * `char` joins the type keywords (`support.type.wolf`).
 #   * attributes begin `#!?\[`, so an inner attribute `#![…]` paints
 #     as an attribute instead of leaving `#!` as ink.
-# What the tree-sitter grammar gained at le05 and the book does NOT
-# see: `invalid_escape` (`@error`), `region_cap`, and the D67/D69
+# What the tree-sitter grammar gained at `c97b81c` and the book does NOT
+# see: `invalid_escape` (`@error`), `region_cap`, and the comma
 # separator work are tree-sitter nodes. The book's highlighter is the
 # tmLanguage interpreter in xtask/src/tm.rs (highlight/README.md); the
 # tree-sitter queries are the editors' path, not the book's. A
@@ -2463,7 +2463,7 @@ rev = "2becebc40bfb897de99c8e38f972566a5ae3059b"
 #
 # THE TWO WRONG PAINTS THAT BLOCK ABOVE RECORDED ARE FIXED, AND THIS
 # BUMP IS THE RE-PIN THAT TAKES THE FIX. They were filed rather than
-# worked around (the bs13 precedent: a rendering gap is recorded here,
+# worked around (the a900b8c re-verify's precedent: a rendering gap is recorded here,
 # in the pin, not patched in the prose), and the prose they distorted
 # never moved, so nothing has to be un-patched now.
 #   * wolf-lsp#4 — `raw-string` and `generalized-string` included
@@ -2496,7 +2496,7 @@ rev = "2becebc40bfb897de99c8e38f972566a5ae3059b"
 # introduces a scope the book has no entry for: the new
 # `interpolated-string` is `string.quoted.double.wolf`, which the
 # `string.` prefix already claims for hl-string, and `#chars` is
-# `constant.character.wolf`, which bs24's `constant.character` entry
+# `constant.character.wolf`, which `520c065`'s `constant.character` entry
 # already claims — and that entry must stay BELOW
 # `constant.character.escape`, which is the ordering note above and is
 # now load-bearing for a second reason.
@@ -2509,10 +2509,10 @@ repo = "wolffe-lang/wolf-lsp"
 rev = "d194486e78478b6a744402e541ba2d112a0dac05"
 
 [wolf-repl]
-# REPL transcript replay is pending(is08): wolf-repl blocks are counted
-# and reported, never silently unchecked. Flip this to a rev when is08
+# REPL transcript replay is pending: wolf-repl blocks are counted
+# and reported, never silently unchecked. Flip this to a rev when the wolf-interp REPL replay
 # ships.
-pending = "is08"
+pending = "wolf-interp REPL replay"
 
 [wolf-std]
 # The standard library is NOT acquired — not by this repository and not
@@ -2551,7 +2551,7 @@ pending = "is08"
 #
 #   4. NOTHING WOULD READ IT. No sample in `book/` and no file under
 #      `principles/exercises/` writes `use std.…` — every occurrence in
-#      the tree is prose or a ledger row (ch05, ch24, ch25). A CI lane
+#      the tree is prose or a ledger row. A CI lane
 #      that acquires a library no gate reads is the silent pass this
 #      repository does not take.
 #
@@ -2566,7 +2566,7 @@ pending = "is08"
 # trunk moved while this was being measured; not chased, because a
 # branch is not a pin.
 #
-# RE-MEASURED AT THE v0.2.14 BUMP (bs49, 2026-09-15) against wolf-std
+# RE-MEASURED AT THE v0.2.14 BUMP (2026-09-15) against wolf-std
 # `073aa19`, the trunk whose own pin is wolf 0.2.14, with this file's new
 # pair. All four findings hold, so this stays a posture and not a rev:
 #   1. `gh api repos/wolffe-lang/wolf-std/releases` and `/tags` both
@@ -2580,42 +2580,42 @@ pending = "is08"
 #      resolve`, exit 4.
 #   4. `git grep '^use std\.' -- book principles` is empty.
 #
-# bs65 (wolf 0.2.28): the first of the three changes above has arrived
+# wolf-book#77 (wolf 0.2.28): the first of the three changes above has arrived
 # from the other side. wolf-std still publishes no release, but the
 # compiler's release archive — which this file pins by digest — carries
 # wolf-std `98e1b7bc` as `std/` beside `wolf` and resolves `use std.…`
-# there by default (s204, ruling #59, since 0.2.27). Measured on kasumi
-# and nomad-1: `use std.io` + `io.write_line(...)` prints from the 0.2.28
+# there by default (wolf-lang#647, since 0.2.27). Measured on the 16-cpu Linux host
+# and the M5 Pro laptop: `use std.io` + `io.write_line(...)` prints from the 0.2.28
 # archive whole, is E0301 from 0.2.26 and from a `wolf` with no `std/`
 # beside it, and is `unsupported` on lupin 0.1.51 unpacked from its own
-# archive (bs65-evidence/*/probes.txt). The book still pins no std of its
+# archive (wolf-book#77's `probes.txt`). The book still pins no std of its
 # own (CI stages the compiler's, held to the archive's manifest), and item 4
 # still holds, so this stays a posture: the std a reader's archive
 # carries is the compiler's, recorded here, not a pin the book chooses.
 #
-# bs66 (wolf 0.2.29): the archive's `std/` is wolf-std `d7c2968c` now.
+# wolf-book#78 (wolf 0.2.29): the archive's `std/` is wolf-std `d7c2968c` now.
 # Its `std.signal` predates 0.2.29's signal set: nine meaning functions
 # (`reload()` … `child()`), no name for the eleven new listenable
 # meanings, no wrapper for `os_pid`, `os_ppid`, `os_signal_send`,
 # `os_signal_number` or `os_signal_ignored`. Measured from the archive
-# whole on kasumi: `signal.reload()` answers 1; `signal.user()`,
-# `signal.send` and `env.pid` are each E0301 (bs66-evidence/kasumi/
-# probes.txt). wolf-std trunk has since grown those names; no release
+# whole on the 16-cpu Linux host: `signal.reload()` answers 1; `signal.user()`,
+# `signal.send` and `env.pid` are each E0301 (wolf-book#78's
+# `probes.txt`). wolf-std trunk has since grown those names; no release
 # archive carries them, so the book shows none of them as available.
 # Item 4 still holds (no book program writes `use std.…`).
 #
-# bs67 (wolf 0.2.30): the archive's `std/` is wolf-std `fd6bcdc`, and
+# wolf-book#81 (wolf 0.2.30): the archive's `std/` is wolf-std `fd6bcdc`, and
 # item 4 ENDS: chapter 34 is the first page whose programs write `use
 # std.…` (`std.signal`, `std.env`, `std.term`), each a `wolf-run(…)`
 # block because lupin unpacked from its own archive has no std. The std
 # is still the compiler's, not a pin the book chooses: its `std.signal`
 # names all twenty-eight meanings with `send`, `number`, `ignored`;
 # `std.env` has `pid` and `ppid`; `std.term`'s `Mode` has `flow` and
-# `extended`. It wraps none of s236's eight builtins or s234's three
-# (wolf-std trunk does, at sc62/sc62b; no release archive carries
+# `extended`. It wraps none of wolf-lang#747's eight builtins or wolf-lang#725's three
+# (wolf-std trunk does, at wolf-std#67; no release archive carries
 # them), so chapter 34 shows those as builtins.
 #
-# bs68 (wolf 0.2.32): the archive's `std/` is wolf-std `d37c911` (0.2.31
+# wolf-book#82 (wolf 0.2.32): the archive's `std/` is wolf-std `d37c911` (0.2.31
 # shipped the same). It wraps what `fd6bcdc` did not: `env.uid`, `euid`,
 # `gid`, `egid`, `groups`; `fs.set_owner`, `set_link_owner`,
 # `set_file_owner`; `process.set_ids`; `term.size`, `term.chars`;
@@ -2623,30 +2623,30 @@ pending = "is08"
 # "ship with the next release" sentences, true at 0.2.30, are re-worded
 # to name those wrappers. It wraps none of 0.2.31's seven builtins (the
 # group sends, `os_set_pgid`, the host numbers and words, `os_wait_poll`):
-# wolf-std trunk `dcf3e89` does (sc64, ruling #85), and no release
+# wolf-std trunk `dcf3e89` does, and no release
 # archive carries it, so §34.5 shows those as builtins and names nothing
 # from that trunk.
 #
-# bs69 (wolf 0.2.33): the archive's `std/` is wolf-std `cceda63` (sc64,
-# ruling #85, and sc65). It wraps what `d37c911` did not: `process.Status`
+# wolf-book#85 (wolf 0.2.33): the archive's `std/` is wolf-std `cceda63` (two std passes
+# and the process-status ruling). It wraps what `d37c911` did not: `process.Status`
 # (`status_from`, `is_exited`, `is_signalled`, `is_stopped`, `exit_code`,
 # `signal_of`, `stopped_by`, `shell_code`), `process.poll` and `Change`,
 # `process.Group`, `group_of`, `own_group`, `lead_group`, `join_group`;
 # `signal.send_group`, `send_all`, `last`, `Realtime`/`realtime`, `text`,
 # `host`. So §34.5's waiver sentence comes out and chapter 34's programs
 # take the std spellings (all but the two that show a builtin on both
-# machines). It wraps none of 0.2.33's five calls (wolf-std#74, sc66), so
+# machines). It wraps none of 0.2.33's five calls (wolf-std#74), so
 # §34.6 shows those as builtins.
 #
-# bs70 (wolf 0.2.34): the archive's `std/` is wolf-std `e036bec` (sc66,
-# ruling #94; sc67; sc68). It wraps 0.2.33's five calls
+# wolf-book#90 (wolf 0.2.34): the archive's `std/` is wolf-std `e036bec` (three std passes
+# and a ruling). It wraps 0.2.33's five calls
 # (`signal.ignore_one`, `reset_one`; `process.exit_signal`,
 # `wait_status_core`, `status_from_core`, `dumped_core`, `poll_core`) and
 # adds `net.Addr`; §34.4's std column names them, and §34.6 keeps its
-# builtins (moving its programs to the wrappers is not bs70's contract).
+# builtins (moving its programs to the wrappers is not wolf-book#90's contract).
 # It wraps none of 0.2.34's seven names, nor the mode's three new bits
 # (its `term.Mode` has the five switches, so a mode it sets writes the
-# usual setting in bits 5-7): wolf-std `3bacc5f` (sc69) does, and no
+# usual setting in bits 5-7): wolf-std `3bacc5f` does, and no
 # release archive carries it, so §34.3, §34.7 and §34.8 show builtins and
 # name nothing from it.
 pending = "wolf-std publishes no release to pin (wolf-book#39)"

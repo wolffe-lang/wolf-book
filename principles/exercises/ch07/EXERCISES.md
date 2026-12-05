@@ -3,10 +3,10 @@
 Commands run from this directory; outputs are pasted from real runs.
 lupin is the interpreter `wolf-toolchain.toml` pins; wolf is the wolf-lang debug build
 at `impl_version 0.0.1`. Where the compiler cannot yet observe a
-program (its runner lands at s31), the solution shows the observation
+program (its runner lands with the driver work), the solution shows the observation
 record it emits instead, and says so.
 
-Numbered in order of appearance since bs52 (EXERCISES.md §1 records the
+Numbered in order of appearance since wolf-book#62 (EXERCISES.md §1 records the
 exception). The map, old to new: 4-3 → 7-6; 7-6 → 7-7; 7-7 → 7-8;
 7-8 → 7-9; 7-9 → 7-10; 7-10 → 7-11; 7-11 → 7-12; 7-17 → 7-13;
 7-18 → 7-14; 7-12 → 7-15; 7-13 → 7-16; 7-14 → 7-17; 7-15 → 7-18;
@@ -205,8 +205,8 @@ a move duplicates nothing a reader needs to account for.
 
 **Exercise 7-5** *(comprehension · lupin; static verdict pending —
 blocker: E1003 borrow-escape checking reaches no verdict while wolfc
-leaves `channel` unresolved; owner: s33-channels-select, check
-s18-tier0-exclusivity)*. A parameter is borrowed for the call; a
+leaves `channel` unresolved; owner: the channels-select work, check
+the tier0-exclusivity work)*. A parameter is borrowed for the call; a
 local borrow `&x` lives inside its function's activation. This program
 tries to make one outlive it:
 
@@ -954,14 +954,14 @@ fn diff(a: List[str], b: List[str]) -> List[Edit] {
 
 ```console
 $ lupin ex7-20.lu
-  host = kasumi
+  host = example.org
 - port = 80
 + port = 8080
   user = ada
 + log = on
 3 of 5 lines changed; old still has 3
 $ wolf run ex7-20.lu
-  host = kasumi
+  host = example.org
 - port = 80
 + port = 8080
   user = ada

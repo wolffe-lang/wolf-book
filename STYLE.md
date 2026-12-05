@@ -1,6 +1,6 @@
 # STYLE.md — mechanics
 
-The mechanics deliverable of bs00 (contract target 4). Voice and
+The mechanics deliverable of the scaffolding sprint (contract target 4). Voice and
 register live in `principles/TONE.md`; the visual system lives in
 `principles/DESIGN.md`. Where this file overlaps either, they win and
 the overlap here is a pointer, not a second rule.

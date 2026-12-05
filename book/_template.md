@@ -1,6 +1,6 @@
 # N. Chapter title carries its number
 
-<!-- TEMPLATE (bs00, contract target 5). Copy this file to chNN.md's
+<!-- TEMPLATE (the scaffolding sprint, contract target 5). Copy this file to chNN.md's
      stub when the chapter sprint starts; delete what the chapter does
      not need, in this order of reluctance: sidebar last. The section
      numbers N.M come from principles/TOC.md and are the page anchors —
@@ -62,7 +62,7 @@ fn main() -> !int {
 
 <!-- AUDIT LEDGER (unpublished): every papercut hit while writing this
      chapter — tool friction, diagnostic wording, std gaps — one line
-     each, filed to the bs01 issue loop. Writing the chapter is the
+     each, filed to the chapters 1–2 pass's issue loop. Writing the chapter is the
      ergonomics audit; an empty ledger on a nontrivial chapter is
      suspicious, not clean.
      - [ ] …

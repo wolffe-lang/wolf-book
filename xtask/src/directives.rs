@@ -1,5 +1,5 @@
 //! The directive language — deliberately identical in spirit to
-//! wolf-lang s01's corpus directives. One grammar, two carriers: the
+//! wolf-lang's corpus directives. One grammar, two carriers: the
 //! `//! check:` headers on corpus `.lu` files and the fence info
 //! strings in book markdown. Quoted stdout values use the corpus escape
 //! set: `\n`, `\r`, `\t`, `\\` and `\"`; other escapes stay literal.
@@ -49,7 +49,7 @@ pub enum Check {
     RunNonzero { stdout: Option<String> },
     /// `run(exit=trap(kind))` — a defined fault, named, on both
     /// machines. The kind is the contract; the exit status is not,
-    /// because D60 rules it per-machine: lupin exits 3, the compiler's
+    /// because the language rules it per-machine: lupin exits 3, the compiler's
     /// binary 134.
     Trap { kind: String },
     /// `lupin-run(exit=trap(kind))` — the trap on the interpreter
@@ -335,7 +335,7 @@ pub struct LuHeader {
     pub phase: Option<String>,
     pub member: bool,
     /// `warns: W0601, W1002` — the exact warning codes the compiler is
-    /// expected to print for this file, wolf-lang s67's ledger key
+    /// expected to print for this file, wolf-lang wolf-lang `5fb500e`'s ledger key
     /// spelled the same way. Sorted and deduplicated.
     pub warns: Vec<String>,
 }
@@ -419,7 +419,7 @@ pub struct FenceInfo {
     /// warning the interpreter cannot see is at least seen by a gate.
     pub warns: Vec<String>,
     /// `memory,from(book/ch07/s3),line(5)` — the program line a memory
-    /// diagram draws (bs62, `diagrams.rs`). One-based, as the compiler
+    /// diagram draws (wolf-book#74, `diagrams.rs`). One-based, as the compiler
     /// and the interpreter count.
     pub line: Option<u32>,
 }

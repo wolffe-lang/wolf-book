@@ -1,7 +1,7 @@
 # Chapter 19 — Reading the release tier: exercises
 
 Commands run from this directory; outputs are pasted from real runs.
-This set landed with the bs18 re-draw of Part 4 (the old ch19 subject,
+This set landed with the `0f153cd` re-draw of Part 4 (the old ch19 subject,
 perf contracts, is chapter 20's; the contracts corpus moved with it).
 19-3 and 19-5 are re-homed descendants of the retired bench-format
 corpus (old 20-3 and 20-8), rewritten without the worked-example

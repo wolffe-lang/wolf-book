@@ -2,7 +2,7 @@
 //! phase: run
 // Exercise 17-6: chaos at the effect point — the recv that sometimes
 // fails. PENDING: --chaos fault injection is not in the interpreter
-// yet (owner: s36-deterministic-scheduler). The program is the fixture;
+// yet (owner: the deterministic-scheduler work). The program is the fixture;
 // the header pins the no-chaos baseline.
 fn fetch(ch: channel[int]) -> int ! {Lost} {
     let v = ch.recv() else |_| { return Lost }

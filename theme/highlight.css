@@ -12,7 +12,7 @@
 .hl-warn { color: #7a4a12; font-weight: 700; }
 .hl-prompt { color: #6e6e6e; }
 
-/* The dialect frame (rp03): label + left accent + ground tint,
+/* The dialect frame: label + left accent + ground tint,
    generated from the taxonomy in xtask/src/dialects.rs — the
    same table the typst PDF blocks come from. */
 pre[data-dialect]::before {

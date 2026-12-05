@@ -147,7 +147,7 @@ fn render_one_fence(grammars: &Grammars, f: &Fence, to_root: &str) -> Result<Opt
         return Ok(None);
     }
     let fi = parse_fence_info(info).with_context(|| format!("bad fence info `{}`", info))?;
-    // A memory diagram (bs62) is a figure: the generated SVG, with the
+    // A memory diagram is a figure: the generated SVG, with the
     // fence's text rendering as its alt. A static image, never a script
     // (lupp.us: `script-src 'self'`).
     if fi.lang == crate::diagrams::LANG {
@@ -155,7 +155,7 @@ fn render_one_fence(grammars: &Grammars, f: &Fence, to_root: &str) -> Result<Opt
             .with_context(|| format!("a memory fence needs from(…) and line(N): `{info}`"))?;
         return Ok(Some(memory_figure(&format!("{to_root}{svg}"), &f.content)));
     }
-    // The taxonomy is dialects.rs's (rp03): one table classes the fence,
+    // The taxonomy is dialects.rs's: one table classes the fence,
     // names it for the reader, and styles it on both renders. A fence
     // outside the table (text, ebnf, …) is a figure, not a dialect.
     let Some((dialect, label)) = crate::dialects::classify(&fi) else {
@@ -166,7 +166,7 @@ fn render_one_fence(grammars: &Grammars, f: &Fence, to_root: &str) -> Result<Opt
         "wolfi" => render_code_html(&grammars.wolfi, &f.content)?,
         "wolf-pkg" => render_code_html(&grammars.wolf_pkg, &f.content)?,
         "wolf-repl" => render_output_html("repl", &f.content),
-        // A C twin's run (bs10) reads as a console transcript and is a
+        // A C twin's run reads as a console transcript and is a
         // checked claim: `cargo xtask contrast` derives every line of it
         // from the named case in `samples/contrast/cases.toml`. Its
         // `from(…)` binding never reaches the page — the label says
@@ -246,7 +246,7 @@ fn transform_item(grammars: &Grammars, item: &mut serde_json::Value) -> Result<(
     // by POSITION in SUMMARY. Chapter 33 sits between 25 and 26
     // (front/how-to-read.md: numbers are permanent links), so the
     // positional count labelled it "26." and every later chapter one off
-    // (bs55). The chapter's own `# N.` heading is the number; a numbered
+    //. The chapter's own `# N.` heading is the number; a numbered
     // chapter takes it, an unnumbered one stays unnumbered.
     let own = chapter
         .get("content")

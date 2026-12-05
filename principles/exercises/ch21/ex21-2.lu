@@ -1,7 +1,7 @@
 //! check: run(exit=0, stdout="12 20")
 //! phase: run
 // Exercise 21-2: saxpy — the aliasing chapter's kernel, mode-spelled
-// so both machines accept it (re-harvested at the rp02 pin: lupin
+// so both machines accept it (re-harvested at the `2ee7d8f` pin: lupin
 // tolerates a bare `xs.push`, wolf requires the call-site `(mut …)` —
 // the divergence is in ch21's ledger).
 fn saxpy(a: f64, xs: List[f64], mut ys: List[f64]) {

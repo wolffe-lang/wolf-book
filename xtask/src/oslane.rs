@@ -1,4 +1,4 @@
-//! `samples-os.toml` — the per-host expectation ledger (bs25).
+//! `samples-os.toml` — the per-host expectation ledger.
 //!
 //! The samples lane runs on three hosts. Most of what the book claims is
 //! the same on all three, and the rig's default posture is that a sample
@@ -8,7 +8,7 @@
 //!     because a runtime the language needs is not built there yet; and
 //!   * a console transcript whose **tool text** differs on one host.
 //!
-//! Before bs25 the rig had exactly one answer for both — a blanket skip,
+//! Before `7491e32` the rig had exactly one answer for both — a blanket skip,
 //! which is the answer the book does not accept anywhere else. A skip
 //! says "not checked". What is true here is stronger and worth writing
 //! down: *this host prints exactly this, at this pin, and here is when
@@ -56,7 +56,7 @@ pub struct Refusal {
     /// The refusal sentence, verbatim — the whole of stderr.
     pub stderr: String,
     /// The whole of stdout, verbatim, when the refusal reaches the
-    /// program as a D30 ROW instead of a driver message: `main`
+    /// program as a ROW instead of a driver message: `main`
     /// propagating one prints `error: <tag>` there and exits 1, and
     /// stderr stays empty, so a row that declared only stderr would
     /// pin an exit code and none of the words. Omitted where the
@@ -238,7 +238,7 @@ wolf add: created app\wolf.pkg (minimal manifest)'''
 
     #[test]
     fn an_unknown_os_is_refused() {
-        let dir = std::env::temp_dir().join(format!("bs25-oslane-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wb-oslane-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(
             dir.join("samples-os.toml"),
@@ -253,7 +253,7 @@ wolf add: created app\wolf.pkg (minimal manifest)'''
 
     #[test]
     fn rows_for_another_host_are_inert_but_still_named() {
-        let dir = std::env::temp_dir().join(format!("bs25-oslane-inert-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wb-oslane-inert-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let other = if host_os() == "windows" {
             "linux"

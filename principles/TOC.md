@@ -1,7 +1,7 @@
 # TOC.md — the table of contents
 
 The full structure of *The Wolf Book*, owned here. It is derived from the
-chapter plans in the bs01–bs11 sprint files, but where a sprint file and
+chapter plans in the sprint files, but where a sprint file and
 this document disagree, this document wins and the delta is recorded in
 §Deltas for that sprint's future author. Each section carries a one-line
 promise: what the reader can *do* after it that they could not before.
@@ -9,7 +9,7 @@ promise: what the reader can *do* after it that they could not before.
 Numbering: parts are numbered 1–5; chapters run 1–34, continuously
 except for chapters 33 and 34, which arrived after the other thirty-two
 were numbered and took the next free numbers rather than moving any of
-them (§Deltas, bs30, bs67); sections are `N.M` and their numbers are the stable
+them (§Deltas, wolf-book#8, wolf-book#81); sections are `N.M` and their numbers are the stable
 anchors of the web edition (see DESIGN.md §Navigation).
 
 ---
@@ -115,7 +115,7 @@ wolf, without hearing the word "lifetime."*
 - 6.6 `match` over the value — match on the call itself, row arms
   beside value arms, and the compiler naming the tag you forgot. The
   number is permanent and the section sits after 6.2, where the reader
-  needs it (how-to-read's rule; added by bs57 for ruling #21).
+  needs it (how-to-read's rule; added by wolf-book#69).
 - Exercises 6-1 … 6-5.
 
 ## Part 2 — Memory
@@ -218,7 +218,7 @@ you can replay.*
 ### Chapter 13 — Dividing one job
 - 13.1 `par` — parallelize Part 1's wordcount by changing one call
   (the promise, kept, and the half of it that was overstated). Written
-  at bs50, wolf 0.2.15.
+  at wolf-book#59, wolf 0.2.15.
 - 13.2 The race that does not compile — introduce a real race and read
   the rejection with its three suggested fixes.
 - Exercises 13-1 ….
@@ -277,9 +277,9 @@ an ecosystem with no build scripts to fear.*
 - Exercises 18-1 ….
 
 ### Chapter 19 — Reading the release tier
-*written at bs18 (the ToC re-draw: the old ch19 subject, perf
+*written at `0f153cd` (the ToC re-draw: the old ch19 subject, perf
 contracts, is chapter 20's; the old ch20 subject waits for its
-instrument — see the bs18 delta)*
+instrument — see the `0f153cd` delta)*
 - 19.1 One program, two binaries — `--release` changes how the binary
   is made and nothing it means: same answer, same traps, both tiers.
 - 19.2 The compiler hands LLVM less — the emitted-IR ratio, what it
@@ -290,7 +290,7 @@ instrument — see the bs18 delta)*
 - Exercises 19-1 … 19-5.
 
 ### Chapter 20 — Perf contracts
-*written at bs18; the verified-contracts surface has no checker, so
+*written at `0f153cd`; the verified-contracts surface has no checker, so
 the chapter teaches the promises that are real (the language's own)
 and the discipline that holds them — scope stated in §20.1*
 - 20.1 The promises the language keeps — checked arithmetic in every
@@ -306,7 +306,7 @@ and the discipline that holds them — scope stated in §20.1*
   written and unprinted until the checker lands).
 
 ### Chapter 21 — Beating C honestly
-*three sections of five shipped (rp02, the declaration pass); the held
+*three sections of five shipped (`2ee7d8f`, the declaration pass); the held
 pair's reasons are in `book/ch21.md`'s HOLD note*
 - 21.1 Aliasing — compare safe wolf against hand-`restrict` C on the
   same kernel.
@@ -319,7 +319,7 @@ pair's reasons are in `book/ch21.md`'s HOLD note*
 - Exercises 21-1 ….
 
 ### Chapter 22 — Modules: the shape of a wolf project
-*shipped (bs09)*
+*shipped*
 - 22.1 Directory = module — structure a project where files are
   invisible to importers.
 - 22.2 No cycles — hit the error, do the interface-extraction refactor,
@@ -329,25 +329,25 @@ pair's reasons are in `book/ch21.md`'s HOLD note*
 - Exercises 22-1 … 22-8.
 
 ### Chapter 23 — Packages and dependencies
-*two sections of four shipped (bs09); the held pair's reasons are in
+*two sections of four shipped; the held pair's reasons are in
 `book/ch23.md`'s HOLD note*
 - 23.1 `wolf.pkg` is data — read a manifest as the whole truth, and add
   a dependency without running anything.
 - (held) 23.2 MVS in one page — get the same versions forever from the
-  same manifest. Held at bs09: version arithmetic happens over registry
+  same manifest. Held: version arithmetic happens over registry
   dependencies, and resolving one is refused. The `(held)` prefix is
   what stops `verify-docs` demanding the heading in a shipped chapter;
   drop it when the section is written. The number stays reserved.
 - 23.3 `wolf.sum` — the ledger — read the witness a build compares
   against, and know what it does and does not protect.
 - (held) 23.4 Script mode, demystified — see chapter 1's frontmatter
-  deps as the same machinery. Held at bs09: a script's frontmatter
+  deps as the same machinery. Held: a script's frontmatter
   dependencies have no spelling.
 - Exercises 23-1, 23-5, 23-6, 23-8 (23-2 … 23-4 written and unprinted
   with §23.2; 23-7 pending with §23.4).
 
 ### Chapter 24 — The covenant: no build scripts
-*shipped (bs09) · Part 4's one Cage placement is at this chapter's head*
+*shipped · Part 4's one Cage placement is at this chapter's head*
 - 24.1 The threat, from history — event-stream, left-pad, build.rs; one
   paragraph each, sourced.
 - 24.2 What replaces scripts — a manifest that cannot compute, plus the
@@ -359,7 +359,7 @@ pair's reasons are in `book/ch21.md`'s HOLD note*
 - Exercises 24-1 … 24-8.
 
 ### Chapter 25 — Editions, stability, publishing
-*one section of three shipped (bs20, by the human's 2026-08-31 ruling);
+*one section of three shipped (`e6b3dff`, by the human's 2026-08-31 ruling);
 the held pair's gate — an edition mechanism and a std on the page — is
 measured in `book/ch25.md`'s HOLD note*
 - (held) 25.1 Editions per package — upgrade on your clock; no wolf 2.0, ever.
@@ -371,8 +371,8 @@ measured in `book/ch25.md`'s HOLD note*
   the masters says which held subjects they lean on).
 
 ### Chapter 33 — The serving loop
-*shipped (bs30) · the part's late arrival, numbered at the end rather
-than inserted — see §Deltas, bs30 · the book's first transport*
+*shipped · the part's late arrival, numbered at the end rather
+than inserted — see §Deltas, wolf-book#8 · the book's first transport*
 - 33.1 A door of your own — bind a loopback listener, take one
   connection, and read a network failure as a row you can name.
 - 33.2 Waiting on the whole set — ask which of many sockets can be read
@@ -384,8 +384,8 @@ than inserted — see §Deltas, bs30 · the book's first transport*
 - Exercises 33-1 … 33-7.
 
 ### Chapter 34 — Signals and the process
-*shipped (bs67) · numbered at the end of Part 4 by chapter 33's rule —
-see §Deltas, bs67 · the book's first `use std.…` programs*
+*shipped · numbered at the end of Part 4 by chapter 33's rule —
+see §Deltas, wolf-book#81 · the book's first `use std.…` programs*
 - 34.1 A signal is an event — listen, raise and wait by name, read the
   twenty-eight meanings, and see a set the shape rule refuses whole.
 - 34.2 Sending, numbering, and what was ignored — probe a process with
@@ -425,12 +425,12 @@ come from `wc`, not from vibes.
 
 Gate notes below are CI vocabulary and stay out of reader text (TONE.md
 §Tense discipline). A chapter waits for its gate *whole*: no project
-ships partially. Chapters 26–28 shipped at the bs10 pin bump and the coda
-(32) shipped at bs10's second pass; 29, 30 and 31 wait, and their notes
+ships partially. Chapters 26–28 shipped at a later pin bump and the coda
+(32) shipped at a second pass; 29, 30 and 31 wait, and their notes
 say on what.
 
 ### Chapter 26 — `count`, twice
-*after K&R §1.5–1.6 · shipped (bs10) · Part 5's opener lands at this chapter's head*
+*after K&R §1.5–1.6 · shipped · Part 5's opener lands at this chapter's head*
 - 26.1 The tool, twice — read the two-column form, and the honesty rule
   it runs on.
 - 26.2 Ritchie's state machine — read the C twin whole, and name the two
@@ -444,7 +444,7 @@ say on what.
 - Exercises 26-1 ….
 
 ### Chapter 27 — `rpn`, twice
-*after K&R §4.3 · shipped (bs10) · the part's one both-implementations project*
+*after K&R §4.3 · shipped · the part's one both-implementations project*
 - 27.1 A stack and a switch — read the C twin, and find the value that
   means both "zero" and "empty".
 - 27.2 The operand stack as a `List` — build the stack, push, pop.
@@ -456,7 +456,7 @@ say on what.
 - Exercises 27-1 ….
 
 ### Chapter 28 — `wordtree`, twice
-*after K&R §6.5 · shipped (bs10) · interpreted, for the reason in §Deltas*
+*after K&R §6.5 · shipped · interpreted, for the reason in §Deltas*
 - 28.1 The malloc showpiece — read the C twin, and count its allocations
   and its frees.
 - 28.2 The tree in a region — allocate nodes ambiently and link them
@@ -470,7 +470,7 @@ say on what.
 
 ### Chapter 29 — `tinyvm`
 *wolf-native · held · gate: `Pool`/`handle` executable on some lane —
-closed on both, re-measured at the rp02 pin (§Deltas, rp02)*
+closed on both, re-measured at the `2ee7d8f` pin (§Deltas, `2ee7d8f`)*
 - (held) 29.1 Fetch, decode, execute — build the dispatch loop as one `match`.
 - (held) 29.2 Registers as a fixed `List` — give the machine its state.
 - (held) 29.3 The heap as a `Pool` — allocate VM objects behind generational
@@ -480,7 +480,7 @@ closed on both, re-measured at the rp02 pin (§Deltas, rp02)*
 - Exercises 29-1 ….
 
 ### Chapter 30 — `pargrep`
-*wolf-native · shipped (rp02) · compiled, for the reason in §Deltas · the
+*wolf-native · shipped · compiled, for the reason in §Deltas · the
 part's fourth project and its only concurrent one*
 - 30.1 Sharding the input — split the work before spawning anything.
 - 30.2 A task per shard — search slices inside one scope.
@@ -488,12 +488,12 @@ part's fourth project and its only concurrent one*
 - 30.4 The frozen pattern table — share one table across every task with
   no copy.
 - 30.5 Testing with a seed — pin the one decision the machine makes for
-  you, and make the answer not depend on the rest (X12; reworded at rp02,
+  you, and make the answer not depend on the rest (X12; reworded at `2ee7d8f`,
   §Deltas).
 - Exercises 30-1 … 30-7.
 
 ### Chapter 31 — `logden`, alone
-*the solo · shipped (rp02) · carries the part's single Cage placement*
+*the solo · shipped · carries the part's single Cage placement*
 - 31.1 The problem — read the whole specification of the program, and
   nothing else.
 - 31.2 The milestone ladder — check your own work against six tagged
@@ -504,7 +504,7 @@ part's fourth project and its only concurrent one*
   chapter is now all of it).
 
 ### Chapter 32 — Coda: the allocator you never needed
-*after K&R §8.7 · shipped (bs10 pass two) · interpreted, for the reason in
+*after K&R §8.7 · shipped (pass two) · interpreted, for the reason in
 §Deltas · carries the part's second and final dark-Romantic placement*
 - 32.1 Why C ends here — read why allocation is where K&R had to finish,
   and what this version leaves out.
@@ -545,61 +545,61 @@ part's fourth project and its only concurrent one*
 Recorded where this ToC deliberately departs from the sprint files. The
 sprint files remain the implementation contracts for everything else.
 
-- **bs01:** the REPL moves from chapter 2 into chapter 1 (§1.4). The
+- The REPL moves from chapter 2 into chapter 1 (§1.4). The
   reader gets the lab bench before the strings chapter uses it; chapter
-  2 then opens already holding the tool. bs01's "REPL as the chapter's
+  2 then opens already holding the tool. The earlier "REPL as the chapter's
   lab bench" framing transfers to §1.4 intact.
-- **bs01:** `wolf build` is a one-section chapter closer (§1.5), not a
+- `wolf build` is a one-section chapter closer (§1.5), not a
   chapter-end aside; §1.2 is where installation happens.
 - **rp-M1:** the "the book never asks for a second tool" promise is
   retired, not moved. It was never demonstrable — the book runs most of
   its programs under the reference interpreter and says so — and
-  bs01's own amendment says a one-binary story is demonstrated or not
+  The earlier pass's own amendment says a one-binary story is demonstrated or not
   told. §1.2 demonstrates the part that is true (`wolf` alone builds,
   runs, and ships a program) under its new title, "Two implementations,
   one language", which is also the front matter's framing.
-- **bs02:** the hardening-by-refactor arc (sprint: chapter 6's teaching
+- The hardening-by-refactor arc (sprint: chapter 6's teaching
   spine) is a named section (§6.4) distinct from the wordcount capstone
   (§6.5), so the capstone stays a build, not a rescue.
-- **bs03:** the sprint's single chapter 7 keeps all its sections; the
+- The sprint's single chapter 7 keeps all its sections; the
   running-example seed (`shelf` value types) lives inside §7.2 and §7.6
   rather than as its own section — two forward-gestures to chapter 8 are
   the counted maximum.
-- **bs06:** the sprint's four chapters map to chapters 10–13 unchanged;
+- The sprint's four chapters map to chapters 10–13 unchanged;
   the `when (a, b)` material stays in the channels chapter (§12.4)
   rather than the parallel-iterators chapter its subject might suggest,
   because deadlock-freedom is a synchronization story.
-- **bs07:** the sprint's four chapters map to 14–17 unchanged. §17.1's
+- The sprint's four chapters map to 14–17 unchanged. §17.1's
   obligation — saying plainly that the heisenbug is an *ordering* bug,
   not a data race — is promoted to the section promise, since that
   honesty is the pitch's credibility.
-- **bs07 (ch17's sections, 2026-08-11):** chapter 17 ships **three**
+- **Chapter 17's sections (2026-08-11):** chapter 17 ships **three**
   sections, not four. The chaos section has no surface: `lupin run FILE
   --chaos` is `error: unexpected argument '--chaos' found`, and nothing
   in either implementation injects faults at effect points, so a
   section whose whole subject is injection cannot be written. The
   numbering closes up — the old 17.4 (scope honesty) is 17.3 — because
   chapter 17 had never shipped and its anchors were never published,
-  which is the licence bs10 took when it restructured Part 5. Exercise
+  which is the licence taken when it restructured Part 5. Exercise
   17-6 (the chaos stem) is written, its baseline program runs green in
   the corpus, and it is **not printed** in the chapter; the day
   injection lands, the section and the exercise arrive together and the
   numbering grows a 17.4 at the end rather than renumbering anything.
-  §17.2's title also changes: the contract, X12 and D23 name the flags
+  §17.2's title also changes: the contract and the determinism decision name the flags
   `--schedules`/`--replay`/`--chaos`, and what ships is
   `--seed`/`--schedule`/`--explore`, so the section is titled for the
   instrument rather than for a spelling. The flag-branding feedback the
   contract asks be delivered before the naming decision closes is in
   `book/ch17.md`'s ledger, row 2.
-- **bs07 (§15.2, recorded not edited):** the TOC promise reads "build
+- **§15.2 (recorded not edited):** the TOC promise reads "build
   one before being handed the stdlib's." There is no stdlib supervisor
   at the pin, so the section builds the supervisor, names the four
   decisions every supervisor makes, and gives the restart strategies as
   a design table — claiming no library. The promise wants rewording to
-  "build the one the language does not ship"; left for bs11. **Reworded
-  at rp01** to exactly that, since the row proposed the wording and the
+  "build the one the language does not ship"; left for a later pass. **Reworded
+  later** to exactly that, since the row proposed the wording and the
   section has not moved.
-- **bs07 (§16.3, recorded not edited):** the TOC promise reads "run the
+- **§16.3 (recorded not edited):** the TOC promise reads "run the
   same program against Erlang's copy, Go's share, and Rust's
   `Arc<Mutex>`." The Rust half runs — vendored, compiled with warnings
   denied, asserted, and printed verbatim by the contrast rig. The
@@ -607,13 +607,13 @@ sprint files remain the implementation contracts for everything else.
   chapter 10's Go boxes are: there is no Erlang or Go toolchain in the
   contrast lane, and what is being contrasted is what those runtimes
   permit rather than what a program of theirs prints. **Reworded at
-  rp01** to "run the same workload against Rust's `Arc<Mutex>`, and
+  later** to "run the same workload against Rust's `Arc<Mutex>`, and
   weigh it against what Erlang's copy and Go's share permit" — the old
   wording promised three programs running and one runs.
-- **bs08:** the sprint's four chapters map to 18–21 unchanged; §21.5
+- The sprint's four chapters map to 18–21 unchanged; §21.5
   ("where C wins today") is a first-class section, not a caveat box, and
   its regenerated-from-CI requirement is inherited from the sprint file.
-- **bs08 (what shipped, 2026-08-11):** chapter 18 ships with all four
+- **What shipped (2026-08-11):** chapter 18 ships with all four
   sections and the Part 4 opener at its head; chapters 19, 20 and 21 are
   **held whole**, with the measured reasons in HOLD notes in their stubs
   and in `book/ch18.md`'s ledger. The one-line version: the comptime
@@ -623,7 +623,7 @@ sprint files remain the implementation contracts for everything else.
   answers `not yet`, and `wolf build --release` answers that v0 has
   exactly one tier. Three sections' promises are reworded above, all in
   chapter 18, which has never shipped and whose anchors have never been
-  published (the licence bs07 and bs10 took):
+  published (the licence two earlier passes took):
   - §18.1's promise loses "inputs are hashed, not forbidden" — the
     declared-build-inputs half of hermeticity is the package manifest's
     story and belongs to chapter 24 — and gains the honest source of the
@@ -645,13 +645,13 @@ sprint files remain the implementation contracts for everything else.
   Exercise 18-6 is printed in §18.4 rather than the §18.3 the generated
   index assigns it; §18.3 prints no exercise, and the two stems it wants
   are named in the ledger for the editing pass.
-- **bs10 (superseded):** the earlier delta compressed a capstone into
+- **Superseded:** the earlier delta compressed a capstone into
   one chapter (26) with seven milestone sections. The single-capstone
   plan is retired at the sprint's own instruction (2026-08-11 user
   decisions): Part 5 is now **Projects** — five guided builds, the solo,
   and the coda, chapters 26–32 — and the monolith survives as chapter
   31, the one project the reader builds with no walkthrough.
-- **bs10 (gates, 2026-08-11 — SUPERSEDED at the bs10 pin bump):** the
+- **Gates (2026-08-11 — SUPERSEDED at a later pin bump):** the
   earlier note recorded P1–P3 as undraftable, because at wolf-lang
   `f0da6e6` and lupin 0.1.4 the `str` method surface was typed in sema
   only, `fs_read_text` was refused in native lowering, `List` did not
@@ -663,7 +663,7 @@ sprint files remain the implementation contracts for everything else.
   nine `fs_*` builtins in native lowering. Chapters 26, 27 and 28 ship.
   The note is kept rather than deleted because it is the record of a
   gate holding, which is the mechanism the sprint contract depends on.
-- **bs10 (what landed with the scaffolding pass):** the C contrast
+- **What landed with the scaffolding pass:** the C contrast
   dialect the sprint's Mechanics section calls for (`cargo xtask
   contrast` compiles `samples/contrast/*.c` with `-std=c99 -Wall -Werror`
   and executes every case in `samples/contrast/cases.toml`, asserting
@@ -672,7 +672,7 @@ sprint files remain the implementation contracts for everything else.
   them, their PERMISSIONS.md rows (§2, K1–K3 — `planned` until the
   chapters printed them, `placed` since), the Part-5 restructure, and the
   solutions exception narrowed to chapter 31.
-- **bs10 (what shipped, and on which implementation):** the three
+- **What shipped, and on which implementation:** the three
   side-by-sides do not all run on the same tool, and the chapters say so
   where a reader can see it (a console block names its command) without
   ever naming a schedule.
@@ -680,14 +680,14 @@ sprint files remain the implementation contracts for everything else.
     is the chapter's transcript. It HAD to be until lupin 0.1.36:
     `fs_read_text` was the compiled column's and the reference
     interpreter had no filesystem, declining the effect rather than
-    mocking one. is48 implements the fs tier over real files and that
+    mocking one. The pass implements the fs tier over real files and that
     reason is gone — chapter 26's programs were measured running
-    byte-identically on the interpreter at bs46. The chapter's `wolf`
+    byte-identically on the interpreter at wolf-book#51. The chapter's `wolf`
     fences still carry no `run` directive, which is now a choice
     nobody has revisited rather than a limit; they are checked by
     `conform-run`, and the console blocks assert the output. Filed as
     the graduation this repository has not taken yet (wolf-book#50).
-    TAKEN at bs49: the three bare fences carry `run(…)`, measured
+    TAKEN at wolf-book#54: the three bare fences carry `run(…)`, measured
     byte-identical on both machines, and the transcripts stay compiled
     by decision, because the chapter's comparison is two built binaries.
     `read_line`
@@ -707,21 +707,21 @@ sprint files remain the implementation contracts for everything else.
     ran byte-identical on both machines (28-4 to the same `bounds` trap),
     and their fences graduated to `run(…)`. The chapter's ledger rows
     are closed.
-- **bs10 (the tree's shape, recorded because it was not a free choice):**
+- **The tree's shape (recorded because it was not a free choice):**
   chapter 28's node is `struct Node { word: str, count: int, left:
   List[Node], right: List[Node] }`, with an absent child spelled as an
   empty list. That reads well — it is `NULL` without a null, and §28.2
   makes it the section's first point — and it was also the only shape
   available. `l[i] = v` is `NotYetCheckable` on **every** lane
-  ("assignment through this place", s17), so an index-linked arena cannot
+  ("assignment through this place"), so an index-linked arena cannot
   patch a parent's child index after the child is pushed; and `Pool[T]` +
   `handle T`, the language's designed answer and the one chapter 8
   teaches, is refused by native lowering and, under lupin, a field write
   through a pool index "does not denote a place at run time" (the blocker
-  exercise 8-7 has held on since bs04). Three spellings of one structure,
+  exercise 8-7 has held on since). Three spellings of one structure,
   none complete. A future author with any of the three closed should
   re-read §28.2 before assuming the list-child shape is load-bearing.
-- **bs10 (no argv — the part's largest honest cost):** there is no way
+- **No argv (the part's largest honest cost):** there is no way
   for a wolf program to read its command line at this pin. `fn
   main(args: …)` is rejected at the entry-signature check, `env_var` is
   typed and implemented by neither lane, and no `argv` name exists in
@@ -733,7 +733,7 @@ sprint files remain the implementation contracts for everything else.
   highest-priority row. The sprint's acceptance sentence ("every project
   produces a useful, self-contained binary") is met on
   *self-contained* and strained on *useful*.
-- **bs10 (§27.4's dispatch, and a compiler bug):** the TOC promise reads
+- **§27.4's dispatch, and a compiler bug:** the TOC promise reads
   "the operator dispatch as a `match`", and it is a `match` — over the
   operator's **byte**, with the character in a comment, because `match`
   on `str` literal patterns is broken: the reachability analysis reports
@@ -745,7 +745,7 @@ sprint files remain the implementation contracts for everything else.
   ledger carries the defect as its top row. Fixing E0802's string case
   would let the section be rewritten with `"+" =>` arms and would remove
   the ugliest four lines in the part.
-- **bs10 (two extensions the contract names and this sprint could not
+- **Two extensions the contract names and this sprint could not
   set):** P2's "variables" extension wants a name-to-value table, and
   `Map` is a prelude name with no signature on either lane, so exercise
   27-8 is a *design* exercise that sketches it and says what a reader can
@@ -757,7 +757,7 @@ sprint files remain the implementation contracts for everything else.
   contract's `std.sort`, which does not exist; `List` has no
   `sorted`/`sorted_by` on either lane, so the solution is a selection
   walk.
-- **bs10 (machinery added, so a future author does not rebuild it):**
+- **Machinery added (so a future author does not rebuild it):**
   two doc-truth checks landed with these chapters. `cargo xtask
   contrast` now checks a new fence dialect, ```` ```c-run,from(<case
   name>) ````, against `samples/contrast/cases.toml`: the printed
@@ -770,14 +770,14 @@ sprint files remain the implementation contracts for everything else.
   requires each `samples/projects/<name>/<name>.lu` to appear verbatim
   in the concatenation of its chapter's wolf listings, so the on-disk
   program and the printed program cannot drift.
-- **bs10 (Part 5's reference budget, spent one of three):** chapter 28
+- **Part 5's reference budget (spent one of three):** chapter 28
   carries the part's single dark-Romantic placement for chapters 26–28
   (Mahler's Ninth, at the head, public domain and untracked in
   PERMISSIONS.md by design). Chapters 26 and 27 carry no epigraph and no
   in-prose simile. The part's one Cage placement and its second
   dark-Romantic placement are unspent and reserved for the solo and the
   coda, as the sprint contract sets them.
-- **bs10 pass two (what shipped: the coda only, and the pin did not
+- **Pass two (what shipped: the coda only, and the pin did not
   move):** this pass verified all four remaining gates by building and
   running their programs, and shipped the one that is open at a pin the
   book can adopt.
@@ -785,7 +785,7 @@ sprint files remain the implementation contracts for everything else.
     under `lupin allocator.lu`, and `wolf audit-surface ./allocator.lu`
     runs on either lane because the audit reads source. `wolf build`
     produces no binary: `as *i64` is refused by native lowering
-    ("raw-pointer casts (unsafe-tier WIR ops, deferred from s26)") and a
+    ("raw-pointer casts (unsafe-tier WIR ops, deferred)") and a
     store through a raw pointer is refused separately ("index writes
     outside List (raw-pointer writes c10)"). This is exactly chapter 9's
     situation — its one native transcript is §9.1's cast-free
@@ -798,7 +798,7 @@ sprint files remain the implementation contracts for everything else.
     native lowering refuses the constructor ("Pool/shared constructor
     lowering (runtime shapes, c06)"), and under lupin a field write
     through a handle is `heap["handle#0[0]@0"].value does not denote a
-    place at run time` — the blocker exercise 8-7 has held on since bs04.
+    place at run time` — the blocker exercise 8-7 has held on since.
     A VM heap whose objects are mutated behind generational handles
     therefore has no spelling that executes anywhere, which is the
     chapter's central mechanism and its §29.3–29.4. Monomorphization is
@@ -824,7 +824,7 @@ sprint files remain the implementation contracts for everything else.
     finding that `--replay` does not reproduce a native interleaving.
     Nothing in chapters 30 and 31 needs re-designing when the pin moves:
     it needs typesetting.
-- **bs10 pass two (P5 has no C twin, and it is the rig, not a judgment
+- **Pass two (P5 has no C twin, and it is the rig, not a judgment
   about C):** the sprint's Mechanics section gives the C dialect to the
   three K&R side-by-sides and calls P4 and P5 "designs C could not host".
   The narrower true statement, measured: a parallel grep in C is a
@@ -838,7 +838,7 @@ sprint files remain the implementation contracts for everything else.
   and the part stays at three side-by-sides. A future author who wants
   the twin needs a per-file flags channel in `cases.toml` and a decision
   about the Windows lane, in that order.
-- **bs10 pass two (argv exists, and the part's largest cost is dated):**
+- **Pass two (argv exists, and the part's largest cost is dated):**
   the "no argv" delta above is superseded on trunk and not yet in the
   book. `env_args()` returns a `List[str]`, lowers natively, and both
   `wolf run p.lu a b` and `./p a b` deliver real arguments (verified).
@@ -846,13 +846,13 @@ sprint files remain the implementation contracts for everything else.
   input-surface paragraph and chapter 26's first ledger row stand for now
   and both want revisiting the day the pin moves — as does the sprint
   acceptance sentence they strain against.
-- **rp01 (chapter 13 ships one section of two, 2026-08-11):** the
+- **Chapter 13 ships one section of two (2026-08-11):** the
   chapter's gate opened halfway. E1101, E1102 and E1103 all exist now,
   in **both** implementations, with the same codes, clause tags and byte
   spans — so §13.2 is writable and is written. `par` still has no
   surface in either tool, so §13.1 is held.
   - **The numbering does not close up**, which is the opposite of the
-    licence bs07 took for ch17's chaos section. It cannot: `book/ch06.md`
+    licence taken for ch17's chaos section. It cannot: `book/ch06.md`
     §6.5's boxed promise names §13.1 as the place the wordcount's
     one-call diff gets checked, and that box is shipped, reader-facing
     text. So §13.2 keeps its number, §13.1 stays vacant, and `par`
@@ -866,7 +866,7 @@ sprint files remain the implementation contracts for everything else.
     one job". A title naming a construct the chapter does not contain
     is a promise by another spelling, and the new title is true both
     now and after §13.1 lands. The chapter had never shipped, so the
-    title was free (the licence bs07 and bs10 took).
+    title was free (the licence two earlier passes took).
   - **Exercises:** five of eight printed — 13-2, 13-3, 13-4 in §13.2 and
     13-5, 13-7 in the chapter batch. 13-1 and 13-6 hold their
     `samples-pending.toml` rows on `par`; 13-8 is a design stem about
@@ -879,16 +879,16 @@ sprint files remain the implementation contracts for everything else.
     changed from a differential to an agreement, and the stem asks about
     the one thing that still differs (how much output each tool gives
     for two offending spawns).
-- **rp01 (the promise ledger):** four recorded TOC rewordings landed —
-  §10.2 and §11.3 (bs06's rows, named by the contract) and §15.2 and
-  §16.3 (bs07's, which the contract did not name; taken because the
-  sprint goal is a clean ledger for bs11 and both rows were pure
+- **The promise ledger:** four recorded TOC rewordings landed —
+  §10.2 and §11.3 (two rows named by the contract) and §15.2 and
+  §16.3 (two the contract did not name; taken because the
+  sprint goal is a clean ledger for the next pass and both rows were pure
   wording reconciliations still true at this pin). Not closed, and why:
   ch06 §6.5's box (audit row 26) is untouched — it is `par`'s, its
-  pointer is correct, and rp01's gate did not open on `par`; and bs08's
+  pointer is correct, and that gate did not open on `par`; and the earlier
   reword-not-edited row, ch10 §10.1's "Part 4 asks it", stays
   outstanding because chapters 19–21 are still held.
-- **bs09 (what shipped, 2026-08-12):** the sprint's four chapters map to
+- **What shipped (2026-08-12):** the sprint's four chapters map to
   22–25 unchanged in subject. Chapter 22 ships whole; chapter 24 ships
   whole; chapter 23 ships **two sections of four**; chapter 25 is **held
   whole**. The one-line version: the package manager is real and the
@@ -918,7 +918,7 @@ sprint files remain the implementation contracts for everything else.
     invisible to importers". It is also the pointer chapter 25 owes
     when its gate opens, since semver-with-teeth is computed against it.
   - §22.3's promise gains the witness. The comptime fold reaches a
-    running program at this pin (it did not at bs08's), so the registry
+    running program at this pin (it did not at the earlier pin), so the registry
     is a real transcript rather than a sketch, and the `assert` that
     fails the build when the table is the wrong shape is the section's
     second half.
@@ -947,8 +947,8 @@ sprint files remain the implementation contracts for everything else.
     later, and two one-line fixes away from three more transcripts. The
     capability *enforcement* diagnostic (E1504) needs a std facade on
     the page and the book pins no std.
-- **rp02 (the pin moves and Part 5 closes but one, 2026-08-12):** the
-  deliberate deviation recorded at bs10's pin note is over. The
+- **`2ee7d8f` (the pin moves and Part 5 closes but one, 2026-08-12):** the
+  deliberate deviation recorded at an earlier pin note is over. The
   select-arm dominance ICE is fixed by the compiler's mid-end, the book
   adopts the newest green trunk sha and lupin v0.1.9, and the two
   chapters that were held on the pin rather than on their surface ship.
@@ -959,14 +959,14 @@ sprint files remain the implementation contracts for everything else.
     interpreter had no filesystem by design, so the `wolf` fences carry
     no `run` directive (that lane is lupin's) and the console blocks
     assert the output, exactly as chapter 26 does. The REASON retired
-    at lupin 0.1.36 (bs46): the fs tier landed at is48, and the
+    at lupin 0.1.36: the fs tier landed then, and the
     chapter's one directive-carrying fence plus its three exercises
     were reported as FLIPs and graduated to `run(…)` on both machines.
     The bare `wolf` fences and the `wolf build` transcripts are
-    unchanged and are now a presentation choice. bs49 made it
+    unchanged and are now a presentation choice. wolf-book#54 made it
     (wolf-book#50): the one bare fence left carries `run(exit=0)`, both
     machines run it, and the transcripts stay compiled for §30.3's
-    reason. Everything the bs10
+    reason. Everything the earlier pass
     hold note recorded was re-run at the adopted pin and none of it
     moved: the 97-line program, the two transcripts byte-for-byte, two
     hundred consecutive runs at one output hash, one `stdout_sha256`
@@ -981,9 +981,9 @@ sprint files remain the implementation contracts for everything else.
     program gave three distinct outputs; twenty seeded runs of `pargrep`
     gave one. The section is written on that pair, and the promise now
     names what the seed does. The chapter had never shipped, so the
-    wording was free (the licence bs07, bs10 and rp01 took).
+    wording was free (the licence three earlier passes took).
   - **`wolf test --schedules` moved the wrong way and is not in the
-    chapter.** At the candidate sha bs10 measured, an exploration over
+    chapter.** At the candidate sha measured then, an exploration over
     an order-dependent assertion found the divergence in two of three
     tries. At the adopted pin, a test body carrying structured
     concurrency reports `unsupported (structured concurrency in checked
@@ -997,7 +997,7 @@ sprint files remain the implementation contracts for everything else.
     `samples/projects/seqgrep/seqgrep.lu`, and it is the chapter's
     honest control. Part 5's rule is two columns with the line counts
     printed; chapter 30 has no C twin (the pthreads/Windows measurement
-    bs10 pass two recorded is unchanged), so the columns are wolf against
+    pass two recorded is unchanged), so the columns are wolf against
     wolf. The verdict is a **non-win**: 57 lines sequential against 97
     parallel, seventy percent more, to search eight lines of log. §30.4
     says so before it says anything else, and names where the forty
@@ -1013,7 +1013,7 @@ sprint files remain the implementation contracts for everything else.
     an unpublished answer, and the price of the exception is that nothing
     in CI can re-derive those transcripts.
   - **Chapter 31 spends Part 5's Cage placement** ("Back Against the
-    Wall.", PERMISSIONS.md row 6), which is where bs10 reserved it. Part
+    Wall.", PERMISSIONS.md row 6), which is where an earlier pass reserved it. Part
     5's reference budget is now closed at three: Mahler's Ninth (28),
     Tchaikovsky's Sixth (32), and this one. Chapter 30 carries no
     epigraph and no in-prose simile.
@@ -1023,7 +1023,7 @@ sprint files remain the implementation contracts for everything else.
     constructor ("Pool/shared constructor lowering (runtime shapes,
     c06)"), lupin refuses the field write through a handle
     (`heap["handle#0[0]@0"].value does not denote a place at run time`,
-    exercise 8-7's blocker since bs04), and monomorphization is refused
+    exercise 8-7's blocker since), and monomorphization is refused
     natively in both spellings while lupin evaluates both. Native
     concurrency and the mid-end touch none of it. The surviving gate, in
     one line: `Pool[T]` construction in native lowering, and a field
@@ -1057,7 +1057,7 @@ sprint files remain the implementation contracts for everything else.
     at three sections, exercise 17-6 stays unprinted), `wolf bench` still
     answers `not yet` (chapters 19–21 stay held), and the ch05, ch07 and
     ch08 pending rows are unmoved. The runner reports five pendings and
-    zero flips. The seven diagnostic snapshots bs10 pass two predicted
+    zero flips. The seven diagnostic snapshots pass two predicted
     would drift did not: the mid-end changed no diagnostic the book
     prints, and the suite needed exactly one `--bless`, for chapter 30's
     new E1012 sample.
@@ -1075,12 +1075,12 @@ sprint files remain the implementation contracts for everything else.
     backend, and `print` is not atomic across tasks — four tasks tear
     each other's lines, which exercise 30-5 turns into the lesson that a
     pipeline's last stage should be sequential.
-- **bs11:** back matter gains an explicit Appendix D (spec
-  cross-reference), which bs11's checklist implies ("claims traced to
+- Back matter gains an explicit Appendix D (spec
+  cross-reference), which the review checklist implies ("claims traced to
   spec clauses") but never lists as an artifact. The index doctrine
-  (section numbers as anchors) is stated here and in DESIGN.md so bs11
+  (section numbers as anchors) is stated here and in DESIGN.md so the next pass
   inherits it rather than deciding it.
-- **bs11 (what the editing pass did, 2026-08-12):** the pin moves to the
+- **What the editing pass did (2026-08-12):** the pin moves to the
   newest green trunk sha and lupin stays at v0.1.9; the whole suite is
   green at the bump. The back matter is written: Appendix A is generated
   from the pinned spec's `grammar.ebnf`, Appendix B closes the twelve
@@ -1132,11 +1132,11 @@ sprint files remain the implementation contracts for everything else.
     from a second occurrence of one code (ch13's snapshots, ch27's
     console block, which gains one sentence about it), dropped a sprint
     id from `audit-surface`'s header (ch32, twice), and closed a failed
-    build with a pointer at `wolf --explain` (ch01). All four re-captured
+    build with a pointer at `wolf --explain`. All four re-captured
     from real runs.
   - **Terminology:** "thread" no longer stands in for *task* (ch08 twice,
     ch09 twice, ch10, ch30), "error union" no longer stands in for *row*
-    (ch10), a trap is not called a panic (ch12) or a crash (ch06), and the
+   , a trap is not called a panic or a crash, and the
     six core terms are italicized once each — *region*, *task*, *proc*
     and *channel* each lost a second italic, and `imm` lost one 22
     chapters after its introduction.
@@ -1158,7 +1158,7 @@ sprint files remain the implementation contracts for everything else.
     rows of pipe characters, which is what a print review is for. Long
     tool lines wrap inside their block rather than overflowing the
     measure, checked on the rendered artifact.
-- **bs10 pass three (the pin crosses the conc and generics campaigns,
+- **Pass three (the pin crosses the conc and generics campaigns,
   2026-08-20):** wolf moves to 2c6980a — c19 (native concurrency
   complete: the release tier, loop-spawned procs) and c21
   (monomorphization) both closed upstream — and lupin stays at v0.1.10,
@@ -1196,12 +1196,12 @@ sprint files remain the implementation contracts for everything else.
     to const-generic elaboration** — monomorphization landed; the
     const-generic module still compiles-not-prints, same witness,
     narrower reason. One clause, no reader-facing structure moved.
-- **rp02 (the pin catches the declaration, 2026-08-24):** wolf moves to
-  fc7fdec (the post-M2 wave) and lupin to 0.1.13 (the is16 merge,
+- **`2ee7d8f` (the pin catches the declaration, 2026-08-24):** wolf moves to
+  fc7fdec (the post-M2 wave) and lupin to 0.1.13 (a merge,
   859a23b); the pairing asymmetry the last two bumps carried is over —
   both version transcripts name the same pin, and the colophon's
   asymmetry paragraph is retired. What moved, item by item:
-  - **Chapter 21 ships three sections of five.** The bs08 hold's tier
+  - **Chapter 21 ships three sections of five.** The hold's tier
     and kernel objections were re-measured and are gone: `wolf build
     --release` builds and runs the saxpy, arena and overflow kernels,
     and lupin agrees on every byte. §21.1 (aliasing: restrict's
@@ -1222,7 +1222,7 @@ sprint files remain the implementation contracts for everything else.
   - **Chapter 8's two-windows sample is re-spelled at the bump.** The
     compiler now follows region provenance through aggregates (E1010
     catches a container-borne escape from an open scratch region) and
-    lupin's is16 faults freed-region reads dynamically — the two
+    lupin faults freed-region reads dynamically — the two
     machines moved together, and §8.6's sample now moves its value out
     by assignment before the push. The oldest ch08 ledger row (escape
     checking was static-only) closes; exercise 8-3's solution gains the
@@ -1234,16 +1234,16 @@ sprint files remain the implementation contracts for everything else.
     qualified call does not resolve interpreted, comptime is the
     compiler's engine by design (ch18 ×3, ch22), and the interpreter
     has no filesystem by design (ch30 fence and its three exercises).
-    That last clause expired at bs46: lupin 0.1.36 has a filesystem,
+    That last clause expired at wolf-book#51: lupin 0.1.36 has a filesystem,
     and the ch30 fence and its three exercises all graduated to
-    `run(…)`. The comptime holds are untouched — D33's sandbox is a
+    `run(…)`. The comptime holds are untouched — the package rules' sandbox is a
     different claim and still true.
-- **bs18 (the numbers teach, 2026-08-30):** Part 4's held pair is
+- **`0f153cd` (the numbers teach, 2026-08-30):** Part 4's held pair is
   re-drawn and written. Chapter 19 is **Reading the release tier**
   (`--release` in reader terms, the emitted-IR ratio, the
   loss-reading discipline the compiler campaign practiced) and
   chapter 20 is **Perf contracts** (the old ch19 subject, moved down
-  one). The re-draw's grounds, measured at the bs18 pins: `wolf build
+  one). The re-draw's grounds, measured at the `0f153cd` pins: `wolf build
   --release` compiles, links and runs the book's programs with traps
   intact (teachable), while the contract attributes still verify
   nothing and `wolf bench` still refuses (exit 2) — so the release
@@ -1254,7 +1254,7 @@ sprint files remain the implementation contracts for everything else.
   this ToC; the discipline it existed to teach lives in §19.3 and
   §20.2–20.4, and the loss-table section §21.5 keeps waiting on the
   instrument itself). Both chapters' old section numbering had never
-  been published (held stubs since bs08), which is the bs07/bs10
+  been published (held stubs since), which is the earlier
   licence for renumbering their sections. The contracts exercise
   corpus moved whole to `principles/exercises/ch20/` (19-x → 20-(x+4),
   nine stems, still unprinted pending the checker); the bench-format
@@ -1265,9 +1265,9 @@ sprint files remain the implementation contracts for everything else.
   re-teach: the surfaces are still absent at the pins, so the prose
   states scope and the scaffold refusals leave the pages (TONE's
   scaffold-output rule, the wave-19 packet's routing).
-- **bs20 (the record on the page, 2026-08-31):** chapter 25 ships
-  §25.3 alone, by the human's ruling — the bs09 "waits whole" posture
-  is amended for this chapter, not retired as a rule. Grounds: bs19
+- **`e6b3dff` (the record on the page, 2026-08-31):** chapter 25 ships
+  §25.3 alone, by the human's ruling — the "waits whole" posture
+  is amended for this chapter, not retired as a rule. Grounds: `2a42df5`
   measured `wolf publish` writing the b3 transparency record at both
   pins, so the section's gate is open while §25.1/§25.2's stay shut;
   the section teaches the measured verb (record, bundle, static-log
@@ -1278,7 +1278,7 @@ sprint files remain the implementation contracts for everything else.
   exercise batch stays unprinted: every §25.3 stem leans on a held
   subject (25-6 on §25.2's grading and the hosted registry, 25-7 on
   §23.2's MVS).
-- **bs29 (the serving loop has no chapter, 2026-09-06):** wolf v0.2.5
+- **`240fa6a` (the serving loop has no chapter, 2026-09-06):** wolf v0.2.5
   gives the toolchain `net_wait`, `net_listen_with`, `os_spawn_with` /
   `net_adopt_listener` and `os_cpus`, and with them the argument a
   serving loop is written from: a loop that WAITS costs about what a
@@ -1287,7 +1287,7 @@ sprint files remain the implementation contracts for everything else.
   and around — is descheduled about fifteen hundred times in five idle
   seconds to learn that nothing happened (measured on this repository's
   own probe at this pin; the numbers are in `wolf-toolchain.toml` and
-  in ch11's ledger). bs29's contract asked for that paragraph and this
+  in ch11's ledger). `240fa6a`'s contract asked for that paragraph and this
   ToC has no chapter to put it in. **The nearest section is §12.2's
   "The million idle connections", and it is deliberately not the
   home.** That section asks what an idle connection costs and answers
@@ -1302,7 +1302,7 @@ sprint files remain the implementation contracts for everything else.
   paragraph is ROUTED here and not written: it belongs to whatever
   chapter this book eventually gives the network, which is the same
   editorial call chapter 11's connection-pool row has rested on since
-  bs27 and which no lane has made. Nothing in this ToC moves at bs29.
+  `ef86d29` and which no lane has made. Nothing in this ToC moves at `240fa6a`.
   Two consequences a future author should not have to rediscover:
   §12.2's closing sentence ("those are measurements, and Part 4 is
   where the book makes claims it can measure") is now a promise the
@@ -1311,8 +1311,8 @@ sprint files remain the implementation contracts for everything else.
   — is the only route this edition gives a reader to the OS surface,
   because there is no builtin reference appendix and no plan for one in
   these pages.
-- **bs30 (the serving loop gets a chapter, and it is numbered 33,
-  2026-09-07):** the paragraph bs29 measured and routed is written, and
+- **wolf-book#8 (the serving loop gets a chapter, and it is numbered 33,
+  2026-09-07):** the paragraph `240fa6a` measured and routed is written, and
   the route it was waiting for is a chapter of its own. Chapter 33 —
   The serving loop — ships whole: a loopback listener and one
   connection, `net_wait` over a set, a one-process loop serving several
@@ -1333,7 +1333,7 @@ sprint files remain the implementation contracts for everything else.
     belongs in the reading order. `front/how-to-read.md` carries the one
     reader-facing sentence about it; nothing else in the book is
     renumbered, and no shipped anchor moved.
-  - **§12.2 stays where bs29 left it.** The routing decision is
+  - **§12.2 stays where `240fa6a` left it.** The routing decision is
     unchanged and is now cashed rather than reversed: §12.2 costs an
     idle connection in the concurrency runtime and §33.3 makes the same
     argument about the kernel, with a paragraph in §33.3 naming §12.2
@@ -1351,11 +1351,11 @@ sprint files remain the implementation contracts for everything else.
     chapter that teaches prefork without ever running one would have
     been the alternative, and it was refused: the shape is executed on
     the two lanes that serve it and asserted on the one that does not.
-- **bs31: a `run(…)` fence is a claim about both machines, and it took a
+- **A `run(…)` fence is a claim about both machines, and it took a
   reader to find out it was not.** wolf-book#9 arrived as a copy
   question — chapter 1's exercise 1-10 calls `row.to_int()`, and `wolf
   run` refuses it — and the interesting half was underneath: the samples
-  runner had scored `run(…)` fences on `lupin` alone since bs00. The
+  runner had scored `run(…)` fences on `lupin` alone before. The
   compiler was never asked. Everything the book had written about its
   own rig said otherwise (the delta above says "ordinary two-machine
   samples" in as many words), and nothing enforced it, so a chapter
@@ -1418,13 +1418,13 @@ sprint files remain the implementation contracts for everything else.
     which is the check that has to be run by hand at every bump until
     trap claims have machinery of their own. Re-measure the inventory;
     do not subtract from the last one.
-- **bs42 (§5.5 split; §7.8 grown; one shipped anchor moved):** on the
+- **wolf-book#37 (§5.5 split; §7.8 grown; one shipped anchor moved):** on the
   maintainer's reading ("Section 5.5 feels like a leap in difficulty,
   not only because of the struct showcase without ever having
   introduced wolf structs, but the prose feels light in addition"),
   chapter 5's trait section is split in two: a new §5.5 "Structs" on
   the receipt's `Row`, and §5.6 "Traits", which opens on §5.3's refused
-  `total[T]` and the bound that repairs it (`[type.trait.op]`, s155).
+  `total[T]` and the bound that repairs it (`[type.trait.op]`, wolf-lang#328).
   The anchor `ch05.md#5.5` therefore changes meaning — it was the trait
   section and is the struct section now — which is the one exception
   this document has made to "section numbers are permanent anchors",
@@ -1436,9 +1436,9 @@ sprint files remain the implementation contracts for everything else.
   were, because "a temporary has no home" is an ownership sentence.
   Exercises 5-9 and 5-10 go with them as 7-17 and 7-18; their old
   numbers are not reused (EXERCISES.md §1).
-- **bs43 (the eleventh; generics whole in §5.6; the bare `if`; 5-7 -> 6-14;
+- **wolf-book#38 (the eleventh; generics whole in §5.6; the bare `if`; 5-7 -> 6-14;
   the sends):** the pin moves to the two release tags, wolf 0.2.11 and
-  lupin 0.1.33. §5.6 takes the rest of generics on the maintainer's rule
+  lupin 0.1.33. §5.6 takes the rest of generics on the project's rule
   ("if we introduce generics we should cover the entirety in the whole
   section, not split it up across many chapters"): `best[T: Ord]`, `Neg`,
   a two-trait bound used in one body, and what no bound grants; chapter
@@ -1446,15 +1446,15 @@ sprint files remain the implementation contracts for everything else.
   the bare `if c then a else b` (wolf-book#30) and exercise 3-15; the
   insert renumbers `book/ch03/s7..s15`. Exercise 5-7's RPN evaluator is 6-14
   (wolf-book#35), the first under §6.2; the number 5-7 is reused the
-  same day, on the maintainer's call, for a self-contained grade-book
+  same day, by decision, for a self-contained grade-book
   exercise in the same slot on §5.1–§5.4's tools alone (the one
   exception to EXERCISES.md §1, taken so the renumbering stays local). Every
   bare statement send the compiler names is `?` or `else { … }`
   (wolf-book#21), and §10.1 says why a task's tail needs neither. No
   section number moves and no shipped anchor changes meaning.
-- **bs50 (§13.1 lands; the promise kept and half-corrected, 2026-09-17):**
+- **wolf-book#59 (§13.1 lands; the promise kept and half-corrected, 2026-09-17):**
   the pin moves to wolf 0.2.15 and lupin 0.1.37, `par` exists in both
-  machines, and the slot rp01 reserved is written. Nothing is
+  machines, and the slot reserved earlier is written. Nothing is
   renumbered, which was the whole point of holding the number: ch06
   §6.5's boxed promise pointed at §13.1 for thirteen months of sprints
   and now resolves to a heading that is there.
@@ -1483,15 +1483,15 @@ sprint files remain the implementation contracts for everything else.
     prints the shape that does NOT scale first.
   - **`(held)` comes off the row and the ch13 HOLD comment is deleted**
     with nothing in its place: the section's existence is the record.
-- **bs67 (signals get a chapter, and it is numbered 34, 2026-10-16):**
+- **wolf-book#81 (signals get a chapter, and it is numbered 34, 2026-10-16):**
   wolf-book#79 asked for a page on signals and process ids and left one
   question open: how a reader spells a meaning, when the prelude has no
   constant and the bundled std named nine of twenty. wolf 0.2.30 answers
   it: its archive bundles wolf-std `fd6bcdc`, whose `std.signal` names all
-  twenty-eight meanings (ruling #74), so the chapter teaches by name and
+  twenty-eight meanings, so the chapter teaches by name and
   prints no bit and no host number. Three decisions:
   - **The number is 34 and the position is the end of Part 4**, by
-    chapter 33's rule (bs30, above): a systems subject, and section
+    chapter 33's rule (wolf-book#8, above): a systems subject, and section
     numbers are permanent anchors. `front/how-to-read.md`'s one sentence
     names both late chapters.
   - **Every executed block is a `wolf-run(…)` block.** These are the
@@ -1504,11 +1504,11 @@ sprint files remain the implementation contracts for everything else.
     row in `samples-os.toml`.
   - **The calls this release's std does not wrap are taught as
     builtins**, and the page says the wrappers ship with the next
-    release: s236's ids and owners, s234's size, characters and wait.
+    release: wolf-lang#747's ids and owners, wolf-lang#725's size, characters and wait.
     The chapter's ledger records that sentence's tension with TONE.md.
-- **bs68 (the book at wolf 0.2.32, 2026-10-18):** two compiler releases
+- **wolf-book#82 (the book at wolf 0.2.32, 2026-10-18):** two compiler releases
   land on pages that exist, and one section is added.
-  - **§3.3 gains the shift rule** (wolf 0.2.31, the maintainer's ruling
+  - **§3.3 gains the shift rule** (wolf 0.2.31, the project's rule
     of 2026-10-14): a plain shift is arithmetic on its value and traps
     `overflow` like `*`; `wrapping[T]` is the machine's shift. Two
     `run(…)` programs, because lupin 0.1.54 mirrors the rule.
@@ -1519,13 +1519,13 @@ sprint files remain the implementation contracts for everything else.
     the children are a section of their own at the end of the chapter,
     so §34.1–§34.4 keep their anchors. They are taught as builtins: the
     std this toolchain ships (wolf-std `d37c911`) does not wrap them.
-    The same std DOES wrap the ids and the terminal calls that bs67's
+    The same std DOES wrap the ids and the terminal calls that wolf-book#81's
     "ship with the next release" sentences named, so those sentences now
     name the wrappers; the waiver row moves to §34.5's one sentence.
-- **bs69 (the book at wolf 0.2.33, 2026-10-19):** one compiler release,
+- **wolf-book#85 (the book at wolf 0.2.33, 2026-10-19):** one compiler release,
   the std it bundles, and one section added.
   - **Chapter 34 moves to the std** wolf 0.2.33 bundles (wolf-std
-    `cceda63`, ruling #85): §34.5's group calls, numbering and poll, and
+    `cceda63`): §34.5's group calls, numbering and poll, and
     §34.3's ids and terminal calls, are taught through `std.process`,
     `std.signal`, `std.env` and `std.term`, with the builtins named
     underneath. The waiver sentence that said the std had no wrappers is
@@ -1540,13 +1540,13 @@ sprint files remain the implementation contracts for everything else.
   - **Exercises 33-5 … 33-7 and 34-5 … 34-7 link their chapter** in the
     solutions page (wolf-book#84): a batch under `## Exercises` is the
     chapter's, not the last numbered section's.
-- **bs70 (the book at wolf 0.2.34, 2026-10-21):** one compiler release
+- **wolf-book#90 (the book at wolf 0.2.34, 2026-10-21):** one compiler release
   and one interpreter release, the std the compiler bundles, and two
   sections added.
   - **§34.7 is the fork's note, a section of its own at the chapter's
     end** (the book has no subshell chapter, and processes live here):
     `os_fork`, the parent's `(pid, h)` and the child's `(0, -1)`, what the
-    child keeps (ruling #95), the `busy` rule, and the checked machine's
+    child keeps, the `busy` rule, and the checked machine's
     `unsupported` as its own recorded `conform-run --json --checked`
     block. §34.1–§34.6 keep their anchors and their programs keep their
     sample ids.
@@ -1563,7 +1563,7 @@ sprint files remain the implementation contracts for everything else.
     false (the listen, wait and raise, signal 0's words, §34.6's five).
   - **A console replay reads a signal's end as `128 + N`** (wolf-book#87),
     as a shell's `$?` does; §34.6 gains the row that shows it.
-- **bs74 (the enum primer, 2026-11-04):** the book declared its first enum
+- **wolf-book#104 (the enum primer, 2026-11-04):** the book declared its first enum
   inside §5.6's `Ord` block and explained it in one sentence, and no page
   showed a payload, a bare arm, exhaustiveness over an enum, a method on
   one, its printed form, or its `==`.

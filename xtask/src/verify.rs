@@ -39,7 +39,7 @@ pub fn run(root: &Path) -> Result<()> {
     }
 
     // 4. Pending-manifest rows must name exercises the pending doc knows,
-    //    or in-chapter samples whose page exists (bs57: a row may hold a
+    //    or in-chapter samples whose page exists (wolf-book#69: a row may hold a
     //    printed section's own block, by the id the samples lane gives
     //    it — `book/ch06/s7`, `book/ch06/part-rowmatch`; that lane
     //    already fails a row naming no sample, so this check asks only
@@ -118,7 +118,7 @@ pub fn run(root: &Path) -> Result<()> {
     verify_version_literals(root, &mut failures)?;
 
     // 13. The one conditional wolf-book#5 states and nothing checked
-    //     (bs44). The vendored grammar paints a nested string literal
+    //    . The vendored grammar paints a nested string literal
     //     inside an interpolation hole with a CLOSED match, because
     //     `tm.rs` expands `#include`s eagerly and a recursive
     //     `#strings` is a load error rather than a wrong paint. The
@@ -132,7 +132,7 @@ pub fn run(root: &Path) -> Result<()> {
     //     table against the corpus it ledgers (wolf-book#40). The file
     //     said "generated view" and was typed; it is hand-kept now and
     //     says so, and every number on it is arithmetic CI owns. Its
-    //     tier column alone is generated (`cargo xtask tiers`, bs61).
+    //     tier column alone is generated (`cargo xtask tiers`, wolf-book#73).
     verify_exercises_index(root, &mut failures)?;
 
     if failures.is_empty() {
@@ -193,7 +193,7 @@ fn book_pages(root: &Path) -> Result<Vec<(String, String)>> {
 /// Nested string literals inside an interpolation hole that the
 /// vendored grammar's CLOSED form cannot paint (wolf-book#5).
 ///
-/// wolf-lsp le06 ships the nested literal as
+/// A later wolf-lsp grammar ships the nested literal as
 /// `"interpolated-string": { "match": "\"[^\"{}\\r\\n]*\"" }` rather
 /// than as an include back into `#strings`, because the include is a
 /// cycle and `tm::Grammar::load` refuses cycles by design — a grammar
@@ -531,7 +531,7 @@ fn verify_diagnostic_codes(root: &Path, failures: &mut Vec<String>) -> Result<()
     Ok(())
 }
 
-/// Appendix C's opening sentence counts two things and until bs35 no
+/// Appendix C's opening sentence counts two things and until wolf-book#20 no
 /// gate read either: how many codes the compiler's catalog holds, and
 /// how many of them this edition names. Both are arithmetic on files
 /// that are already in the tree, and both were moved by hand at every
@@ -669,7 +669,7 @@ fn verify_solutions(root: &Path, failures: &mut Vec<String>) -> Result<()> {
 }
 
 /// Every solution fence on every exercise page is the file it names
-/// (wolf-book#44 for the doctrine page, wolf-book#48 and ruling #41 for
+/// (wolf-book#44 for the doctrine page, wolf-book#48 for
 /// the rest).
 ///
 /// The pages are the doctrine page `principles/EXERCISES.md`, the MASTER
@@ -687,16 +687,16 @@ fn verify_solutions(root: &Path, failures: &mut Vec<String>) -> Result<()> {
 /// solutions.md == the fence, never fence == the `.lu`. It is a loop, and
 /// a fence could say anything at all without breaking it.
 ///
-/// Measured when this check was written (bs47, the doctrine page only):
+/// Measured when this check was written (wolf-book#47, the doctrine page only):
 /// three of the eleven labeled fences disagreed with their files
 /// (exercises 4-3, 5-1, 5-3), all printing the bare `xs.push(…)`
 /// receiver where the file spells `(mut xs).push(…)` — `E0804` under
 /// wolf and `trap(exclusivity)` under lupin. Measured when it widened to
-/// every page (bs61, wolf-book `e7772338`): 114 fences, 20 disagreeing —
+/// every page (wolf-book#73, wolf-book `e7772338`): 114 fences, 20 disagreeing —
 /// 19 windows that did not say so, and ch14's 14-7, which printed a
 /// line its file does not carry.
 ///
-/// The rule is ruling #41's, the doctrine page's own convention: a fence
+/// The rule is the doctrine page's own convention: a fence
 /// is the whole file, or its label says `(excerpt)` — a parenthetical
 /// that opens with the word, so `(excerpt — the walk)` keeps its
 /// description — and the fence is the file's own lines, at the file's
@@ -1676,7 +1676,7 @@ fn version_literal_failures(
         // One (page, literal) pair may be a claim about BOTH projects —
         // §1.2 says `0.1.31` once for the interpreter the COMPILER
         // names and once for the interpreter this book PINS — so the
-        // clock fields are a list, not a field. bs38: with one clock
+        // clock fields are a list, not a field. wolf-book#28: with one clock
         // per entry, the pair could only ride one of them, and whichever
         // was chosen the other project's bump would leave the sentence
         // unread, which is the exact defect this file exists to stop.
@@ -1758,7 +1758,7 @@ fn version_literal_failures(
 // held and why, so the page stays hand-kept and says so — and every
 // number on it is arithmetic over its own table, held in both
 // directions here. The one column that IS a function of the disk, the
-// tier, has been generated since bs61 (ruling #40): `cargo xtask tiers`
+// tier, has been generated since wolf-book#73: `cargo xtask tiers`
 // reads it off each exercise's `//! check:` head, and its `--check`
 // holds every row to its head. This check holds the totals to the rows.
 //
@@ -2265,7 +2265,7 @@ mod tests {
         ["1-1", "1-2"].iter().map(|s| s.to_string()).collect()
     }
 
-    // --- samples-pending.toml ids (bs57) --------------------------------
+    // --- samples-pending.toml ids --------------------------------
 
     #[test]
     fn an_exercise_id_names_its_lu_file() {
@@ -2455,7 +2455,7 @@ mod tests {
             quoted_solution_label("Solution. `ch06/ex6-3.lu` (excerpt):"),
             Some("ch06/ex6-3.lu".into())
         );
-        // bs47's parser read only those two spellings, so every label
+        // wolf-book#47's parser read only those two spellings, so every label
         // below was dark: 12 windows hid behind them at e7772338.
         assert_eq!(
             quoted_solution_label("Solution. `ch07/ex7-16.lu` (the walk):"),
@@ -2560,7 +2560,7 @@ mod tests {
 
     #[test]
     fn an_excerpt_run_may_span_a_blank_line_of_the_file() {
-        // Before bs61 the run's blanks were dropped and the rest compared
+        // Before wolf-book#73 the run's blanks were dropped and the rest compared
         // to the file's lines contiguously, blank included, so a window
         // over two functions and the blank between them could never match.
         let file = lines(&[
@@ -2580,7 +2580,7 @@ mod tests {
     #[test]
     fn a_dedented_window_is_not_an_excerpt() {
         // wolf-book#48's four: a body lifted out of `fn main` and printed
-        // at column 0. Ruling #41 keeps the file's indentation and marks
+        // at column 0. The rule keeps the file's indentation and marks
         // the dropped header with `...`; the checker does not learn dedent.
         let file = lines(&["fn main() -> !int {", "    let x = 1", "    0", "}"]);
         assert!(!excerpt_of(&lines(&["let x = 1"]), &file));
@@ -2644,7 +2644,7 @@ mod tests {
              re-aim this planted break at a fence that is still quoted"
         );
         let broken = text.replace("    (mut xs).push(1)", "    xs.push(1)");
-        let dir = std::env::temp_dir().join(format!("bs47-plant-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wb-plant-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("principles/exercises")).expect("staging");
         // Symlink-free staging: the check reads the page and the corpus.
@@ -2664,7 +2664,7 @@ mod tests {
 
     #[test]
     fn a_corpus_page_fence_that_drifts_from_its_file_is_caught() {
-        // The planted break on a CORPUS page, the half bs47 left dark:
+        // The planted break on a CORPUS page, the half wolf-book#47 left dark:
         // 14-6's fence printed back the way 14-7's sat at e7772338, the
         // bare send its file stopped carrying at 2372871.
         let root = crate::repo_root().expect("repo root");
@@ -2681,7 +2681,7 @@ mod tests {
             "        if c == 0 { replies.send(total) } else { total += c }",
             1,
         );
-        let dir = std::env::temp_dir().join(format!("bs61-plant-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wb-plant2-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         copy_tree(
             &root.join("principles/exercises"),
@@ -2702,7 +2702,7 @@ mod tests {
 
     #[test]
     fn a_bare_name_is_the_page_directorys_file() {
-        let dir = std::env::temp_dir().join(format!("bs61-bare-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wb-bare-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("principles/exercises/ch27")).expect("staging");
         std::fs::write(
@@ -2924,7 +2924,7 @@ ones",
 
     #[test]
     fn the_missing_diag_row_is_caught() {
-        // bs30's defect: document 01 owns `gram.*` AND `diag.*`, and the
+        // wolf-book#8's defect: document 01 owns `gram.*` AND `diag.*`, and the
         // table showed only `gram.*`, so a reader who met `[diag.sev.teach]`
         // in a tool's output had no row to follow.
         let page = good_page().replace("`gram.*`, `diag.*`", "`gram.*`");
@@ -2935,7 +2935,7 @@ ones",
 
     #[test]
     fn a_wrong_document_count_in_prose_is_caught() {
-        // bs29's defect: "The specification is seven documents", true
+        // `240fa6a`'s defect: "The specification is seven documents", true
         // once and wrong for the whole 0.2 line after it.
         let page = good_page().replace("is two documents", "is seven documents");
         let f = spec_shape_failures(&good_spec(), &page);
@@ -3063,7 +3063,7 @@ book/ch23.md v1.4.0 2 not-a-toolchain-version
         assert!(f[0].contains("audited at lupin 0.1.30"), "{f:#?}");
     }
 
-    /// bs38: one (page, literal) pair can be a claim about BOTH
+    /// One (page, literal) pair can be a claim about BOTH
     /// projects. §1.2 says `0.1.31` once about the interpreter the
     /// COMPILER names and once about the interpreter this book PINS.
     /// With one clock per entry the pair rides one of them and the
@@ -3260,7 +3260,7 @@ tar -xzf wolf-1.2.3-x86_64-pc-windows-msvc.tar.gz
 
     /// THE DEFECT THIS GATE EXISTS FOR, planted in the shape it had:
     /// exercise 2-9 printed `"e\u{301}"` from inside a hole for six
-    /// pins, and the `{` of the escape closed the hole. bs44 bound the
+    /// pins, and the `{` of the escape closed the hole. wolf-book#41 bound the
     /// string to a `let` and added this check in the same commit.
     #[test]
     fn a_brace_in_a_nested_literal_is_caught() {

@@ -1,15 +1,15 @@
-//! `cargo xtask ledger` — the audit-ledger gate (bs12).
+//! `cargo xtask ledger` — the audit-ledger gate.
 //!
-//! bs01 defined the book-audit loop: every ledger finding row becomes a
+//! The chapters 1–2 pass defined the book-audit loop: every ledger finding row becomes a
 //! wolf-lang issue (labels `book-audit` + one `ba:*` severity +
 //! `from:bsNN`) or is explicitly waived in review. Nothing enforced it,
-//! so 169 rows rotted unfiled across 28 chapters until bs12 swept them.
+//! so 169 rows rotted unfiled across 28 chapters until the ledger sweep swept them.
 //! This command is the enforcement: it parses every `AUDIT LEDGER`
 //! comment block under `book/`, prints the per-chapter state so it is
 //! visible in CI output instead of buried in an HTML comment, and — with
 //! `--check` — fails when any open `ba:*` row is neither filed
 //! (`wolf-lang#N` in the row) nor waived (`waived(...)` in the row, the
-//! reviewed escape hatch bs01 allows).
+//! reviewed escape hatch the chapters 1–2 pass allows).
 
 use anyhow::{bail, Context, Result};
 use std::path::Path;
@@ -91,7 +91,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<()> {
         if check {
             bail!(
                 "{unfiled} open ledger row(s) are neither filed (wolf-lang#N) nor \
-                 waived (waived(...)) — bs01's loop: every finding row becomes an \
+                 waived (waived(...)) — the book-audit loop: every finding row becomes an \
                  issue or is explicitly waived in review"
             );
         }
@@ -179,9 +179,9 @@ mod tests {
 prose above
 <!-- AUDIT LEDGER (unpublished) — bsNN, chapter N.
      - [ ] ba:blocker — a finding that was filed.
-           → filed wolf-lang#150 (bs12 theme batch).
+           → filed wolf-lang#150 (theme batch).
      - [ ] ba:papercut — a finding that was waived.
-           → waived(bs12 review): editorial marker.
+           → waived(review): editorial marker.
      - [ ] ba:doc-only — a finding nobody filed.
      - [x] ba:diagnostic — a closed finding. HEALED.
      - [ ] Recorded as good news — not a ba row at all.

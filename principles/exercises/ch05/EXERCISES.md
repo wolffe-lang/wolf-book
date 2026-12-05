@@ -574,5 +574,5 @@ rule) moved to chapter 7 with the material they belong to, as 7-13 and
 
 The RPN evaluator that was exercise 5-7 moved to chapter 6 as 6-14,
 where `?` on `pop()` is the point. Its number is reused below for the
-grade book, on the maintainer's call, so that the renumbering stays
+grade book, on the author's call, so that the renumbering stays
 local.

@@ -311,7 +311,7 @@ error[E0701]: `net_fetch` reaches the network, which comptime code can never tou
 
 Three runs, and almost all of it is the same three times: the same
 `ambient IO at compile time` label, the same two-frame evaluation
-trace back to the `const`, and the same hermetic-sandbox note (D33)
+trace back to the `const`, and the same hermetic-sandbox note
 closing each report. The one line that differs is the one the question
 asks about — `= note: why it is refused` — and it gives a different
 reason each time: confinement, determinism, confinement again but of

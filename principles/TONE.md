@@ -4,7 +4,7 @@ This document defines the register of *The Wolf Book* by rule and by
 demonstration. Every chapter author — human or agent — writes to it; every
 reviewer quotes it by line when objecting. The calibration passages in §3
 are written about real wolf material and may be lifted as seeds by the
-bs01–bs04 authors.
+authors of chapters 1–8.
 
 The register in one sentence: K&R's economy and precision, walking beside
 the reader rather than lecturing at them, with a dry aside where the
@@ -19,7 +19,7 @@ book. Hitchhiker's Guide is not.
 
 ## 1. Hard rules
 
-The is10 register rules (wolf-interp's manual holds to them; so do we):
+The house register rules (wolf-interp's manual holds to them; so do we):
 
 - **No exclamation marks.** Anywhere. If a sentence needs one, the
   sentence is wrong.
@@ -47,18 +47,18 @@ The book-specific rules:
   One term per concept, book-wide: *task*, *proc*, *region*, *scope*,
   *trap*, *row*. Synonym drift is a copyedit defect.
 - **Bold in running prose marks a ratified rule-sentence, nothing
-  else.** (ruled 2026-08-28, off the bs14 audit) A rule-sentence is a
+  else.** (ruled 2026-08-28, off the tells audit) A rule-sentence is a
   one-sentence law of the language a chapter is built around. The
   ratified set:
-  - *A parameter borrows; a return moves.* (ch04)
+  - *A parameter borrows; a return moves.*
   - *A parameter with no mode is the caller's, for reading, until the
-    call returns.* (ch07)
-  - *An allocation lands in the region that is open around it.* (ch08)
-  - *Safety in wolf is checked per region, not per object.* (ch08)
-  - *A raw pointer `*T` carries no aliasing assumptions.* (ch09)
+    call returns.*
+  - *An allocation lands in the region that is open around it.*
+  - *Safety in wolf is checked per region, not per object.*
+  - *A raw pointer `*T` carries no aliasing assumptions.*
   - *`wolf add` never means arbitrary code runs on your machine.*
-    (ch24 — the covenant; blessed 2026-08-30 by amendment, off the
-    bs16-c escalation)
+    (the covenant; blessed 2026-08-30 by amendment, off the
+    register sweep's escalation)
   A new one enters by amendment here, never by bolding.
   Heading and label dashes (`## N.M title — subtitle`, `**Step N —**`
   run-in labels, `# Appendix X —`) are LAYOUT, like structural bold —
@@ -110,15 +110,15 @@ exists to forbid. Specifically:
   none of these appear in reader-facing text. A chapter that needs
   them is a chapter whose gate has not opened; it stays a draft.
 - **No sprint numbers, milestone names, or pin apparatus in the
-  reader's text.** s31, s37, is08, "the pinned interpreter" — these
+  reader's text.** a sprint id, a commit hash, an internal pass name, "the pinned interpreter" — these
   are CI's vocabulary and the colophon's, never a section's. The
   reader is told which toolchain version the book is true for
   exactly once, in the colophon.
 - **Decision numbers are apparatus; "CI" is a word.** (ruled
-  2026-08-28, off the bs14 audit) D-numbers and X-numbers reference a
+  2026-08-28, off the tells audit) D-numbers and X-numbers reference a
   register the reader does not have: state the decision's content in
   the sentence and drop the citation — "wolf has no lifetimes by
-  design", never "per D28". "CI" needs no gloss and is welcome in
+  design", never "per" a decision number. "CI" needs no gloss and is welcome in
   prose — a senior engineer owns the term; it is the sprint/pin
   *apparatus* that stays out, not the engineering vocabulary.
 - **Scaffold output is not product output.** The honest-failure rule
@@ -168,7 +168,7 @@ Sass is a seasoning, not a sauce.
 
 Each passage is written twice: flat (competent, correct, dead) and in the
 book's voice. Margin notes name what changed. The subjects are real wolf
-material; bs01–bs04 authors may use them as seeds.
+material; authors of chapters 1–8 may use them as seeds.
 
 ### 3.1 Concept introduction — regions (chapter 8 seed)
 
@@ -464,7 +464,7 @@ the easiest to ruin:
   lyrics are copyrighted and lyric quotation is litigious even at short
   length. Prefer title fragments and near-title allusion, which sit
   safer than verse lines. Direct quotes stay brief, attributed, and are
-  flagged on `PERMISSIONS.md` (a ledger this file mandates; bs00 creates
+  flagged on `PERMISSIONS.md` (a ledger this file mandates; the scaffolding sprint creates
   it) for review before any print edition. The web edition carries the
   same discipline; "it's only online" is not a legal theory we test.
 

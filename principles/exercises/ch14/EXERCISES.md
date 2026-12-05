@@ -3,7 +3,7 @@
 Commands run from this directory; outputs are pasted from real runs.
 lupin is the interpreter `wolf-toolchain.toml` pins. The compiler's `conform-run`
 reports `unsupported` for proc programs today; this chapter is lupin
-territory until s34 lands.
+territory until wolf-lang `b918bad` lands.
 
 ## §14.1 — Armstrong's argument, one page
 

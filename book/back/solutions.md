@@ -2617,7 +2617,7 @@ rule) moved to chapter 7 with the material they belong to, as 7-13 and
 
 The RPN evaluator that was exercise 5-7 moved to chapter 6 as 6-14,
 where `?` on `pop()` is the point. Its number is reused below for the
-grade book, on the maintainer's call, so that the renumbering stays
+grade book, on the author's call, so that the renumbering stays
 local.
 </details>
 
@@ -4286,14 +4286,14 @@ fn diff(a: List[str], b: List[str]) -> List[Edit] {
 
 ```console
 $ lupin ex7-20.lu
-  host = kasumi
+  host = example.org
 - port = 80
 + port = 8080
   user = ada
 + log = on
 3 of 5 lines changed; old still has 3
 $ wolf run ex7-20.lu
-  host = kasumi
+  host = example.org
 - port = 80
 + port = 8080
   user = ada
@@ -9034,7 +9034,7 @@ error[E0701]: `net_fetch` reaches the network, which comptime code can never tou
 
 Three runs, and almost all of it is the same three times: the same
 `ambient IO at compile time` label, the same two-frame evaluation
-trace back to the `const`, and the same hermetic-sandbox note (D33)
+trace back to the `const`, and the same hermetic-sandbox note
 closing each report. The one line that differs is the one the question
 asks about — `= note: why it is refused` — and it gives a different
 reason each time: confinement, determinism, confinement again but of
@@ -9920,7 +9920,7 @@ handler short, which is the second thing `init()` never gave you.
 <details>
 <summary>Exercise 22-8. <a href="../ch22.md#22.3">§22.3</a></summary>
 
-**Exercise 22-8** *(design)*. Import cycles are errors (D32). A
+**Exercise 22-8** *(design)*. Import cycles are errors. A
 colleague argues the compiler should permit cycles and merely warn,
 citing a large codebase where breaking them means touching forty files.
 Argue wolf's side using what the rule *buys*, then concede the strongest
@@ -10218,7 +10218,7 @@ of those two answers required reading anything other than this file?
 
 Solution: to the building machine, nothing beyond compilation, and
 that answer needed no reading at all: the manifest is data, there is
-no script section to audit, and D33 means no other file can smuggle
+no script section to audit, and the no-scripts rule means no other file can smuggle
 one in. To the running machine, the manifest declares no
 `capabilities`, which is the empty set, so no `net`, no `fs`, no
 `env`; chapter 24 covers what enforces that. The second answer needed
@@ -10341,7 +10341,7 @@ automatically to downstreams; MVS (chapter 23) removes the automatic
 part, since a new version reaches you when you raise a minimum, as a
 reviewable diff. Residue: you can still raise it without reading.
 Execution. Install scripts ran arbitrary code on every fetching
-machine; the covenant deletes the phase (D33: no scripts), and the
+machine; the covenant deletes the phase (no scripts), and the
 comptime sandbox refuses ambient reach at build time (24-4, 24-5
 below). Residue: *runtime* malice in code you call remains possible,
 which is what capabilities are for. Concealment. The payload hid in
@@ -10505,7 +10505,7 @@ run time on your machines with your network.
 **Exercise 24-7** *(design)*. Pick the strongest real case against
 the covenant: a widely-needed C library whose build is a thicket of
 `./configure` feature detection (the class §24.4 names as what v1
-cannot vendor). The maintainer of a wolf wrapper asks for "one
+cannot vendor). The author of a wolf wrapper asks for "one
 escape hatch: a sandboxed build script, network off, fs jailed to
 the package directory." Argue the refusal, then state what the
 covenant's answer costs this maintainer in practice and why the line
@@ -10520,8 +10520,8 @@ enough to keep the covenant's promises (no host probes, no
 environment reads) breaks `./configure` anyway, because host-probing
 is that program's entire method; the hatch would be both dangerous
 and useless. Determinism: feature detection's *output* depends on
-the build host by design, which is the reproducibility hole D33
-closed. The real cost lands on the maintainer: they must pre-build
+the build host by design, which is the reproducibility hole the no-scripts rule
+closed. The real cost lands on the author: they must pre-build
 artifacts per target (chapter 9's membrane consumes them), or
 translate the feature matrix into declared target metadata by hand.
 That is genuine, unglamorous work, borne by the few. The line holds because

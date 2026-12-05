@@ -18,14 +18,14 @@ verdict for a feature that does not exist yet.
 
 | exercise | expected (directive) | blocker | owner |
 |---|---|---|---|
-| 7-5 (static half) | `fail(E1003)` | borrow-escape checking reaches no static verdict: wolf 0.2.21 answers «borrow expressions» at `resolve`, lupin 0.1.44 runs it (bs58, unchanged since bs53) | s33-channels-select, then s18-tier0-exclusivity |
-| 8-7 | `run(exit=0, stdout="c a")` | two blockers, one per machine (bs51's bisection, unchanged at bs53, bs54 and bs55; at bs58 the whole program answers both halves in the same words on wolf 0.2.21 / lupin 0.1.44): `pool[h].next = k` runs on wolf and is `[type.map.key]` `unsupported` on lupin; `while cur != tail` runs on lupin and is "no `Eq` for these this edition" on wolf | wolf-book#60 |
+| 7-5 (static half) | `fail(E1003)` | borrow-escape checking reaches no static verdict: wolf 0.2.21 answers «borrow expressions» at `resolve`, lupin 0.1.44 runs it (wolf-book#70, unchanged since wolf-book#63) | the channels-select work, then the tier0-exclusivity work |
+| 8-7 | `run(exit=0, stdout="c a")` | two blockers, one per machine (wolf-book#61's bisection, unchanged at wolf-book#63, wolf-book#64 and wolf-book#65; at wolf-book#70 the whole program answers both halves in the same words on wolf 0.2.21 / lupin 0.1.44): `pool[h].next = k` runs on wolf and is `[type.map.key]` `unsupported` on lupin; `while cur != tail` runs on lupin and is "no `Eq` for these this edition" on wolf | wolf-book#60 |
 | 5-8 | `run(exit=0, stdout="marmot 5")` (goal) | std roots are configured for both tools. wolf 0.2.36 rejects the comparator with E0401 and `.take(1)` with E0403; lupin 0.1.58 reaches the comparator and refuses its non-bool condition. A bool-comparator probe then reaches the separate `take` refusal. | wolf-book#58 (exercise rewrite) |
-| 17-6 | `run(exit=0)` | `--chaos` fault injection at declared effect points — and with it §17.3 of chapter 17, which is why this stem is written and **not printed** (TOC.md §Deltas, bs07) | s36-deterministic-scheduler |
-| 20-5 (was 19-1 until bs18) | a static rejection for the body, its code unassigned; the file reads `fail(E0817)` today (bs59: since wolf 0.2.22 the attribute itself is refused by name, «`noalloc` is not implemented yet»; since lupin 0.1.46 the interpreter refuses it by name too, E0817, where 0.1.45 read no attribute and printed `3`) | perf-contract verification (I15, wolf-lang#180) | s24–s26 WIR fact sprints |
-| 21-8 | none — measurement exercise | bench rigs and CI perf gates | s44-perf-validation |
-| 23-7 | none — workflow exercise | script-mode dependency resolution | s51-package-manager with s31-driver-v0 |
-| B-10 | none — the absence is the exercise | `race` needs the dynamic race machine observing a real conflict; `alloc-contract` needs the wolf_rt quarantine allocator | s36-deterministic-scheduler; s23-memory-conformance / wolf_rt |
+| 17-6 | `run(exit=0)` | `--chaos` fault injection at declared effect points — and with it §17.3 of chapter 17, which is why this stem is written and **not printed** (TOC.md §Deltas, the chapters 14–17 pass) | the deterministic-scheduler work |
+| 20-5 (was 19-1 until `0f153cd`) | a static rejection for the body, its code unassigned; the file reads `fail(E0817)` today (wolf-book#71: since wolf 0.2.22 the attribute itself is refused by name, «`noalloc` is not implemented yet»; since lupin 0.1.46 the interpreter refuses it by name too, E0817, where 0.1.45 read no attribute and printed `3`) | perf-contract verification (I15, wolf-lang#180) | the WIR fact sprints |
+| 21-8 | none — measurement exercise | bench rigs and CI perf gates | the perf-validation work |
+| 23-7 | none — workflow exercise | script-mode dependency resolution | the package-manager work with the driver-v0 work |
+| B-10 | none — the absence is the exercise | `race` needs the dynamic race machine observing a real conflict; `alloc-contract` needs the wolf_rt quarantine allocator | the deterministic-scheduler work; the memory-conformance work / wolf_rt |
 
 ## Current std staging measurement
 
@@ -50,7 +50,7 @@ show a worked-example transcript (the ch20 bench-format set) label it
 as a worked example in the stem itself; nothing in the corpus presents
 invented output as a run.
 
-## What the rp02 pin bump did not move
+## What the `2ee7d8f` pin bump did not move
 
 Recorded because a bump is only honest if the rows that stayed are
 checked rather than assumed. At wolf-lang's newest green trunk sha and
@@ -65,7 +65,7 @@ are unmoved for the reasons their blockers name. Native concurrency and
 the compiler's mid-end are what this bump brought, and neither of them is
 what any of these rows is waiting on.
 
-## What the bs50 pin bump moved (2026-09-17)
+## What the wolf-book#59 pin bump moved (2026-09-17)
 
 Two rows leave this table, as reported FLIPs, and they are the two the
 file has carried longest. At **wolf 0.2.15 / lupin 0.1.37** `par` is
@@ -77,7 +77,7 @@ lupin executes it sequentially and prints the same bytes, which
 `[conc.task.par.order]` makes conforming rather than a shortfall.
 
 wolf-lang#390 — the ruling this file's owner column has pointed at
-since bs49, "implement `[conc.task.par]` or withdraw it" — is answered
+since wolf-book#54, "implement `[conc.task.par]` or withdraw it" — is answered
 by implementation and is closed.
 
 **And 5-8's row changed meaning without moving**, which is the finding
@@ -90,9 +90,9 @@ reports a feature LANDING as a flip and a feature being WITHDRAWN not
 at all (wolf-book#52); this is a third shape — a row waiting on
 something that was never possible — and it is wolf-book#58.
 
-## The bs18 re-draw (renumbers and one retirement, 2026-08-30)
+## The `0f153cd` re-draw (renumbers and one retirement, 2026-08-30)
 
-Part 4's held pair was re-drawn at bs18: chapter 19 is now *Reading
+Part 4's held pair was re-drawn at `0f153cd`: chapter 19 is now *Reading
 the release tier* and chapter 20 is *Perf contracts* (the old ch19
 subject, moved down one). Bookkeeping consequences, recorded so the
 paragraphs above keep reading correctly as history:
@@ -118,7 +118,7 @@ paragraphs above keep reading correctly as history:
   ex19-1.lu and ex20-1.lu join the corpus (189 → 191 directive-headed
   files).
 
-## The bs21 ladder (2026-08-31)
+## The `530ea21` ladder (2026-08-31)
 
 The K&R program ladder grew the corpus 191 → 244 `.lu` files (45 new
 exercises across chapters 1–9, 12–14, 16, 18 and 22, including the
@@ -127,10 +127,10 @@ ch22 multi-file tier's directories and one proof file, ch03's
 pins on the lane its directive claims, no new pending rows were filed,
 and the runner reported zero flips. The ch18 note in the index is
 worth repeating here so nobody re-derives it: 18-3, 18-5 and 18-11
-left this table at bs09, and at bs21 their master annotations caught
+left this table at the chapters 22–25 pass, and at `530ea21` their master annotations caught
 up — `· wolf`, real `wolf run` transcripts, no pending language.
 
-## The bs22 pattern trio (2026-09-01)
+## The `f0e2dd1` pattern trio (2026-09-01)
 
 The pin move to wolf v0.2.2 / lupin 0.1.22 opened the region ledger and
 the region cap, and two exercises cash that: 8-18 reads one region's
@@ -158,7 +158,7 @@ A row leaves this table only when its feature lands and the runner
 reports the FLIP. The removals so far, kept here so the ledger reads as
 a history rather than a snapshot:
 
-- **18-3**, **18-5**, **18-11** (`run(exit=0, …)`) — retired at the bs09
+- **18-3**, **18-5**, **18-11** (`run(exit=0, …)`) — retired at the chapters 22–25 pass
   pin bump, all three as reported FLIPs. The comptime fold now reaches a
   running program: the compiler publishes its fold table to the lanes
   that execute, and `wolf run` prints the folded value for each of the
@@ -168,12 +168,12 @@ a history rather than a snapshot:
   program only one implementation runs. Chapter 18's ledger predicted
   exactly this fix; chapter 22 §22.3 is the section the same flip made
   writable.
-- **22-7** (sketch) — retired at the bs09 pin bump. The comptime registry
+- **22-7** (sketch) — retired at the chapters 22–25 pass's pin bump. The comptime registry
   is a real program now: four handler types, a table folded into a
   `const`, a witness that fails the build when the table is the wrong
   length. It is a `wolf-run(…)` sample for the same reason the ch18 three
   are.
-- **24-6** (workflow) — retired at the bs09 pin bump. Capability
+- **24-6** (workflow) — retired at the chapters 22–25 pass's pin bump. Capability
   manifests and `wolf audit` ship: the exercise is a walkthrough with a
   real transcript (`wolf update`, then `wolf audit --ci` reporting
   `ACQUIRES capability `net`` and exiting 1) instead of a worked example
@@ -181,7 +181,7 @@ a history rather than a snapshot:
   program; it still has no `.lu`, because the subject is a project rather
   than a file.
 - **13-3** (`fail(E1101)`) and **16-9** (`fail(E1102)`) — retired at the
-  bs10 pin bump. Unsynchronized mutable capture across tasks and
+  The Part 5 pass's pin bump. Unsynchronized mutable capture across tasks and
   unsendable channel payloads are both static rejections in the compiler
   at this pin, with the diagnostics the two stems predicted: E1101 names
   all three fixes (channel, `Mutex` in a `when`, `par` with a
@@ -190,7 +190,7 @@ a history rather than a snapshot:
   their solution transcripts in `principles/exercises/ch13/` and
   `principles/exercises/ch16/` show the real rejections instead of the
   honest-today runs they used to carry.
-  At the rp01 bump the interpreter caught up: E1101, E1102 and E1103 are
+  At the 2026-08-11 bump the interpreter caught up: E1101, E1102 and E1103 are
   static rejections in *both* tools now, same codes, same spans. 13-3's
   second half was rewritten rather than re-blessed, because its subject
   was the differential — lupin used to run the racy program to exit 0
@@ -198,7 +198,7 @@ a history rather than a snapshot:
   asks about the one thing that still differs, which is how much output
   each tool gives for two offending spawns.
 
-## bs30 — chapter 33 joins the corpus (2026-09-07)
+## Chapter 33 joins the corpus (2026-09-07)
 
 `ex33-1.lu`, `ex33-2.lu`, `ex33-3.lu`, `ex33-4.lu` and `ex33-7.lu` join
 the corpus (250 → 255 directive-headed files). None of them is pending

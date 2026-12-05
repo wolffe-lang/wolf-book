@@ -1,12 +1,12 @@
-// The book as lupp.us serves it (bs55), for the contents gate.
+// The book as lupp.us serves it, for the contents gate.
 //
 // The render is served under `/book/`, with the response headers
 // wolf-web's `nginx/lupp.us.conf` adds to every response (line 58 is
 // the CSP), and nginx's `try_files $uri $uri/ $uri.html =404` for the
 // book's location. A miss under `/book/` answers the book's own
-// `404.html` with status 404 — the posture ww35 gives nginx.
+// `404.html` with status 404 — the posture the site's nginx config has.
 //
-// It revalidates the way nginx does under `/book/` (bs56, wolf-book#67):
+// It revalidates the way nginx does under `/book/` (wolf-book#67):
 // `Cache-Control: no-cache` (lupp.us.conf:118), an `ETag` and a
 // `Last-Modified` from the file, and a hit whose `If-None-Match` or
 // `If-Modified-Since` still holds answers 304 with no body. Firefox and
@@ -77,7 +77,7 @@ export function notModified(headers, v) {
 
 /// Every script and stylesheet reference in a page, versioned the way
 /// wolf-web's build publishes the book: `toc.js` becomes `toc.js?v=<tag>`
-/// (`scripts/version-book-assets.py`, ww35). The build had to leave
+/// (`scripts/version-book-assets.py`). The build had to leave
 /// `wolf-boot.js` bare because the file read its root off its own `src`
 /// and a query string broke it (wolf-book#66); here nothing is left
 /// bare, so the gate holds the file to a versioned `src` from every

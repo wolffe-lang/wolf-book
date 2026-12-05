@@ -1,4 +1,4 @@
-# The Wolf Book — mdBook configuration (bs00).
+# The Wolf Book — mdBook configuration.
 # The canonical build path is `cargo xtask render` (web + wolf-book.md +
 # wolf-book.pdf). A bare `mdbook build` also works because the wolf
 # preprocessor is declared here; it shells back into xtask.
@@ -22,7 +22,7 @@ renderer = ["html"]
 
 [output.html]
 theme = "theme"
-# The book lives at https://lupp.us/book/ (bs55); mdBook writes this into
+# The book lives at https://lupp.us/book/; mdBook writes this into
 # 404.html's <base>. lupp.us sends `base-uri 'none'`, so browsers ignore
 # that <base> there, and render.rs also writes the 404 page's links
 # absolute under this path (root_the_404).

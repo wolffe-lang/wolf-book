@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ci/tiers.py — which jobs a CI run runs, on which hosts, and whether it
-ran them (tl28, ruling #92; wolf-lang's ci/tiers.py, tl21, cut to wolf-book).
+ran them (wolf-book#86; wolf-lang's ci/tiers.py, wolf-lang#754, cut to wolf-book).
 
     ci/tiers.py plan [--event E] [--action A] [--label L] [--labels L1,L2]
                      [--tier full|all|pr] [--merge [--head-sha SHA] | --paths-from FILE]
@@ -20,7 +20,7 @@ host; `contents` runs its three browser engines on ubuntu in every tier).
          macOS and windows, the render, the contents gate in three engines.
          The nightly `schedule`, a toolchain release's `repository_dispatch`
          (the book re-verified on every host before the web edition
-         redeploys) and a `workflow_dispatch` with `tier` all (tl30): what
+         redeploys) and a `workflow_dispatch` with `tier` all: what
          the merge leaves runs here every night, and a red night opens the
          `nightly-red` issue.
   full   the merge gate: every job, on the legs `full_leg` keeps: the rig's
@@ -29,9 +29,9 @@ host; `contents` runs its three browser engines on ubuntu in every tier).
          `full-matrix` label, a push to trunk, a `workflow_dispatch` (its
          `tier` input full, the default); and a pull request with a changed
          path no rule below names, or whose change cannot be read: what is
-         not understood never shrinks a run below the merge's. (tl30, the
+         not understood never shrinks a run below the merge's. (wolf-book#88, the
          macOS cap: in the last 60 runs with a macOS job no macOS job was
-         red where its ubuntu leg was green, ci/tl30-prediction.md; the
+         red where its ubuntu leg was green, wolf-book#88's prediction note; the
          macOS samples are the nightly's and a toolchain release's.)
   pr     any other pull-request run, and a dispatch with `tier` pr: the jobs
          the changed paths name (RULES), `test` and `samples` on ubuntu
@@ -46,7 +46,7 @@ host; `contents` runs its three browser engines on ubuntu in every tier).
          `full-matrix`.
 
 `lane-audit.sh` takes a green `tier full` at the labelled head as the merge
-evidence, and a green `tier all` as its superset (tl29).
+evidence, and a green `tier all` as its superset.
 
 A dispatch with `tier` pr reads the dispatched branch's change against
 trunk (the merge base) exactly as a pull request's, so a plant can ask for
@@ -93,7 +93,7 @@ TIERS = ("all", "full", "pr", "noop")
 #   special(a, every, log) -> None, or (tier, the jobs it chose): a run the
 #                event and the dispatch's own inputs (a.inputs) decide alone;
 #   full_leg(job, leg) -> whether the merge tier (`full`) runs this leg of a
-#                matrix job (tl30, the macOS cap): the legs it leaves run in
+#                matrix job (wolf-book#88, the macOS cap): the legs it leaves run in
 #                `all` (the nightly) and nowhere else.
 ON_REQUEST = ()
 EXTRA_TIERS = {}
@@ -109,7 +109,7 @@ def full_leg(job, leg):
 # --- this repository's ---------------------------------------------------------
 WORKFLOW = ".github/workflows/book.yml"
 # Every leg of every host-matrix job, in the workflow's order (the three
-# hosts, as before tl28). The full tier runs them all; every other tier the
+# hosts, as before wolf-book#86). The full tier runs them all; every other tier the
 # legs PR_LEG keeps. `contents` keeps its engine matrix in the workflow: its
 # three engines are three ubuntu jobs, in every tier it runs.
 HOSTS = [{"os": "ubuntu-24.04"}, {"os": "macos-latest"}, {"os": "windows-latest"}]
@@ -125,14 +125,14 @@ def pr_leg(job, leg):
 
 
 def full_leg(job, leg):
-    """Whether the merge tier runs this leg (tl30): every leg but the
+    """Whether the merge tier runs this leg: every leg but the
     macOS samples, the nightly's and a toolchain release's; the rig's tests
     on macOS are the merge's macOS smoke."""
     return not (job == "samples" and leg.get("os") == "macos-latest")
 
 
 def special(a, every, log):
-    """A toolchain release re-verifies the book on every leg (tl30: as
+    """A toolchain release re-verifies the book on every leg (wolf-book#88: as
     the full tier did before the merge left the macOS samples out)."""
     if a.event == "repository_dispatch":
         log.append("a toolchain release (repository_dispatch): all")
@@ -193,7 +193,7 @@ RULES = [
     (".gitattributes", EVERY_JOB),
 ]
 # --- end of this repository's -------------------------------------------------
-# Below: the planner itself, the same in every repository tl28 tiered (wolf-std,
+# Below: the planner itself, the same in every repository wolf-book#86 tiered (wolf-std,
 # pelt, wolf-book, lobo, boreutils, wolf-lsp). Only the docstring and the
 # block above are this repository's.
 

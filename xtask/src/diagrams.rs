@@ -1,5 +1,5 @@
 //! `cargo xtask diagrams` — memory diagrams generated from the
-//! interpreter's place trace (bs62).
+//! interpreter's place trace.
 //!
 //! Chapter 7 drew its ownership trees by hand, and a hand-drawn tree is a
 //! claim nothing checks. A ```` ```memory,from(book/ch07/s3),line(5) ````
@@ -261,7 +261,7 @@ fn shown_value(raw: &serde_json::Value, ty: Option<&str>) -> Option<String> {
     })
 }
 
-/// One place of is72's schema, version 1:
+/// One place of wolf-interp#195's schema, version 1:
 /// `{"path":"p.lead","state":"live","type":"str","value":"ada"}`, with
 /// `"reinit":"11:2"` on a live place that was moved out and assigned
 /// again; `"state":"moved"` with `"by"` and `"at"`; `"state":"uninit"`
@@ -297,7 +297,7 @@ fn line_of(at: &str) -> Option<u32> {
     at.split(':').next()?.parse().ok()
 }
 
-/// Parse a trace (is72's schema, version 1): one JSON object per line,
+/// Parse a trace (wolf-interp#195's schema, version 1): one JSON object per line,
 /// `{"trace":1,"task":0,"fn":"main","depth":1,"at":"10:2","places":[…],
 /// "events":[…]}`, written after every statement of every activation.
 /// A `copy` event with a `to` marks that binding as a copy of its
@@ -966,7 +966,7 @@ fn tracer() -> Result<Option<PathBuf>> {
 
 /// Run `program` under the trace lupin and return the trace. The program
 /// is written alone in its own directory (files in one directory are one
-/// module, D32) under its sample name, so its lines are the fence's lines.
+/// module) under its sample name, so its lines are the fence's lines.
 pub fn trace_program(lupin: &Path, work: &Path, name: &str, program: &str) -> Result<String> {
     let dir = work.join(name);
     let _ = std::fs::remove_dir_all(&dir);
@@ -1158,7 +1158,7 @@ fn walk_svg(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
 mod tests {
     use super::*;
 
-    // A trace in the shape is72's contract names: one record per
+    // A trace in the shape wolf-interp#195's contract names: one record per
     // statement of `main`, every place it has touched. A test fixture for
     // the renderer, not a measurement.
     const PACK: &str = r#"{"trace":1,"task":0,"fn":"main","depth":1,"at":"4:5","places":[{"path":"p","state":"live","type":"Pack"},{"path":"p.lead","state":"live","type":"str","value":"ada"},{"path":"p.tail","state":"live","type":"str","value":"grace"}],"events":[]}

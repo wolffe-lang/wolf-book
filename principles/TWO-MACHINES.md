@@ -5,7 +5,7 @@ document fixes what a runnable block in this repository asserts, which
 machine has to meet it, and how a block only one machine serves is
 written so that a reader is never handed a program their tool refuses.
 
-Ratified at bs31, off wolf-book#9. Voice rules live in `TONE.md`;
+Ratified at wolf-book#10, off wolf-book#9. Voice rules live in `TONE.md`;
 fence mechanics live in `STYLE.md`; this file owns the claim.
 
 ## 1. The rule
@@ -21,11 +21,11 @@ is wrong on one of them, and the runner names which.
 
 ## 2. What this replaces, and the reader it cost
 
-Until bs31 the `run(…)` arm ran `lupin` and nothing else. The compiler
+Until wolf-book#10 the `run(…)` arm ran `lupin` and nothing else. The compiler
 was never asked. Every other directive in the language had already been
 built the honest way — `fail(…)` is the compiler's verdict, `ub(…)`
 requires lupin's oracle *and* the checked build, `wolf-run(…)` was minted
-at bs09 for the programs only the compiler executes — and `run(…)`, the
+at the chapters 22–25 pass for the programs only the compiler executes — and `run(…)`, the
 most common directive in the book, was the one that asked a single
 machine and printed the answer as if both had spoken.
 
@@ -33,9 +33,9 @@ It cost a reader chapter 1. `str.to_int` has never been in the
 compiler's builtin set. The chapter opened on it and exercise 1-10 was
 built on it; `lupin` served both; `wolf run` answered `cannot compile
 this yet` at every pin the chapter has ever had; the chapter's own audit
-ledger recorded the refusal from bs12 onward; and CI was green the whole
+ledger recorded the refusal from the ledger sweep onward; and CI was green the whole
 time, because nothing in CI had ever run those two programs under the
-compiler. The maintainer copied the exercise, ran the tool the chapter
+compiler. The author copied the exercise, ran the tool the chapter
 teaches first, and found the book's claim false on their machine.
 
 The failure was not that the refusal was scored as a pass. It is that
@@ -83,7 +83,7 @@ Three things, and a block that skips any of them is not finished.
 ## 5. Traps: the kind is the contract, the exit is not
 
 `run(exit=trap(k))` requires both machines to fault and both to name
-`k`. It does not require one exit status, because D60 rules the status
+`k`. It does not require one exit status, because the language rules the status
 per-machine and Appendix B prints the table: `lupin` exits 3, a compiled
 binary dies at 134. The runner knows both numbers.
 
@@ -110,7 +110,7 @@ group signalled.
 ## 5a. Nonzero: the class is the contract, the number is not
 
 `run(exit=nonzero)` is §5's rule applied to a claim that is not a trap,
-and it was minted at bs46 because the specification asks for it in so
+and it was minted at wolf-book#51 because the specification asks for it in so
 many words. `[conc.proc.root]` ends the process with "a nonzero,
 **implementation-specified** status" when the root supervisor's domain
 dies, and `[conf.trap.exit]` tells a conforming tool to "compare the
@@ -145,7 +145,7 @@ argument for getting the word added rather than living with it.
 
 `wolf run` compiles and then executes, and it exits **1** when the
 package does not compile. That is the same 1 a program that ran and
-returned an error exits with, and until bs46 the runner compared the
+returned an error exits with, and until wolf-book#51 the runner compared the
 number alone — so a `run(exit=1)` fence could be satisfied by a program
 the compiler never built. This is §2's defect in its purest form: not a
 refusal scored as a pass, but an answer to a question nobody asked
@@ -153,9 +153,9 @@ scored as an answer to the question on the page.
 
 Two samples were living on it and only two, measured by adding the
 check and re-running the whole gate at the previous pin: `book/ch15/s5`
-and `ch15/ex15-2`, green since bs31 while `wolf run` answered `E0402:
+and `ch15/ex15-2`, green since wolf-book#10 while `wolf run` answered `E0402:
 link takes 1 argument, but this call passes 0` at both. They surfaced
-only because s157 made the one-arg `link` compile and the programs
+only because wolf-lang#358 made the one-arg `link` compile and the programs
 finally ran.
 
 The runner now rejects any run claim whose machine printed *the package
@@ -189,12 +189,12 @@ of these programs today and simply does not fault the way the
 interpreter does. So trap rows carry no automatic flip and retire by
 hand, against the ledger row and the clause that put them there.
 
-What the probe READS changed at bs51. From bs31 to the 0.2.15 pin it
+What the probe READS changed at wolf-book#61. From wolf-book#10 to the 0.2.15 pin it
 could not use the verdict, because the default lane stamped
 `unsupported` on a program it had lowered cleanly as well as on one it
-declined — chapter 7's ledger carried that as wolf-lang#150 from bs12
+declined — chapter 7's ledger carried that as wolf-lang#150 from the ledger sweep
 onward — so the probe reconstructed the answer from a `fail(` prefix
-and the presence of `x-unsupported-construct`. s169's
+and the presence of `x-unsupported-construct`. wolf-lang#427's
 `[proto.record.pass]` gives the default lane a `pass` verdict, so the
 probe reads the verdict itself now, which is strictly stronger: the old
 proxies could not see a decline that carried neither marker, and
@@ -206,7 +206,7 @@ program it declines must not.
 Reporting a graduation the runner cannot actually observe would be the
 same species of mistake as scoring a machine that was never asked.
 
-A second face of the same limit, met at bs46: the probe reports "the
+A second face of the same limit, met at wolf-book#51: the probe reports "the
 compiler no longer declines this program" and tells the lane to
 graduate the fence to `run(…)`, but it never executed anything, so it
 cannot know which `run(…)` is true. `book/ch15/s2` flipped at v0.2.13

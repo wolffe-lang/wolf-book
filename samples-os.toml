@@ -1,4 +1,4 @@
-# The per-host expectation ledger (bs25) — the twin of
+# The per-host expectation ledger — the twin of
 # samples-pending.toml, turned sideways.
 #
 # samples-pending.toml answers "not yet, anywhere". This file answers
@@ -25,25 +25,25 @@
 # hosts are inert, but every row's subject is checked for existence on
 # EVERY lane, so a typo cannot hide on two thirds of the matrix.
 #
-# Both kinds landed at bs25, the sprint where the samples lane first
+# Both kinds landed at `7491e32`, the sprint where the samples lane first
 # executed in CI (run 33628773436, 2026-09-02): ubuntu and windows had
 # never run, and the failures they found were not all one kind. The
 # ubuntu 19 were environment and were fixed in the environment (the
 # lane installs lld, ch01 §1.2 tells the reader why). The other six
 # were not: they were true statements about a host at that pin. All six
-# have since come true the other way and are gone — four at bs26 by
-# FLIP, two at bs27 by staleness — and the two notes below say how. The
+# have since come true the other way and are gone — four at `d53dc53` by
+# FLIP, two at `ef86d29` by staleness — and the two notes below say how. The
 # file holds no row today, which is a measurement and not a milestone:
 # it means every declared per-host difference this book found has been
 # answered by the toolchain.
 
-# THE FOUR CHAPTER-30 REFUSAL ROWS RETIRED HERE, at bs26 (2026-09-02),
+# THE FOUR CHAPTER-30 REFUSAL ROWS RETIRED HERE, at `d53dc53` (2026-09-02),
 # at the wolf 0.2.3 pin they were dated to and in the pin-bump commit,
 # which is the rule they were written under. They were declared one
 # sprint earlier against v0.2.2, the release that refused twenty-one
-# corpus rows on windows by construct name; s60b built that host's task
+# corpus rows on windows by construct name; wolf-lang#218 built that host's task
 # layer — Win32 workers on the kernel's own reserve-and-guard stacks, a
-# WSAPoll reactor behind the s35 interface, SetConsoleCtrlHandler for
+# WSAPoll reactor behind the wolf-lang `bcbae98` interface, SetConsoleCtrlHandler for
 # signals — and v0.2.3 measures windows at macOS parity with no row
 # refused by construct name at all.
 #
@@ -55,7 +55,7 @@
 #   samples: FLIP ch30/ex30-3: samples-os.toml declares `wolf-run(exit=0)`
 #   refused on windows at this pin, and it now PASSES — the host grew the
 #   feature; remove the row in the pin-bump commit (it was retiring at
-#   wolf 0.2.3 (s60b — the windows task layer on VirtualAlloc stacks and
+#   wolf 0.2.3 (the windows task layer on VirtualAlloc stacks and
 #   the IOCP reactor))
 #
 # — and the same line for ex30-4, ex30-5 and book/ch30/part-pargrep. A
@@ -69,15 +69,15 @@
 # any host at this pin, and the next host that refuses something by name
 # will be written down the same way.
 
-# THE TWO ch23/ch25 TRANSCRIPT ROWS RETIRED HERE, at bs27 (2026-09-03),
+# THE TWO ch23/ch25 TRANSCRIPT ROWS RETIRED HERE, at `ef86d29` (2026-09-03),
 # at the pin that made them false and in the pin-bump sprint, which is
 # the rule they were written under. They were the last rows in this file
 # and they were never a pin story: one binary spelled the same project's
 # paths two ways — every diagnostic path in wolf is slash-normalized on
 # windows, and `wolf add` and `wolf publish` handed `path.display()`
-# straight to their status messages. Filed as wolf-lang#222 at bs25 by
+# straight to their status messages. Filed as wolf-lang#222 at `7491e32` by
 # the samples lane the week it was first lit, held byte for byte at
-# bs26, and answered at v0.2.4: every path a package verb prints —
+# `d53dc53`, and answered at v0.2.4: every path a package verb prints —
 # `add`, `rm`, `init`, `vendor`, `publish`, and their error lines — goes
 # through the diagnostics' own spelling now.
 #
@@ -98,19 +98,19 @@
 # delete. A skip would have gone on passing quietly through the release
 # that made it false, on the one host nobody develops on. That is the
 # whole argument for this file, and it has now made it twice: four rows
-# at bs26 by FLIP, two here by staleness.
+# at `d53dc53` by FLIP, two here by staleness.
 #
 # This file is empty of rows and stays. Both kinds of machinery are
 # live, both directions are enforced, and the next host that refuses
 # something by name — or prints its own words where the book prints the
 # book's — will be written down the same way.
 
-# bs30 — THE FILE HAS A ROW AGAIN, and it is the first one whose refusal
-# reaches the program as a D30 ROW rather than as a driver message.
+# THE FILE HAS A ROW AGAIN, and it is the first one whose refusal
+# reaches the program as a ROW rather than as a driver message.
 #
 # Chapter 33 §33.4 prints a prefork server: a parent binds one listener,
 # hands it down with `os_spawn_with`, and a re-executed child picks it
-# up with `net_adopt_listener` and serves on it. That is the shape s137
+# up with `net_adopt_listener` and serves on it. That is the shape wolf-lang#240
 # added the calls for, and the chapter runs it rather than describing
 # it. Two of the three lanes serve the handoff and the block passes
 # there. Windows does not, and the refusal is BY NAME: the runtime's
@@ -141,9 +141,9 @@ exit = 1
 stderr = ""
 stdout = "error: unsupported"
 retires = "the windows descriptor crossing (wolf-lang#235)"
-note = "bs30, 2026-09-07: `os_spawn_with` with a non-empty inherit set is the `unsupported` row on this host — a socket there is not a descriptor a parent can hand over by position — so §33.4's prefork block runs on linux and macOS and is refused here, by name."
+note = "wolf-book#8, 2026-09-07: `os_spawn_with` with a non-empty inherit set is the `unsupported` row on this host — a socket there is not a descriptor a parent can hand over by position — so §33.4's prefork block runs on linux and macOS and is refused here, by name."
 
-# CHAPTER 34'S WINDOWS ROWS (bs67, 2026-10-16). Signals, ids and the
+# CHAPTER 34'S WINDOWS ROWS (2026-10-16). Signals, ids and the
 # terminal are the surface Windows has least of, by the specification:
 # `[os.signal.platform]` makes `os_signal_send`, `os_signal_number`,
 # `os_signal_ignored` and `os_ppid` `unsupported` there after their shape
@@ -168,7 +168,7 @@ two meanings at once: invalid
 an id nobody holds: unsupported
 error: unsupported"""
 retires = "a windows `os_signal_send` / `os_signal_number` ([os.signal.platform])"
-note = "bs67, 2026-10-16: §34.2's `rows.lu`. The send's shape row answers first (`invalid` for two meanings at once), then the host (`unsupported`); `signal.number` is `unsupported` there too, and `?` makes it the documented process outcome."
+note = "wolf-book#81, 2026-10-16: §34.2's `rows.lu`. The send's shape row answers first (`invalid` for two meanings at once), then the host (`unsupported`); `signal.number` is `unsupported` there too, and `?` makes it the documented process outcome."
 
 [[refusal]]
 id = "book/ch34/s4"
@@ -177,7 +177,7 @@ exit = 1
 stderr = ""
 stdout = "error: unsupported"
 retires = "a windows `os_signal_send` ([os.signal.platform])"
-note = "bs67, 2026-10-16: §34.2's `alive.lu`. `os_signal_send` is `unsupported` on this host after its shape, by name."
+note = "wolf-book#81, 2026-10-16: §34.2's `alive.lu`. `os_signal_send` is `unsupported` on this host after its shape, by name."
 
 [[refusal]]
 id = "book/ch34/s5"
@@ -186,7 +186,7 @@ exit = 1
 stderr = ""
 stdout = "error: unsupported"
 retires = "a windows `os_ppid` and id reads ([os.proc.self], [os.proc.ids])"
-note = "bs67, 2026-10-16: §34.3's `who.lu`. `env.ppid` is `unsupported` on this host, so the first line never prints."
+note = "wolf-book#81, 2026-10-16: §34.3's `who.lu`. `env.ppid` is `unsupported` on this host, so the first line never prints."
 
 [[refusal]]
 id = "book/ch34/s7"
@@ -195,7 +195,7 @@ exit = 0
 stderr = ""
 stdout = "size: unsupported, keys: unsupported"
 retires = "a windows `os_term_size` / `os_term_chars` ([os.term])"
-note = "bs67, 2026-10-16: §34.3's `window.lu`. Every `[os.term]` call is `unsupported` on this host; the program handles the row and exits 0, and prints it."
+note = "wolf-book#81, 2026-10-16: §34.3's `window.lu`. Every `[os.term]` call is `unsupported` on this host; the program handles the row and exits 0, and prints it."
 
 [[refusal]]
 id = "ch34/ex34-7"
@@ -204,9 +204,9 @@ exit = 1
 stderr = ""
 stdout = "error: unsupported"
 retires = "a windows `os_signal_number` ([os.signal.platform])"
-note = "bs67, 2026-10-16: exercise 34-7. `signal.number` is `unsupported` on this host after its shape, so the first meaning's number ends the program."
+note = "wolf-book#81, 2026-10-16: exercise 34-7. `signal.number` is `unsupported` on this host after its shape, so the first meaning's number ends the program."
 
-# bs68, 2026-10-18: §34.5's two compiler-only programs, found by the
+# wolf-book#82, 2026-10-18: §34.5's two compiler-only programs, found by the
 # windows samples lane of PR #82 (run 39175460332, job 117817084098:
 # `book/ch34/s8: wolf run: exited Some(1), expected 0` and the same for
 # `book/ch34/s10`). The group calls and `os_set_pgid` are `unsupported`
@@ -222,7 +222,7 @@ exit = 1
 stderr = ""
 stdout = "error: unsupported"
 retires = "a windows `os_set_pgid` / `os_signal_send_group` ([os.term.group], [os.signal.send.group])"
-note = "bs68, 2026-10-18: §34.5's `groups.lu`. `os_set_pgid(0)` passes its shape and is `unsupported` on this host, and `?` makes it the documented process outcome before any line prints."
+note = "wolf-book#82, 2026-10-18: §34.5's `groups.lu`. `os_set_pgid(0)` passes its shape and is `unsupported` on this host, and `?` makes it the documented process outcome before any line prints."
 
 [[refusal]]
 id = "book/ch34/s10"
@@ -231,9 +231,9 @@ exit = 1
 stderr = ""
 stdout = "error: io"
 retires = "a windows `child()` ([os.signal.platform]); windows has no stops ([os.proc.poll])"
-note = "bs68, 2026-10-18: §34.5's `jobs.lu`. A listen for `child()` is `io` on this host (a console delivers only its own meanings), so the program ends at its first line, before it starts the child."
+note = "wolf-book#82, 2026-10-18: §34.5's `jobs.lu`. A listen for `child()` is `io` on this host (a console delivers only its own meanings), so the program ends at its first line, before it starts the child."
 
-# bs69, 2026-10-19: §34.6's two programs, found by the windows samples lane
+# wolf-book#85, 2026-10-19: §34.6's two programs, found by the windows samples lane
 # of PR #85 (run 39317769517, job 118283595542: `book/ch34/s11: wolf run:
 # exited Some(1), expected 0` and the same for `book/ch34/s12`). The
 # one-meaning dispositions and the end by a signal are `unsupported` on
@@ -251,7 +251,7 @@ nothing: invalid, two at once: invalid
 a fault meaning: unsupported
 error: unsupported"""
 retires = "a windows `os_signal_ignore_one` / `os_signal_send` ([os.signal.disp.one], [os.signal.platform])"
-note = "bs69, 2026-10-19: §34.6's `one.lu`. The shape rows answer first (`kill()`, `stop()`, 0 and two meanings are `invalid` on every host), then `os_signal_ignore_one` of a fault meaning is `unsupported` on this host, and the send to itself ends the program at its `?`."
+note = "wolf-book#85, 2026-10-19: §34.6's `one.lu`. The shape rows answer first (`kill()`, `stop()`, 0 and two meanings are `invalid` on every host), then `os_signal_ignore_one` of a fault meaning is `unsupported` on this host, and the send to itself ends the program at its `?`."
 
 [[refusal]]
 id = "book/ch34/s12"
@@ -261,9 +261,9 @@ stderr = ""
 stdout = """error: unsupported
 error: unsupported"""
 retires = "a windows `os_exit_signal` / `os_signal_number` ([os.signal.exit], [os.signal.platform])"
-note = "bs69, 2026-10-19: §34.6's `again.lu`. The child (the same program, re-executed) answers `os_exit_signal` `unsupported` and exits 1, its line on the stdout it shares with its parent; the parent reads that exit and ends at `signal.number`, `unsupported` on this host."
+note = "wolf-book#85, 2026-10-19: §34.6's `again.lu`. The child (the same program, re-executed) answers `os_exit_signal` `unsupported` and exits 1, its line on the stdout it shares with its parent; the parent reads that exit and ends at `signal.number`, `unsupported` on this host."
 
-# bs70, 2026-10-21: §34.7's and §34.8's programs, found by the windows samples
+# wolf-book#90, 2026-10-21: §34.7's and §34.8's programs, found by the windows samples
 # lane of the `tier all` dispatch at 2ffebe3 (run 39687320723, job
 # 119524671164: `book/ch34/s13: wolf run: exited Some(1), expected 0` and the
 # same for `book/ch34/s15` and `book/ch34/s16`). Windows has no fork
@@ -280,9 +280,9 @@ exit = 1
 stderr = ""
 stdout = "error: unsupported"
 retires = "a windows `os_fork` ([os.proc.fork])"
-note = "bs70, 2026-10-21: §34.7's `fork.lu`. The pipe is made (`os_pipe` serves every host); `os_fork` is `unsupported` on this host by name, and `?` makes it the documented process outcome before any line prints."
+note = "wolf-book#90, 2026-10-21: §34.7's `fork.lu`. The pipe is made (`os_pipe` serves every host); `os_fork` is `unsupported` on this host by name, and `?` makes it the documented process outcome before any line prints."
 
-# R-bs72-7: both machines handle a host row; this is not fork support.
+# Both machines handle a host row (wolf-book#93); this is not fork support.
 # The terminal LF is explicit because the graduation exception compares bytes.
 [[refusal]]
 id = "book/ch34/s14"
@@ -291,7 +291,7 @@ exit = 0
 stderr = ""
 stdout = "a task live: unsupported\nevery task joined: unsupported\n"
 retires = "a Windows fork ([os.proc.fork], [os.proc.fork.note])"
-note = "bs72: busy.lu catches both Windows unsupported rows and exits 0, unlike lupin's Unix refusal by name (v0.1.56 src/eval/builtin.rs:1676-1683, tests/fork_is79.rs), so neither machine forks on this host."
+note = "wolf-book#93: busy.lu catches both Windows unsupported rows and exits 0, unlike lupin's Unix refusal by name (v0.1.56 src/eval/builtin.rs:1676-1683, tests/fork_is79.rs), so neither machine forks on this host."
 
 [[refusal]]
 id = "book/ch34/s15"
@@ -300,7 +300,7 @@ exit = 1
 stderr = ""
 stdout = "error: io"
 retires = "a windows `resize()` listen and `os_signal_wait_fds` ([os.signal.platform], [os.signal.wait.fds])"
-note = "bs70, 2026-10-21: §34.8's `wait.lu`. A listen for `resize()` is `io` on this host (a console delivers only its own meanings), so the program ends at its first line, before the wait (which is `unsupported` there)."
+note = "wolf-book#90, 2026-10-21: §34.8's `wait.lu`. A listen for `resize()` is `io` on this host (a console delivers only its own meanings), so the program ends at its first line, before the wait (which is `unsupported` there)."
 
 [[refusal]]
 id = "book/ch34/s16"
@@ -309,7 +309,7 @@ exit = 1
 stderr = ""
 stdout = "error: unsupported"
 retires = "windows permission bits ([os.fs.create.mode]) and a directory's sync ([os.fs.sync])"
-note = "bs72, 2026-10-23: §34.8's `save.lu` runs on both machines on unix. On windows both wolf 0.2.35 and lupin 0.1.56 end at `fs_open_perm`, `unsupported` by name (no permission bits), creating nothing and never reaching `fs_sync_dir` (also `unsupported` there). Spec [os.fs.create.mode], [os.fs.sync]; lupin v0.1.56 tests/editor_calls_is79.rs::the_atomic_save_runs_whole."
+note = "wolf-book#93, 2026-10-23: §34.8's `save.lu` runs on both machines on unix. On windows both wolf 0.2.35 and lupin 0.1.56 end at `fs_open_perm`, `unsupported` by name (no permission bits), creating nothing and never reaching `fs_sync_dir` (also `unsupported` there). Spec [os.fs.create.mode], [os.fs.sync]; lupin v0.1.56 tests/editor_calls_is79.rs::the_atomic_save_runs_whole."
 
 [[transcript]]
 block = "book/ch34.md:264"

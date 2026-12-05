@@ -294,7 +294,7 @@ handler short, which is the second thing `init()` never gave you.
 
 ## Chapter batch
 
-**Exercise 22-8** *(design)*. Import cycles are errors (D32). A
+**Exercise 22-8** *(design)*. Import cycles are errors. A
 colleague argues the compiler should permit cycles and merely warn,
 citing a large codebase where breaking them means touching forty files.
 Argue wolf's side using what the rule *buys*, then concede the strongest
