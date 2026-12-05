@@ -1,4 +1,4 @@
-// Unit test for book/wolf-boot.js's root (bs56, wolf-book#66). The
+// Unit test for book/wolf-boot.js's root (wolf-book#66). The
 // file works out `path_to_root` from its own `src` attribute; a
 // cache-busting query string on that src (`wolf-boot.js?v=bd3484e`,
 // what wolf-web's build adds to every other book script) made the

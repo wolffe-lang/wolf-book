@@ -136,7 +136,7 @@ fn classify(argv: &[String]) -> Option<Verb<'_>> {
 /// Why a block was not replayed, and whether that is a fact about the
 /// BLOCK or about this HOST.
 ///
-/// The distinction is load-bearing for the declined ledger (bs41): a
+/// The distinction is load-bearing for the declined ledger: a
 /// block the unix lane replays and windows cannot is not a hole in the
 /// book, it is one third of the matrix standing down, and it must not
 /// want a declared row. A block nothing can replay anywhere is the
@@ -205,7 +205,7 @@ fn replayable(steps: &[Step]) -> std::result::Result<(), Decline> {
 /// because the line was drawn at the file, never because anything was
 /// missing. `lupin eval '…'` also has no file behind it and is NOT
 /// admitted here: an expression typed at a tool is the REPL lane's
-/// shape, and it waits for wolf-interp is08 with the four sessions that
+/// shape, and it waits for the wolf-interp REPL replay with the four sessions that
 /// open on a bare `$ lupin`.
 fn is_catalog_read(argv: &[String]) -> bool {
     matches!(classify(argv), Some(Verb::Wolf(args))
@@ -225,7 +225,7 @@ fn is_catalog_read(argv: &[String]) -> bool {
 /// with a bare `$ lupin` — needs something this module cannot conjure:
 /// an expression to type, a package on disk, or an interactive session.
 /// Those are counted and named, never silently unchecked, and since
-/// bs41 each also carries a DECLARED row in `samples-declined.toml`, so
+/// wolf-book#36 each also carries a DECLARED row in `samples-declined.toml`, so
 /// "not replayed" is a sentence someone wrote rather than a silence.
 ///
 /// `conform-run` is admitted here and was not before, because the thing
@@ -289,7 +289,7 @@ fn run_capture(mut cmd: Command) -> Result<(i32, String, String)> {
 /// The status a shell's `$?` reads for a command that ended (wolf-book#87).
 /// A console block is a shell transcript, so a command a signal ended is
 /// `128 + N`, as POSIX shells report it (XCU 2.8.2: greater than 128) and as
-/// bash, sh, dash and zsh print it (measured by bs70: 143 for an end by
+/// bash, sh, dash and zsh print it (measured by wolf-book#90: 143 for an end by
 /// TERM). What a shell says besides, such as bash's and dash's
 /// `Terminated` notice, is the shell's own and differs between shells, so
 /// the replay prints none, as it prints no prompt. A status with neither a
@@ -315,7 +315,7 @@ fn shell_status(status: std::process::ExitStatus) -> i32 {
 /// the rendered diagnostic on stderr. `principles/TWO-MACHINES.md` §6
 /// puts it in the tool's own terms — "it never executes anything" — and
 /// twenty-four corpus pages print the reader's half and nothing else,
-/// which is the right thing for a reader and was, until bs41, read by
+/// which is the right thing for a reader and was, until wolf-book#36, read by
 /// this module as a block it could not replay. It is not: it is a block
 /// whose stdout has a line in it that no page should ever carry. So the
 /// verdict line is dropped and the rest is compared byte-for-byte,
@@ -487,7 +487,7 @@ pub struct Report {
     /// the book's — reported by name, never silent.
     pub declared: Vec<String>,
     /// Blocks beside a program that is a `samples-pending.toml` row
-    /// (bs57): the pinned tools do not print the page's transcript yet,
+    ///: the pinned tools do not print the page's transcript yet,
     /// and the row's flip is what makes the byte-compare due. Reported
     /// by name, never silent, like the sample itself.
     pub pending: Vec<String>,
@@ -556,7 +556,7 @@ pub fn check(
             },
             None => block.program.as_ref(),
         };
-        // A book block beside a PENDING program (bs57): the page prints
+        // A book block beside a PENDING program: the page prints
         // the transcript the pinned tools will produce when the row's
         // feature lands, and today they produce something else by
         // definition. Named, not compared, and compared the day the row
@@ -825,7 +825,7 @@ mod tests {
         assert!(d.why.contains("not a solution"), "{}", d.why);
     }
 
-    /// bs41, wolf-book#29 §3: the catalog read is the one command with
+    /// wolf-book#36, wolf-book#29 §3: the catalog read is the one command with
     /// no file behind it that the corpus rule admits, and `lupin eval`
     /// — the other command with no file behind it — stays declined.
     #[test]
@@ -842,12 +842,12 @@ mod tests {
         assert!(!is_catalog_read(&words("lupin eval '1 + 1'").unwrap()));
     }
 
-    /// bs41, wolf-book#29 §1: a `conform-run` naming a solution in the
+    /// wolf-book#36, wolf-book#29 §1: a `conform-run` naming a solution in the
     /// directory is a run of that solution as far as this module is
     /// concerned. What made it look otherwise was a stream, not a verb.
     #[test]
     fn a_conform_run_naming_a_solution_is_admitted() {
-        let dir = std::env::temp_dir().join("bs41-console-rule");
+        let dir = std::env::temp_dir().join("wb-console-rule");
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("ex7-3.lu"), "fn main() -> !int { 0 }\n").unwrap();
         let probe = parse_steps("$ wolf conform-run ./ex7-3.lu\nerror[E1001]: …\n").unwrap();
@@ -886,7 +886,7 @@ mod tests {
     }
 
     /// A decline off the unix lane is a fact about the lane; a decline
-    /// the corpus rule makes is a fact about the block. bs41 keeps them
+    /// the corpus rule makes is a fact about the block. wolf-book#36 keeps them
     /// apart so the declined ledger balances on every host.
     #[test]
     fn an_off_lane_decline_is_marked_as_one() {
@@ -944,7 +944,7 @@ mod tests {
     // `process_group(0)`), or a program that asks about its own group
     // answers for whoever started the runner: §34.5's `groups.lu`, drafted
     // without leading a group, answered `invalid` in the replay inside the
-    // CI container (group 1) and `ok` under the sample run (bs68). The
+    // CI container (group 1) and `ok` under the sample run. The
     // replayed shell prints its pid and its process group; they must be
     // the same number, which is what leading a group of its own means.
     #[cfg(unix)]

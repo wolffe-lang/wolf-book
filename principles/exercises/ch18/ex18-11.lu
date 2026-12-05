@@ -1,7 +1,7 @@
 //! check: wolf-run(exit=0, stdout="A-B--A--A-B")
 //! phase: run
 // Exercise 18-11: an L-system expanded at compile time.
-// wolf-run lane, re-verified at the rp02 pin (2026-08-24): the compiler
+// wolf-run lane, re-verified at the `2ee7d8f` pin (2026-08-24): the compiler
 // executes the fold natively; lupin still declines `comptime fn` by design
 // (exit 4). Holds.
 comptime fn expand(axiom: str, steps: int) -> str {

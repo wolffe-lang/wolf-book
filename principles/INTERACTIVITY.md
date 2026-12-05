@@ -40,7 +40,7 @@ applies to widget copy, which is mostly labels and should stay deadpan.
 
 Five candidates, one per novel concept cluster. Each sketch fixes the
 concept, the manipulanda, the predict/observe contract, and the print
-fallback. bs00 builds none of them; the chapter sprints build them when
+fallback. The scaffolding sprint builds none of them; the chapter sprints build them when
 their chapter lands, against this contract.
 
 ### 2.1 Region-lifetime visualizer (chapter 8)
@@ -80,7 +80,7 @@ their chapter lands, against this contract.
 ### 2.3 Schedule explorer (chapter 17)
 
 - **Concept:** a schedule is a seed — deterministic exploration and
-  replay of interleavings, the is07 story.
+  replay of interleavings, the deterministic-scheduler story.
 - **Manipulanda:** two small tasks with three operations each; a seed
   field and a step button. Changing the seed reorders the interleaving;
   a "find failing" control walks seeds until the assertion breaks, then

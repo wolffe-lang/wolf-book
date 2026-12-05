@@ -1,14 +1,14 @@
 # Chapter 20 — Perf contracts: exercises
 
 Commands run from this directory; outputs are pasted from real runs.
-Two sets share this file since the bs18 re-draw of Part 4. The
+Two sets share this file since the `0f153cd` re-draw of Part 4. The
 printed set (20-1 through 20-4) belongs to the chapter as written:
 the language's own promises, the ledger, the floors and ratchets, the
 exceptions file. The contracts corpus (20-5 through 20-13, the old
 ch19 nine, renumbered with their subject) is UNPRINTED: it reasons
 about function-level contract attributes under a verifying compiler,
 and none exists: until wolf 0.2.22 the four attributes parsed and were
-verified by nothing (probed at the bs18 pins: `wolf run`, `wolf build`
+verified by nothing (probed at the `0f153cd` pins: `wolf run`, `wolf build`
 and lupin all executed a `#[noalloc]` function whose first line
 allocates, exit 0). Since 0.2.22 the compiler refuses them by name
 (E0817, "not implemented yet", naming wolf-lang#180), and since lupin
@@ -114,7 +114,7 @@ regression test for the method's arrival.
 One honesty governs this set, recorded when it was written: the four
 contract attributes are *verified* by nothing — the checker that
 proves them against WIR facts is I15's machinery (wolf-lang#180). At
-the bs18 pins they parsed and meant nothing. Since wolf 0.2.22 the
+the `0f153cd` pins they parsed and meant nothing. Since wolf 0.2.22 the
 attribute set is closed and the compiler refuses all four by name
 (E0817), so a program carrying one does not compile at all; since lupin
 0.1.46 the interpreter refuses them by name as well, where 0.1.45 read
@@ -124,7 +124,7 @@ do, which is why they can be written before it exists and printed
 only after.
 
 **Exercise 20-5** *(comprehension · pending — blocker: perf-contract
-verification (I15); owner: s24–s26 WIR fact sprints)*. `build` carries
+verification (I15); owner: the WIR fact sprints)*. `build` carries
 `#[noalloc]` and allocates a `List` on its first line. State what the
 verifying compiler must do with this program, then run it under
 today's tools and record what actually happens.
@@ -224,7 +224,7 @@ run ex20-8.lu` says "`noalloc` is not implemented yet". Read the two
 notes side by side and, since lupin 0.1.48, they name the same set in
 two spellings: the compiler lists `repr(c, packed)`, `repr(c,
 align(N))` and `section(".name")`, the interpreter `repr(c)` with
-`packed` or `align(N)` and `section` (is73 implemented them there,
+`packed` or `align(N)` and `section` (wolf-interp#199 implemented them there,
 wolf-interp#188, #190). Delete the attribute and both print 13. Before wolf 0.2.22 the compiler ran
 this too and claimed nothing, and until lupin 0.1.46 the interpreter
 did, printing 13, which proved the body computes a dot product and
@@ -264,7 +264,7 @@ the comment stays, and callers keep budgeting against fiction. The
 contract moves the claim into the signature where a checker can
 contradict it. Reconciliation: the old comment stated the *design*
 (I15, decided); today's `verdict: "fail(E0817)"` states the
-*implementation* (the WIR fact engine is s24–s26's deliverable, and
+*implementation* (the WIR fact engine is the WIR fact sprints' deliverable, and
 there is no checker). And the comment rotted in exactly the way it
 warned about: for as long as it said "VERIFIED", the compiler
 compiled the attribute and checked nothing, which is why 0.2.22

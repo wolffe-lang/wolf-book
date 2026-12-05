@@ -69,7 +69,7 @@ fn render_web(root: &Path) -> Result<()> {
 /// the page arrives with no sidebar and no styles. mdBook's answer is
 /// `<base href>` from `site-url`, and book.toml sets `/book/` — but
 /// lupp.us sends `base-uri 'none'`, under which a browser ignores
-/// `<base>` entirely (bs55, measured on three engines). So every
+/// `<base>` entirely (wolf-book#65, measured on three engines). So every
 /// relative `href`/`src` on this one page is written absolute under the
 /// site path; `<base>` stays for any host that honours it.
 fn root_the_404(out: &Path, site: &str) -> Result<()> {
@@ -113,7 +113,7 @@ pub fn absolutize(html: &str, site: &str) -> String {
 /// under `script-src 'self'`, which refuses them, and three in the
 /// theme did not run there for months — the sidebar's links 404ed from
 /// every page one directory down, and the sidebar said "open" while it
-/// was drawn closed (bs55). A script belongs in a same-origin file.
+/// was drawn closed. A script belongs in a same-origin file.
 fn check_no_inline_scripts(out: &Path) -> Result<()> {
     let mut pages = Vec::new();
     collect_html(out, &mut pages)?;
@@ -167,7 +167,7 @@ pub fn inline_scripts(html: &str) -> usize {
 
 /// The book's one home. GitHub Pages served a full copy at
 /// `wolffe-lang.github.io/wolf-book/` without the site's headers, so it
-/// could not show a reader what lupp.us shows (bs55); it now answers
+/// could not show a reader what lupp.us shows; it now answers
 /// every old address with a redirect to the same path here.
 pub const HOME: &str = "https://lupp.us/book/";
 
@@ -400,7 +400,7 @@ fn hrefs(html: &str) -> Vec<String> {
 
 pub struct TocEntry {
     pub part: Option<String>,
-    #[allow(dead_code)] // structural; the PDF outline will want it (bs11)
+    #[allow(dead_code)] // structural; the PDF outline will want it
     pub title: String,
     pub path: PathBuf,
 }
@@ -522,7 +522,7 @@ fn render_pdf(root: &Path, require: bool) -> Result<()> {
     let status = std::process::Command::new(&typst)
         .arg("compile")
         // The memory diagrams are set from `book/diagrams/` by an
-        // absolute path under the repository (bs62), and typst reads no
+        // absolute path under the repository, and typst reads no
         // file outside its root.
         .arg("--root")
         .arg(root)
@@ -633,7 +633,7 @@ fn markdown_to_typst(wolf: &Grammar, content: &str) -> Result<String> {
     for seg in segments(content) {
         match seg {
             Segment::Fence(f) if crate::diagrams::svg_for_info(f.info.trim()).is_some() => {
-                // A memory diagram (bs62): the same SVG the web edition
+                // A memory diagram: the same SVG the web edition
                 // shows, set by typst as vector art.
                 let svg = crate::diagrams::svg_for_info(f.info.trim()).unwrap_or_default();
                 let _ = writeln!(
@@ -645,7 +645,7 @@ fn markdown_to_typst(wolf: &Grammar, content: &str) -> Result<String> {
             }
             Segment::Fence(f) => {
                 // The same taxonomy the web render classes fences with
-                // (dialects.rs, rp03): the PDF sets each dialect in its
+                // (dialects.rs, `5927a7b`): the PDF sets each dialect in its
                 // own labeled frame; directives never reach the page —
                 // the label is their reader-facing spelling.
                 let classified = parse_fence_info(f.info.trim())
@@ -699,7 +699,7 @@ fn memfig_width_pt(svg_rel: &str) -> Result<u32> {
     Ok((w * 3 / 4).min(410))
 }
 
-/// rp03's visual regression guard, run by `render all`: every declared
+/// `5927a7b`'s visual regression guard, run by `render all`: every declared
 /// dialect must appear with its distinct marker on both renders. The
 /// Notation page is the fixture — it demonstrates each dialect — so a
 /// render refactor that collapses the dialects, or a Notation edit that
@@ -827,7 +827,7 @@ fn typst_prose(text: &str) -> String {
             // The web edition's section anchors are the print edition's
             // labels, and they are the same decision: `preprocess`
             // owns the rule (`8.4 Title` → id `8.4`) and both renders
-            // read it. Until bs26 only mdBook ran it, so the `{#id}`
+            // read it. Until `d53dc53` only mdBook ran it, so the `{#id}`
             // branch below was reachable from explicit ids alone and
             // no heading in the book carried one — which meant the
             // print edition had nothing to cross-reference TO.
@@ -989,7 +989,7 @@ fn typst_spans(line: &str) -> String {
                 rest = &after[end + 2..];
                 // Typst ends an embedded `#expr` at a `;` and swallows
                 // it, so "a `List`; a `str`" printed "a List a str" in
-                // every PDF until bs62 saw it in chapter 7's table: the
+                // every PDF until wolf-book#74 saw it in chapter 7's table: the
                 // semicolon after inline code is escaped.
                 if let Some(r) = rest.strip_prefix(';') {
                     out.push_str("\\;");

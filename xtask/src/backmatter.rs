@@ -27,7 +27,7 @@ pub struct Printed {
 /// milestone checkpoints instead of answers) and chapter 32 sets none.
 /// The range runs past both because chapters 33 and 34 arrived after them
 /// and took the next free numbers rather than moving any (TOC.md
-/// §Deltas, bs30, bs67); the `is_file` guard below is what skips 31 and
+/// §Deltas, wolf-book#8, wolf-book#81); the `is_file` guard below is what skips 31 and
 /// 32.
 const SOLUTION_CHAPTERS: std::ops::RangeInclusive<u32> = 1..=34;
 

@@ -1,14 +1,14 @@
 //! `cargo xtask tiers [--check]` — the EXERCISES-INDEX tier column,
-//! generated from the corpus (ruling #40, wolf-book#43).
+//! generated from the corpus (wolf-book#43).
 //!
 //! The column means **which machines executed the program**, and the
 //! runner already decides that from each file's `//! check:` head:
 //! `samples.rs` gates a `run(…)` file on both machines (`RUN_IS_BOTH`),
 //! a `lupin-run(…)` file on the interpreter alone, a `wolf-run(…)` file
 //! on the compiler alone, and a `fail(…)` or `audit(…)` file on the
-//! compiler's static verdict alone. Until bs61 the column was typed by
+//! compiler's static verdict alone. Until wolf-book#73 the column was typed by
 //! hand and meant something else on 168 of its 237 rows with a program
-//! (bs45 counted the largest class at 136 rows: `run(…)` files tiered
+//! (wolf-book#46 counted the largest class at 136 rows: `run(…)` files tiered
 //! `run (lupin)`). Now it is read off the heads, and `--check` fails CI
 //! on any row that says otherwise.
 //!
@@ -301,7 +301,7 @@ fn package_owners(base: &Path) -> Result<BTreeMap<String, String>> {
 /// A package is a visible directory holding at least one `.lu`. The
 /// runner leaves a `.lu-cache/` of built binaries in every chapter it
 /// compiles, and that is not an exercise anyone answers (found at the
-/// bs61 head gate: `tiers --check` refused `appx/.lu-cache/` after
+/// wolf-book#73 head gate: `tiers --check` refused `appx/.lu-cache/` after
 /// `cargo xtask samples` had run in the same checkout).
 fn is_package(dir: &Path) -> bool {
     let hidden = dir
@@ -649,7 +649,7 @@ $ lupin leak/main.lu\n\
 Solution. `ch22/wordcount/` — the entry:\n\
 **Exercise 22-13** *(x)*. Run `wordcount/main.lu` twice.\n";
         assert_eq!(sections(master).len(), 3);
-        let dir = std::env::temp_dir().join(format!("bs61-pkg-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wb-pkg-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         for pkg in ["wordcount", "leak"] {
             std::fs::create_dir_all(dir.join("ch22").join(pkg)).unwrap();
@@ -682,7 +682,7 @@ Solution. `ch22/wordcount/` — the entry:\n\
 
     #[test]
     fn a_build_cache_is_not_a_package() {
-        let dir = std::env::temp_dir().join(format!("bs61-cache-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wb-cache-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("appx/.lu-cache/bin")).unwrap();
         std::fs::write(dir.join("appx/.lu-cache/bin/exB-1"), "ELF").unwrap();

@@ -36,7 +36,7 @@ No feature is described as if it exists when it does not. Held chapters
 and held sections say so on their own pages, in the present tense, with
 no schedule. Deferral language, sprint identifiers, and scaffold output
 are absent from reader-facing text; `principles/TONE.md` §Tense
-discipline is the rule and `docs/audit/promissory-prose-audit.md` is the
+discipline is the rule and the promissory-prose audit (`937e88f`, in the history) is the
 standing ledger.
 
 Which machine ran it is part of the same honesty. A `run(…)` fence

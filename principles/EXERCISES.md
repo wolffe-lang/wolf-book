@@ -3,7 +3,7 @@
 Exercises are how the reader finds out whether the chapter happened to
 them. This document fixes their numbering, density, taxonomy, and
 solutions policy, then proves the doctrine on real content: §5 is the
-complete exemplar batch for the bs01–bs02 material — every exercise
+complete exemplar batch for the Part 1 material — every exercise
 written, every solution program on disk under `principles/exercises/`,
 every claimed output pasted from a real run.
 
@@ -46,7 +46,7 @@ parenthetical form.
 K&R style, per chapter: **Exercise 3-2** is the second exercise of
 chapter 3. Numbers are stable once published — a retired exercise leaves
 a tombstone, not a renumbering. Chapter 7 is the one exception, taken
-once and on the record at bs52: it printed chapter 4's 4-3 and 4-4 in
+once and on the record at wolf-book#62: it printed chapter 4's 4-3 and 4-4 in
 §7.4 and §7.5 and chapter 5's old 5-9 and 5-10 as 7-17 and 7-18 in §7.8,
 ahead of 7-12, so a reader met 7-4, 4-3, 7-6, 4-4, 7-7. The chapter was
 renumbered in order of appearance, and its master's header carries the
@@ -71,7 +71,7 @@ tier, and `EXERCISES-PENDING.md` is the honest list of the ones whose
 blocking features have not landed, each named with its blocker and
 owner. Of the 354, 256 carry a run tier — 238 of them a solution
 program whose `//! check:` head says which machines CI runs it on, the
-column `cargo xtask tiers` generates (ruling #40), and 18 a tier
+column `cargo xtask tiers` generates, and 18 a tier
 written by hand with no `.lu` behind it; 83 are discussion solutions,
 9 live in a REPL transcript, and 6 are pending.
 
@@ -101,12 +101,12 @@ generated from these files by `cargo xtask backmatter`). An exercise
 whose section is held is not printed, and an unprinted exercise
 publishes no solution: the answer to a question the reader was never
 asked is repo bookkeeping. Solution programs are ordinary
-samples: extracted by the bs00 pipeline, executed in CI, snapshot-checked
+samples: extracted by the scaffolding sprint's pipeline, executed in CI, snapshot-checked
 where they show diagnostics. A solution that stops compiling fails the
 book's build — solutions rot first, so they are wired to the same alarm
 as everything else.
 
-The one exception, narrowed (bs10): **the solo — chapter 31, `logden`**
+The one exception, narrowed: **the solo — chapter 31, `logden`**
 — publishes milestone checkpoints, not solutions. A project with an
 answer key is a tutorial; the checkpoints give the reader diffable
 safety nets instead.
@@ -136,7 +136,7 @@ A solution's *program* has been executed since the corpus existed. The
 *output these pages paste* was compared against nothing, and that is a
 different guarantee with a different failure. Exercise 22-13 carried a
 stale toolchain stamp and two wrong interface hashes through a green
-build at the v0.2.10 pin bump, found by a grep. bs38 then replayed the
+build at the v0.2.10 pin bump, found by a grep. wolf-book#28 then replayed the
 corpus for the first time and found seven more, none of which a pin had
 touched: four deadlock rosters naming byte offsets and line numbers that
 moved when their files grew a header comment, a float that never
@@ -151,13 +151,13 @@ are byte-compared against what the tools said. The blocks admitted are
 **a plain run of a solution** — a `lupin` or `wolf` command naming a
 `.lu` that exists in the exercise directory, the `wolf --explain E…`
 that reads the catalog, and the `echo $?` that reads the exit the
-previous command produced. Measured at bs38: **236 console blocks across
+previous command produced. Measured at wolf-book#28: **236 console blocks across
 31 pages, 188 replayed, 48 declined and named in the CI log.** Measured
-at bs41, after the two classes below came in: **216 replayed, 20
+at wolf-book#36, after the two classes below came in: **216 replayed, 20
 declined, and each of the twenty declares itself** in
 `samples-declined.toml`.
 
-#### What bs41 took, and what the corpus's `conform-run` really was
+#### What wolf-book#36 took, and what the corpus's `conform-run` really was
 
 wolf-book#29 read the 24 `conform-run` blocks as wanting the book's
 `diagnostic,from(id)` lane, on the grounds that `conform-run` is not a
@@ -197,7 +197,7 @@ explain text itself. It closed on the first replay: `--explain E1012`'s
 last sentence had moved and chapter 8's page still had the old one.
 
 **The first replay of the 28 found 8 drifted**, on a corpus whose plain
-runs had already been swept at bs38. Seven were `wolf conform-run`
+runs had already been swept at wolf-book#28. Seven were `wolf conform-run`
 pages and one was an `--explain` page, and they sort into two kinds. Two
 (appendix C-2, exercise 7-3) dropped a `warning[W1003]` the compiler
 prints above the error the exercise is about. Three (exercise 13-3's
@@ -215,7 +215,7 @@ claim about what a tool says, and the whole of it is the claim.
 
 A declined block is reported by name with what a replay of it would
 need, because a number in a log is not a check but it is the difference
-between a known hole and an invisible one. Since bs41 each also carries
+between a known hole and an invisible one. Since wolf-book#36 each also carries
 a row in **`samples-declined.toml`**, the third member of the ledger
 family — `samples-pending.toml` says "not yet, anywhere",
 `samples-os.toml` says "not here, and here is exactly what here says",
@@ -246,22 +246,22 @@ declared-row line counts each class; the rows themselves, in
 
 - **A file or a project the corpus does not hold.** ch01's `hello.lu`
   is the one file genuinely missing, and its transcript also wants a
-  warm build cache a fixture cannot carry. ch22's D32 demonstration is
+  warm build cache a fixture cannot carry. ch22's directory-module demonstration is
   not a missing file at all: an unmarked `widest.lu` joining `sum.lu`'s
   module cannot be staged, because a corpus file carries `//! check:`
   and so stands alone. ch23's `wolf tree`/`wolf why` arms and ch24's
   `wolf update` with `wolf audit --ci` want the corpus rule to admit a
   `--dir` package, and `samples/pkg/` already holds both packages. ch26's
   `count.lu` wants the `Verb::Local` widening first and its fixture
-  second. bs44 closed the other three of this class, 22-13's `tokens`
+  second. wolf-book#41 closed the other three of this class, 22-13's `tokens`
   block and the two `main.lu` prompts, which had named paths from the
   wrong directory rather than files nobody checked in.
 - **Something to type.** Four REPL sessions that open with a bare
   `$ lupin`, and three `lupin eval '…'` blocks: two in chapter 2's file
-  and exercise 2-1's in this file, which bs47 put inside the walk. The
-  REPL half is `pending(is08)` and already counted there. The `eval`
+  and exercise 2-1's in this file, which wolf-book#47 put inside the walk. The
+  REPL half is `pending` and already counted there. The `eval`
   blocks would replay today under a rule that admitted any command with
-  no file behind it; bs41 drew that rule at `wolf --explain` alone and
+  no file behind it; wolf-book#36 drew that rule at `wolf --explain` alone and
   left them, because an expression typed at a tool is the REPL lane's
   shape and belongs with the sessions it is spelled like, not with a
   catalog read. They are the cheapest blocks left in the corpus.
@@ -903,7 +903,7 @@ b=-1
 
 The doctrine says writing exercises is an audit. Writing these 26 filed
 the following (real findings, from the runs above; they become
-`book-audit` issues when the bs01 issue machinery exists):
+`book-audit` issues when the chapters 1–2 pass's issue machinery exists):
 
 1. **lupin dispatches bare variant patterns as binders.** A `match` arm
    whose pattern is a bare variant name (`Empty =>`) matches *any*
@@ -978,10 +978,10 @@ chapters is a defect.
   domains, at most one domain per chapter: temperature table (ch1),
   run-length coder (ch2), calendar arithmetic (ch4), RPN calculator
   (ch6, with head-style row handling), LCS diff (ch7), LRU cache and
-  room graph (ch8), pipeline (ch10), worker pool (ch11), message
-  router (ch12), grep-lite and n-body step (ch13), mailbox service
-  (ch14), supervisor-in-miniature (ch15), maze in a region (ch16),
-  L-system table (ch18), saxpy kernel (ch21).
+  room graph (ch8), pipeline, worker pool, message
+  router, grep-lite and n-body step, mailbox service
+ , supervisor-in-miniature, maze in a region,
+  L-system table, saxpy kernel.
 - **The coreutils vein** — used sparingly and made wolfish, budget
   four for the whole book, all four spent: uniq (5-6, order plus
   tally), head (6-7, error rows), wc (8-16, regions for line storage),

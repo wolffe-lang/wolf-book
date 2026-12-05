@@ -2,7 +2,7 @@
 
 Commands run from this directory; outputs are pasted from real runs.
 No exercise in this chapter is pending any more: the two rows that were
-— 13-1 and 13-6, both `par`'s — flipped at the bs50 pin bump, when
+— 13-1 and 13-6, both `par`'s — flipped at the wolf-book#59 pin bump, when
 wolf 0.2.15 and lupin 0.1.37 both grew `par`, and their manifest rows
 were removed in the same commit range that wrote §13.1. Nothing below
 shows an output that was not produced.

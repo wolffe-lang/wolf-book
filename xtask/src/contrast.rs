@@ -8,7 +8,7 @@
 //! which compiles the code, runs its assertions, and proves the printed
 //! claims about it.
 //!
-//! The C dialect (bs10) works the same way with a different shape,
+//! The C dialect works the same way with a different shape,
 //! because a C program has no `#[test]` to carry its own assertions. The
 //! projects part sets three tools beside their K&R ancestors, so those
 //! ancestors are vendored as `.c` files, compiled with `-std=c99 -Wall
@@ -158,7 +158,7 @@ struct CRunBlock {
     text: String,
 }
 
-/// The `c-run` dialect (bs10): a C twin's run, printed in the book's
+/// The `c-run` dialect: a C twin's run, printed in the book's
 /// console shape and bound by name to a case in `cases.toml`. The
 /// transcript is entirely derivable from the case — the prompt from the
 /// file stem and argv, the body from the asserted streams — so the book's
@@ -233,7 +233,7 @@ fn expected_transcript(case: &CCase) -> Vec<String> {
 
 // ------------------------------------------------------------------- C
 //
-// The projects part's side-by-sides (bs10). A C twin is an ORIGINAL
+// The projects part's side-by-sides. A C twin is an ORIGINAL
 // program written in K&R's idiom and attributed in prose and in
 // PERMISSIONS.md; the machinery here is what makes the attribution
 // honest, because it proves the twin is a program that runs and not a

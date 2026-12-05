@@ -53,11 +53,11 @@ fn diff(a: List[str], b: List[str]) -> List[Edit] {
 }
 fn main() -> !int {
     var old = List[str]()
-    (mut old).push("host = kasumi")
+    (mut old).push("host = example.org")
     (mut old).push("port = 80")
     (mut old).push("user = ada")
     var new = List[str]()
-    (mut new).push("host = kasumi")
+    (mut new).push("host = example.org")
     (mut new).push("port = 8080")
     (mut new).push("user = ada")
     (mut new).push("log = on")

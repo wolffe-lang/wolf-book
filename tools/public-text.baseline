@@ -1,0 +1,24 @@
+# public-text baseline: known internal references, per file, as counts of word digests.
+# It may only shrink. After a cleanup: python3 -I tools/check-public-text --shrink
+2	d34beeb70cdd	book/ch02.md
+1	ff521c8648fd	book/ch02.md
+1	40ba25ddfe4d	book/ch03.md
+2	802f83fa8e5d	book/ch03.md
+1	8c3456a7506c	book/ch03.md
+1	1d7aaccdd203	book/ch05.md
+2	40ba25ddfe4d	book/ch05.md
+3	802f83fa8e5d	book/ch05.md
+1	8c3456a7506c	book/ch05.md
+2	b80f9ab91549	book/ch05.md
+3	d1b56903519d	book/ch05.md
+1	d34beeb70cdd	book/ch05.md
+2	ff521c8648fd	book/ch05.md
+2	d34beeb70cdd	book/ch18.md
+1	0675ebf8b473	print/fonts/LICENSE-XCharter.txt
+1	2b8cd6d51139	print/fonts/LICENSE-XCharter.txt
+1	d34beeb70cdd	samples-os.toml
+1	40ba25ddfe4d	wolf-toolchain.toml
+3	802f83fa8e5d	wolf-toolchain.toml
+1	8c3456a7506c	wolf-toolchain.toml
+2	b80f9ab91549	wolf-toolchain.toml
+1	ff521c8648fd	wolf-toolchain.toml

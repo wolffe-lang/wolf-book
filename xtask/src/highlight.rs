@@ -94,7 +94,7 @@ const SCOPE_CLASSES: &[(&str, &str)] = &[
     // `'a'` beside `"a"` reads as the same kind of thing. It MUST stay
     // below `constant.character.escape`: prefix matching is first-hit,
     // and an escape inside a string keeps the bronze that sets it off
-    // from the green around it (bs24, the wolf-lsp c97b81c pin).
+    // from the green around it (`520c065`, the wolf-lsp c97b81c pin).
     ("constant.character", "hl-string"),
     ("constant.other.format-spec", "hl-number"),
     ("constant.language", "hl-kw"),
@@ -379,7 +379,7 @@ mod tests {
 
     /// A char literal is green; an escape INSIDE a string stays bronze.
     /// The two scopes share a prefix, so the order in `SCOPE_CLASSES`
-    /// is the whole contract (bs24).
+    /// is the whole contract.
     #[test]
     fn char_literal_is_string_green_but_escapes_stay_bronze() {
         assert_eq!(
@@ -392,7 +392,7 @@ mod tests {
         );
     }
 
-    /// The pinned grammar knows `char` and the `'…'` literal; bs13's
+    /// The pinned grammar knows `char` and the `'…'` literal; the a900b8c re-verify's
     /// pin knew neither, and every char in the book painted as ink.
     #[test]
     fn char_type_and_char_literal_paint() {

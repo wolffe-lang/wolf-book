@@ -1,8 +1,0 @@
-fn main() -> !int {
-    os_signal_listen(0) else |e| {
-        print("an empty set: {e}")
-    }
-    os_signal_listen(1)?
-    print("listened")
-    0
-}

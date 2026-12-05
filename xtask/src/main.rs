@@ -1,4 +1,4 @@
-//! wolf-book xtask — the book's build system (bs00).
+//! wolf-book xtask — the book's build system.
 //!
 //! Commands, per DESIGN.md §4:
 //!   samples            extract + execute every code sample (corpus + book)

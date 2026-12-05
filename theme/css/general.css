@@ -1,4 +1,4 @@
-/* The Wolf Book — page typography (bs00, DESIGN.md §1).
+/* The Wolf Book — page typography (the scaffolding sprint, DESIGN.md §1).
  * The page looks like a well-set printed page that happens to live in
  * a browser: white ground, black serif text, one measure, no chrome. */
 
@@ -126,7 +126,7 @@ pre > code {
 /* The seven dialects are visually distinguishable (DESIGN.md §2):
    label + left accent + ground tint. The rules live in the GENERATED
    highlight.css, derived from the one taxonomy table in
-   xtask/src/dialects.rs — never hand-kept here (rp03). */
+   xtask/src/dialects.rs — never hand-kept here. */
 
 /* ---- Tables: bookish rules, no zebra ---- */
 
@@ -166,7 +166,7 @@ img, video {
     max-width: 100%;
 }
 
-/* A memory diagram (bs62): the SVG `cargo xtask diagrams` draws from the
+/* A memory diagram: the SVG `cargo xtask diagrams` draws from the
    interpreter's place trace, a static image on its own ground. */
 figure.memory-diagram {
     margin: 1.2em 0 1.4em;
