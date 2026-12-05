@@ -2,7 +2,7 @@
 
 Commands run from this directory; outputs are pasted from real runs.
 The honesty that heads the chapter heads its exercises: semantic claims
-run today under lupin; *measured* claims wait for s44's rigs, and no
+run today under lupin; *measured* claims wait for wolf-lang `8e6216b`'s rigs, and no
 number below pretends otherwise. Arithmetic the reader can do by hand
 is the point of half this set — the performance argument of this
 chapter is mostly counting, and counting is checkable.
@@ -153,7 +153,7 @@ name what each would take. Which of the three would you *bet against*
 ever closing, and why is printing that row still the right call?
 
 Solution (discussion): `memcpy-small` closes most plausibly — inlining
-thresholds and a builtin lowering are ordinary mid-end work (s42's
+thresholds and a builtin lowering are ordinary mid-end work (wolf-lang `c055bf8`'s
 territory). `bitrev-perm` is a pattern-match away *if* the idiom is
 recognizable, which autovectorizers hit and miss on; call it even
 money. `strchr-16` is the bet-against: glibc's version is
@@ -167,7 +167,7 @@ from an admission into a work item with a date.
 ## Chapter batch
 
 **Exercise 21-8** *(comprehension · pending — blocker: bench rigs and
-CI perf gates; owner: s44-perf-validation)*. When the rigs land: run
+CI perf gates; owner: the perf-validation work)*. When the rigs land: run
 the saxpy comparison from 21-1/21-2 — wolf against `clang -O2`, with
 and without `restrict` on the C side — and read the three-way result
 against your 21-1 answer. The C-without-`restrict` column is the

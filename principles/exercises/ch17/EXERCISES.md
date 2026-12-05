@@ -197,11 +197,11 @@ command, which is the difference between a bug report and an anecdote.
 The chapter ships three sections and this is not one of them: fault
 injection has no surface at the pin, so the stem below is written,
 its baseline program runs in the corpus, and neither is printed in
-`book/ch17.md`. See TOC.md §Deltas, bs07 (ch17's sections).
+`book/ch17.md`. See TOC.md §Deltas, the chapters 14–17 pass (ch17's sections).
 
 **Exercise 17-6** *(comprehension · pending — blocker: `--chaos`
 fault injection at declared effect points; owner:
-s36-deterministic-scheduler)*. `fetch` declares its effect point: a
+the deterministic-scheduler work)*. `fetch` declares its effect point: a
 `recv` that can fail into the `Lost` tag. Under chaos testing the
 runtime injects that failure on schedule-chosen runs. State what
 outputs a chaos campaign over this program must produce (both of
@@ -242,7 +242,7 @@ v=41
 ```
 
 The baseline runs and is pinned by the directive header; the
-injection half waits on s36.
+injection half waits on wolf-lang `9c337ba`.
 
 (The refusal is quoted in prose rather than pasted as a transcript
 because the rest of what the argument parser prints is a usage line

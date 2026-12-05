@@ -4,10 +4,10 @@ Seven exercises. Programs are in this directory; commands are as run from
 here, and every output below is pasted from a real run at the pins in
 `wolf-toolchain.toml`. This chapter's programs were the compiler's — the
 project reads files, and the reference interpreter had no filesystem by
-design — and that ended at lupin 0.1.36, whose fs tier (is48) runs
+design — and that ended at lupin 0.1.36, whose fs tier runs
 every one of them. The three solution programs that carried
 `wolf-run(…)` directives graduated to `run(…)` as reported FLIPs at
-bs46, and the chapter's last bare fence took `run(…)` at bs49. The
+wolf-book#51, and the chapter's last bare fence took `run(…)` at wolf-book#54. The
 transcripts below stay `wolf build` and a binary by choice, for the
 reason §30.3 gives.
 

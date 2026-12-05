@@ -125,9 +125,9 @@ is a fate, and the trap is what reports fates.
 
 **Exercise B-10** *(comprehension · pending — blockers: `race` needs
 the dynamic race machine observing a real conflict under exploration
-(owner: s36-deterministic-scheduler and the interp's conc machine);
+(owner: the deterministic-scheduler work and the interp's conc machine);
 `alloc-contract` needs the wolf_rt quarantine allocator (owner:
-s23-memory-conformance / wolf_rt))*. The two kinds this appendix
+the memory-conformance work / wolf_rt))*. The two kinds this appendix
 cannot yet demonstrate. State, from the table's own definitions, what
 each would require a program to do, and why today's tools decline.
 
@@ -138,7 +138,7 @@ race-free as observed (the store-buffer litmus runs deterministically
 because closures capture by copy; its own header expects the *static*
 rejection E1101, also pending). `alloc-contract` is the debug
 quarantine allocator's fault kind — MTE-style tags, retag on free —
-whose hooks are stubbed until s23's machinery lands. Both rows stand
+whose hooks are stubbed until the memory-conformance machinery lands. Both rows stand
 in Appendix B with their clauses; the corpus holds the headers and
 CI holds the appointment.
 

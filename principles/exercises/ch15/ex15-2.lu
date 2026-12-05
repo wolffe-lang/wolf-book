@@ -8,9 +8,9 @@
 // implementation-specified status" when that domain dies abnormally.
 // lupin says 1, the compiled binary says 121, and [conf.trap.exit]
 // rules that conforming tools compare the outcome class and never the
-// number. This file read `run(exit=1)` until bs46 and was scored green
+// number. This file read `run(exit=1)` until wolf-book#51 and was scored green
 // on the compiler without ever compiling there (E0402 on the one-arg
-// `link` until s157), which is how the wrong claim survived.
+// `link` until wolf-lang#358), which is how the wrong claim survived.
 fn boom() -> !int { Bad }
 fn main() -> !int {
     let w = spawn proc boom()

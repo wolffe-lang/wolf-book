@@ -26,7 +26,7 @@ automatically to downstreams; MVS (chapter 23) removes the automatic
 part, since a new version reaches you when you raise a minimum, as a
 reviewable diff. Residue: you can still raise it without reading.
 Execution. Install scripts ran arbitrary code on every fetching
-machine; the covenant deletes the phase (D33: no scripts), and the
+machine; the covenant deletes the phase (no scripts), and the
 comptime sandbox refuses ambient reach at build time (24-4, 24-5
 below). Residue: *runtime* malice in code you call remains possible,
 which is what capabilities are for. Concealment. The payload hid in
@@ -172,7 +172,7 @@ run time on your machines with your network.
 **Exercise 24-7** *(design)*. Pick the strongest real case against
 the covenant: a widely-needed C library whose build is a thicket of
 `./configure` feature detection (the class §24.4 names as what v1
-cannot vendor). The maintainer of a wolf wrapper asks for "one
+cannot vendor). The author of a wolf wrapper asks for "one
 escape hatch: a sandboxed build script, network off, fs jailed to
 the package directory." Argue the refusal, then state what the
 covenant's answer costs this maintainer in practice and why the line
@@ -187,8 +187,8 @@ enough to keep the covenant's promises (no host probes, no
 environment reads) breaks `./configure` anyway, because host-probing
 is that program's entire method; the hatch would be both dangerous
 and useless. Determinism: feature detection's *output* depends on
-the build host by design, which is the reproducibility hole D33
-closed. The real cost lands on the maintainer: they must pre-build
+the build host by design, which is the reproducibility hole the no-scripts rule
+closed. The real cost lands on the author: they must pre-build
 artifacts per target (chapter 9's membrane consumes them), or
 translate the feature matrix into declared target metadata by hand.
 That is genuine, unglamorous work, borne by the few. The line holds because

@@ -9,8 +9,8 @@ transcripts are compiled rather than interpreted. `count` reads files,
 and until lupin 0.1.36 the reference interpreter had no filesystem — it
 declined the effect rather than mocking it — so the transcripts for
 anything touching `fs_read_text` are `wolf build` runs. The fs tier
-landed at is48 and those programs run on the interpreter too now. The
-transcripts stay compiled by choice, taken at bs49: the chapter sets a
+landed at wolf-interp#109 and those programs run on the interpreter too now. The
+transcripts stay compiled by choice, taken at wolf-book#54: the chapter sets a
 built C program beside a wolf one, and the fair comparison is two
 binaries. Every program fence in the chapter carries `run(…)`, so CI
 executes each on both machines, and the console blocks hold the

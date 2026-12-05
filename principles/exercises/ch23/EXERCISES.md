@@ -8,7 +8,7 @@ hand; they are correct and they are **not printed**, because §23.2 is
 held — no manifest a reader can write makes the resolver choose
 between two versions of anything at this pin, and homework for a
 section that does not exist is homework nobody assigned (TOC.md
-§Deltas, bs09). 23-7 keeps its pending row.
+§Deltas, the chapters 22–25 pass). 23-7 keeps its pending row.
 
 ## §23.1 — `wolf.pkg` is data
 
@@ -33,7 +33,7 @@ of those two answers required reading anything other than this file?
 
 Solution: to the building machine, nothing beyond compilation, and
 that answer needed no reading at all: the manifest is data, there is
-no script section to audit, and D33 means no other file can smuggle
+no script section to audit, and the no-scripts rule means no other file can smuggle
 one in. To the running machine, the manifest declares no
 `capabilities`, which is the empty set, so no `net`, no `fs`, no
 `env`; chapter 24 covers what enforces that. The second answer needed
@@ -148,8 +148,8 @@ tree.
 ## §23.4 — Script mode, demystified
 
 **Exercise 23-7** *(comprehension · pending — blocker: a script's
-frontmatter dependencies have no spelling; owner: s51-package-manager
-with s31-driver-v0 — written, not printed with §23.4)*.
+frontmatter dependencies have no spelling; owner: the package-manager work
+with the driver-v0 work — written, not printed with §23.4)*.
 Chapter 1 promised that a script's frontmatter deps are "the same
 machinery." Given this script header (pinned format, not yet
 executable):
