@@ -1,8 +1,8 @@
 # Changelog
 
-What changed for the reader, entry per merged sprint (D65).
+What changed for the reader, entry per merged sprint.
 
-## bs58, the book at 0.2.21 — 2026-10-03 — §6.6 runs everywhere
+## wolf-book#70, the book at 0.2.21 — 2026-10-03 — §6.6 runs everywhere
 
 **The book is true for wolf 0.2.21 and lupin 0.1.44.** Both come from
 their release archives, checked against the published digests. The
@@ -26,10 +26,10 @@ statement of the type.
 **Appendix C counts 178 codes.** The two new ones, E0611 and E0816,
 are not shown on any page, so the appendix's list is unchanged.
 
-## bs57, `match` over the value — 2026-10-02 — chapter 6's third form
+## wolf-book#69, `match` over the value — 2026-10-02 — chapter 6's third form
 
 **Chapter 6 teaches `match` straight over a fallible value** (§6.6, the
-maintainer's ruling #21). The arms are of two kinds: a row arm names a
+project's rule). The arms are of two kinds: a row arm names a
 tag and binds its payload, a value arm is any pattern over the value,
 `_` covers what is left of both, and the compiler names the tag you
 forgot. §6.2's opening now names all three ways a row is handled —
@@ -39,7 +39,7 @@ toolchain serves the form yet, so they run report-only and the page
 waits for the pin that does. No number moved; §6.6 is the next free
 one and sits after §6.2, where the reader needs it.
 
-## bs56, the contents, twice more — 2026-10-01 — a versioned script, a re-checked page
+## wolf-book#68, the contents, twice more — 2026-10-01 — a versioned script, a re-checked page
 
 **The contents' links survive a version tag.** The small script that
 tells the sidebar where the book's root is read that root off its own
@@ -60,7 +60,7 @@ that were right. It now judges the page it landed on, by title and
 number, and a held copy of the wrong page is still a fault. Nothing a
 reader sees changed.
 
-## bs55, the book at 0.2.19 — 2026-09-30 — the contents work on lupp.us
+## wolf-book#65, the book at 0.2.19 — 2026-09-30 — the contents work on lupp.us
 
 **The contents' links work from every page.** On lupp.us, a sidebar
 link clicked from any page in the front or back matter — How to read
@@ -91,7 +91,7 @@ archives by digest. Each tool now names the other's release exactly,
 and the interpreter's clause is one release and 105 commits behind the
 compiler's: §1.2 and the colophon say so. No program in the book moved.
 
-## bs54, the book at 0.2.18 — 2026-09-28 — the point release moves words, not programs
+## wolf-book#64, the book at 0.2.18 — 2026-09-28 — the point release moves words, not programs
 
 **The pair is wolf 0.2.18 / lupin 0.1.41.** Both from the release
 archives by digest. The compiler names the interpreter this book pins;
@@ -115,7 +115,7 @@ beside it.
 **`wolf --explain E1001` is longer by a paragraph**, the one about a
 `mut` parameter, and exercises 7-10 and C-1 print it.
 
-## bs53, the book at 0.2.17 — 2026-09-26 — the handles have names on both machines
+## wolf-book#63, the book at 0.2.17 — 2026-09-26 — the handles have names on both machines
 
 **The pair is wolf 0.2.17 / lupin 0.1.40.** Both from the release
 archives by digest. The compiler names the interpreter this book pins,
@@ -139,7 +139,7 @@ else a reader sees moved: the index store's copy-or-move ruling, the
 record's file index and lupin's `conform-run` directory reach no
 program in this book, and every other sample holds on both machines.
 
-## bs52, the exercises that moved — 2026-09-24 — chapter 7 numbers its own exercises, and four new ones end it
+## wolf-book#62, the exercises that moved — 2026-09-24 — chapter 7 numbers its own exercises, and four new ones end it
 
 **Chapter 7 is numbered in order of appearance.** It printed 7-4, then
 chapter 4's 4-3, then 7-6, then chapter 4's 4-4, and in §7.8 it printed
@@ -179,7 +179,7 @@ tripped it.
 had drifted from the stem the reader actually answered, some by a word
 and some by a whole second question; each now reads as printed.
 
-## bs51, the book takes 0.2.16 / 0.1.38 — 2026-09-24 — the moved leaf gets its test, and the rig stops reading prose
+## wolf-book#61, the book takes 0.2.16 / 0.1.38 — 2026-09-24 — the moved leaf gets its test, and the rig stops reading prose
 
 **The pin moves to wolf 0.2.16 and lupin 0.1.38**, both from the release
 archives by digest, every member hashed by name. Nine samples flipped
@@ -193,7 +193,7 @@ blocks, §16.4's frozen snapshot, §32.3's allocator and exercises 8-6,
 one-machine ledger row closes empty.
 
 **§7.2 says a moved place has nothing to read, and now there is a test
-that says so.** The maintainer, working through the section, added a
+that says so.** Working through the section, the author added a
 line that reads the leaf `move d.meta.author` emptied — and the compiler
 accepted it and printed the moved value. That is wolf-lang#444, the
 third silent wrong answer in 0.2.15 and the first wrong on the native
@@ -246,7 +246,7 @@ landed on the compiler and is still the interpreter's wall, and behind
 it is a second one that is the compiler's — no `Eq` for a handle, which
 the LRU walk needs. Filed as wolf-book#60 with both measurements.
 
-## bs50, §13.1 and the book takes 0.2.15 — 2026-09-17 — the chapter chapter 6 promised, and the number it does not flatter
+## wolf-book#59, §13.1 and the book takes 0.2.15 — 2026-09-17 — the chapter chapter 6 promised, and the number it does not flatter
 
 **§13.1 exists.** Chapter 6 §6.5 has promised readers since Part 1 that
 the word counter "becomes parallel by changing one call", and named
@@ -283,7 +283,7 @@ flipped.
 
 **The pin moves to wolf 0.2.15 and lupin 0.1.37**, both from the release
 archives by digest, and both halves of the pair move for the first time
-since bs46. Ten samples flipped — eight of them fences that lupin 0.1.37
+since wolf-book#51. Ten samples flipped — eight of them fences that lupin 0.1.37
 now serves, so chapter 5's six list-literal blocks, §3.2's range block
 and §6.1's error-alias block are ordinary two-machine runs and nine
 per-machine sentences come off the pages.
@@ -305,7 +305,7 @@ counting commits between the two clauses means nothing, and the pages
 say what the pair actually guarantees: that these two builds were tested
 against each other.
 
-## bs49, the book takes 0.2.14 — 2026-09-15 — a list you can write out, a range you can name, and two programs the new compiler caught
+## wolf-book#54, the book takes 0.2.14 — 2026-09-15 — a list you can write out, a range you can name, and two programs the new compiler caught
 
 The pin moves to wolf 0.2.14, taken from the release archive by digest;
 lupin stays at 0.1.36. The compiler's half of the pair closes again: it
@@ -342,7 +342,7 @@ program. The two `par` exercises point at a real issue instead of two
 retired sprint names, and the exercise ledger's decline counts live in
 the runner's log rather than in a sentence that went stale.
 
-## bs44, the twenty that are left — 2026-09-12 — both machines now run chapter 5, a supervisor stops reading freed memory, and three of the corpus's twenty holes were never holes
+## wolf-book#41, the twenty that are left — 2026-09-12 — both machines now run chapter 5, a supervisor stops reading freed memory, and three of the corpus's twenty holes were never holes
 
 The pin moves to wolf 0.2.12 and lupin 0.1.34, both release tags, both
 taken from the release archives by digest. One half of the pair is
@@ -400,7 +400,7 @@ paint now fails the build, with the shape exercise 2-9 carried for six
 pins planted as a test. The exercise binds its combining accent before
 printing it, which is also the clearer program.
 
-## bs43, the book takes the eleventh — 2026-09-11 — the whole of generics on one page, the bare `if`, and every send that could fail says so
+## wolf-book#38, the book takes the eleventh — 2026-09-11 — the whole of generics on one page, the bare `if`, and every send that could fail says so
 
 The pin moves to two release tags at once: wolf 0.2.11 and lupin
 0.1.33. §1.2 and the colophon print the bare stamp again, and the pair
@@ -460,7 +460,7 @@ was not predicted: a deadlock trap line that names its tasks by source
 offset moved when a line above it grew, and the page reads the new
 offset.
 
-## bs42, the struct before the trait — 2026-09-11 — a name for the row, and the bound that grants `+`
+## wolf-book#37, the struct before the trait — 2026-09-11 — a name for the row, and the bound that grants `+`
 
 A reader who reached chapter 5's trait section found it a leap, and
 said why: the book had never introduced a struct, and the first
@@ -508,7 +508,7 @@ out. The pin moves to the compiler that carries the operator bridge;
 the catalog gains one code, the grammar one alternative, and the
 appendices follow.
 
-## bs41, the forty-eight — 2026-09-11 — a list you can slice, and a hole with a shape
+## wolf-book#36, the forty-eight — 2026-09-11 — a list you can slice, and a hole with a shape
 
 Chapter 5 sliced strings three times and never once sliced a list, so
 a reader who met slices in chapter 3 as a string thing had no reason to
@@ -558,7 +558,7 @@ package that was never checked in, six want something a person types,
 six want a linked binary or a shell. That is the whole of it, and
 none of it is invisible any more.
 
-## bs40, the map alone — 2026-09-11 — a missing key is an answer
+## wolf-book#34, the map alone — 2026-09-11 — a missing key is an answer
 
 Chapter 5 has counted with two containers since it was written, and
 the reason was never the receipt: no program could ask a `Map` whether
@@ -607,7 +607,7 @@ without declaring it is counted and named in the log on each run,
 so the inventory of dropped-failure sends the last printing filed is
 read rather than remembered.
 
-## bs38, the interpreter is taken — 2026-09-10 — two names that were never there
+## wolf-book#28, the interpreter is taken — 2026-09-10 — two names that were never there
 
 For four printings the book pinned an interpreter one release behind
 the one it could have had, and the reason was two words. Chapters 11
@@ -660,7 +660,7 @@ that need a project on disk, an expression typed at a prompt, or a
 compiled binary — are counted and listed by name every build, with what
 each would need, so what is not checked is at least known.
 
-## bs39 — 2026-09-10 — the query and the loop
+## 2026-09-10 — the query and the loop
 
 Section 5.2 is rewritten, on a reader's report that the old one lost
 them. It had a function that ignored its parameter and typed three
@@ -690,7 +690,7 @@ the chain as the witness, because what the library does ship is a sort
 that works in place and returns nothing, and a chain needs a sort that
 returns.
 
-## bs36, the second pin bump — 2026-09-10 — the number that means something
+## wolf-book#22, the second pin bump — 2026-09-10 — the number that means something
 
 This printing is true for a release again. The compiler's version is a
 plain number with nothing stuck to the front of it, which is what a
@@ -752,7 +752,7 @@ new sentence that introduced a version number nobody had classified.
 Neither was a pin moving. Both were edits, and a person would have
 missed them.
 
-## bs37 — 2026-09-10 — the book names the tool
+## 2026-09-10 — the book names the tool
 
 The book has told you since chapter 2 that a formatter exists and leaves
 the odd invisible byte at the top of your file alone, and it named that
@@ -795,7 +795,7 @@ screen's styling; the stylesheet ships now, one page's links stopped
 pointing out of the book's own tree, and every internal link in the
 render is checked on every build, which is what nothing had been doing.
 
-## bs36, the pin bump — 2026-09-10 — the switch a reader expects
+## wolf-book#22, the pin bump — 2026-09-10 — the switch a reader expects
 
 Chapter 3's first `match` now takes a range of numbers in one arm. A
 reader who has written a switch in any other language reaches for that
@@ -892,7 +892,7 @@ is six programs to rewrite and a question to answer about what those
 two names are supposed to mean, so it is a printing of its own and it
 is written down as one.
 
-## bs35, the pin bump — 2026-09-10 — the book is true for a release
+## wolf-book#20, the pin bump — 2026-09-10 — the book is true for a release
 
 Until this printing the compiler this book was graded against was a
 build off the project's trunk, and it said so: a version number with a
@@ -965,7 +965,7 @@ for the life of this edition. The catalog did not move at this
 printing, which is the least convenient moment to build a gate and the
 most honest one.
 
-## bs34, the second pin bump — 2026-09-09 — an empty list answers
+## The second pin bump — 2026-09-09 — an empty list answers
 
 Taking something out of an empty list used to stop the program. It
 hands back "nothing there" now, and the difference is the one this book
@@ -1010,7 +1010,7 @@ the interpreter published twice since. Both numbers are read off the
 tools rather than typed, and neither is called a first, because this
 book has been wrong about a first before and wrote that down too.
 
-## bs34, the pin bump — 2026-09-09 — a line may start with `else`
+## The pin bump — 2026-09-09 — a line may start with `else`
 
 The compiler stopped rejecting a layout people kept writing. An `if`
 with its branches lined up under each other, the `else` beginning its
@@ -1061,7 +1061,7 @@ moved by hand here and both are filed, because a green build is not the
 same thing as a checked claim, and this book's whole argument is the
 difference between them.
 
-## bs34 — 2026-09-09 — the vocabulary goes lowercase
+## 2026-09-09 — the vocabulary goes lowercase
 
 Chapter 6 teaches that a failure is a value with a name, and the names
 it taught were spelled the way the language says not to spell them. A
@@ -1100,7 +1100,7 @@ solutions in six other chapters still carry capitalized names that keep
 nothing; they are those chapters' vocabularies and not this printing's
 to rename.
 
-## bs33 — 2026-09-09 — the mark is `parse`
+## 2026-09-09 — the mark is `parse`
 
 An error in this book changed its name, and the page that prints it says
 which tool printed it. Converting text that is not a number has always
@@ -1168,7 +1168,7 @@ channel hands back an error, and on the compiler a send cannot hand back
 anything. The book teaches the rule from the tool that implements it and
 says which tool that is.
 
-## bs32 — 2026-09-09 — the two tools name one revision
+## 2026-09-09 — the two tools name one revision
 
 The interpreter has caught up. Last printing the two version lines
 disagreed about which revision the pair was tested against, and the
@@ -1234,7 +1234,7 @@ page. The build derives all of it from the specification's own registry
 now, in both directions, and a page that has drifted fails the build and
 names the sentence.
 
-## bs31 — 2026-09-08 — the first chapter is true
+## 2026-09-08 — the first chapter is true
 
 A reader copied chapter 1's tenth exercise, ran it with the compiler,
 and got a refusal. The program was correct and the book was wrong about
@@ -1312,7 +1312,7 @@ The colophon's two version lines are worth reading together this
 printing: the compiler names exactly the interpreter beside it, and the
 interpreter names the compiler from three releases back.
 
-## bs30 — 2026-09-07 — the book serves
+## 2026-09-07 — the book serves
 
 This edition has a chapter about writing a server. Chapter 33, The
 serving loop, is the book's first transport and its first executed
@@ -1391,7 +1391,7 @@ transcripts re-record and no diagnostic snapshot does; the diagnostic
 catalog holds at 169 codes and the grammar is byte-identical, so
 Appendix A regenerates to itself.
 
-## bs29 — 2026-09-06 — the cores land outside the book
+## 2026-09-06 — the cores land outside the book
 
 Both halves of the toolchain move this sprint, the compiler to v0.2.5
 and the interpreter to lupin 0.1.26, and between them they close the one
@@ -1446,7 +1446,7 @@ nothing uses instead of a scheduler, and writing it there would put this
 book's first socket call three sections after `select` in a chapter that
 teaches no transport. The paragraph is routed instead of written: it
 goes to whatever chapter this book eventually gives the network, which
-is the editorial call chapter 11's ledger has carried since bs27 and
+is the editorial call chapter 11's ledger has carried since `ef86d29` and
 which this sprint does not make.
 
 Appendix D said the specification is seven documents. It has been eleven
@@ -1480,7 +1480,7 @@ dropped and nothing retargeted.
 
 The print edition holds at 513 pages.
 
-## bs28 — 2026-09-03 — the ladder lights
+## 2026-09-03 — the ladder lights
 
 The compiler does not move this sprint. The interpreter does, from lupin
 0.1.24 to 0.1.25, and what it brings is the half of last sprint's
@@ -1495,7 +1495,7 @@ now, and the two blocks that were waiting are executed on both.
 touched. So the page shows one transcript and not two, which is the
 book's rule for a program whose machines agree, and the fence moves out
 of the compiler-only lane into the shape §2.4 has used for `char` since
-bs17: the interpreter runs the program, the compiler runs the console
+The interpreter runs the program, the compiler runs the console
 block beside it, and both readings have to match the same three printed
 lines. The same graduation happens two hundred pages later, where §8.9's
 byte-ledger reading answers `true` to all three of its relations on the
@@ -1506,7 +1506,7 @@ trap-abandons-your-defers program has been the compiler's block, and its
 paragraph has said "both machines do this now" since the interpreter's
 divergence was fixed, but nothing was checking the second machine. It is
 checked now: lupin names the same `assert` and exits `3` where the
-compiler exits `134`, which is the per-machine status D60 rules and the
+compiler exits `134`, which is the per-machine status the language documents and the
 same kind either way. Three fences into the two-machine form, and one
 printed block is left that the compiler runs alone: chapter 30's
 parallel grep, which writes files. The exercise corpus keeps eight more,
@@ -1549,7 +1549,7 @@ one this book can print, so the gap is recorded in the pin file and on
 no page.
 
 Two more claims narrow because a second machine can finally be asked.
-D74's string-layout codes reached the interpreter with this release, so
+The string-layout codes reached the interpreter with this release, so
 lupin answers `E0104` on §2.2's own program where it answered an
 invented `E0109` one release ago: the same line, the same code the page
 prints, in its own words. Appendix C still says the block was shown by
@@ -1564,7 +1564,7 @@ has no network chapter, and no page makes a socket call.
 
 The print edition holds at 513 pages.
 
-## bs27 — 2026-09-03 — the scalar table grows
+## 2026-09-03 — the scalar table grows
 
 The pins move to wolf v0.2.4 and lupin 0.1.24, and the language has a
 new scalar in it. A *byte* is one octet (eight bits, unsigned, `0`
@@ -1631,7 +1631,7 @@ declared per-host difference this book has found has been answered by
 the toolchain.
 
 Two of this sprint's blocks run on the compiler alone and say so; the
-book has had that lane since bs09, for the programs one implementation
+book has had that lane since the chapters 22–25 pass, for the programs one implementation
 runs, and this time they are the new byte-cast transcript and the new
 ledger reading. The reference interpreter's release predates the type,
 so it answers `65 as byte` with "nothing with this name is in scope",
@@ -1659,7 +1659,7 @@ every bump, and no printed diagnostic moved.
 
 The print edition sets to 513 pages, three more than the previous one.
 
-## bs26 — 2026-09-02 — the rows retire, and the links come back
+## 2026-09-02 — the rows retire, and the links come back
 
 The pins move to wolf v0.2.3 and lupin 0.1.23, and the headline is a
 table that no longer exists. One release ago Windows compiled and ran
@@ -1732,7 +1732,7 @@ where they agree now, and the section says which one moved.
 
 The print edition sets to 510 pages, the same as the previous one.
 
-## bs25 — 2026-09-02 — the samples lane is real
+## 2026-09-02 — the samples lane is real
 
 CI ran the samples on three machines for the first time. It had been
 able to for months; the credential that lets it read the pinned compiler
@@ -1769,7 +1769,7 @@ turned sideways: where that file says "not yet, anywhere", this one says
 carries the outcome verbatim, and the rig holds the row to it in both
 directions. A refusal that changes its wording fails. A program that
 starts working flips, hard, naming the row to delete: the same
-discipline that has caught every feature landing since bs09. The four
+discipline that has caught every feature landing since the chapters 22–25 pass. The four
 chapter 30 rows carry v0.2.2's refusal sentence whole, down to the
 runtime symbol that would not link, and the date they were declared;
 they come out at v0.2.3. The two transcript rows carry the Windows text
@@ -1783,9 +1783,9 @@ layer and the rest of the book runs anywhere. Chapter 30's parallel
 capstone needs it too, measured on the Windows lane the day the lane
 first ran. The sentence now says so, and names the sequential twin that
 does run anywhere. The print edition sets to 510 pages, one more than
-bs24, all of it §1.2's.
+`520c065`, all of it §1.2's.
 
-## bs24 — 2026-09-02 — the book sees the comma
+## 2026-09-02 — the book sees the comma
 
 The syntax highlighting is re-pinned. Every code block in the book is
 painted at build time by a grammar vendored from wolf-lsp, and that
@@ -1822,7 +1822,7 @@ specification, which a grammar made of regular expressions cannot tell
 from a name, so `region r(cap: n)` paints the word `region` and stops.
 Both were measured.
 
-## bs23 — 2026-09-02 — the book holds a budget
+## 2026-09-02 — the book holds a budget
 
 The pins move to wolf v0.2.2 and lupin 0.1.22, the learners' release,
 and three things arrive with them. Chapter 8 gains §8.9: a region will
@@ -1874,9 +1874,9 @@ what a trap does to a pending `defer`, and the anchors grow 404 → 411
 while the diagnostic catalog holds at 169. Four transcripts re-recorded
 at the bump, every one classified, zero failures and zero flips. The
 corpus grows 248 → 250 files, the index recounts at 329 exercises (280
-printed), and 459 samples pass against bs22's 452.
+printed), and 459 samples pass against `f0e2dd1`'s 452.
 
-## bs22 — 2026-09-01 — the book takes up arms
+## 2026-09-01 — the book takes up arms
 
 The pins move to wolf v0.2.1 and lupin 0.1.20, and for the first time
 since the 0.1.15 era both tools name the same interpreter release: the
@@ -1895,10 +1895,10 @@ regenerates on the struct-pattern production and a `\u{…}` escape now
 bounded at six hex digits; Appendix C's catalog grows 168 → 169 with
 `E0814`. The corpus grows 244 → 248 files, the index recounts
 mechanically at 327 exercises (278 printed), and 452 samples pass
-against bs21's 448; five transcripts re-recorded at the bump, every one
+against `530ea21`'s 448; five transcripts re-recorded at the bump, every one
 classified, zero failures and zero flips.
 
-## bs21 — 2026-08-31 — the exercises multiply
+## 2026-08-31 — the exercises multiply
 
 The K&R ladder: 45 new program-shaped exercises (43 printed, two held to
 the masters as drills), each a self-contained tool the reader leaves
@@ -1923,13 +1923,13 @@ design. The Notation chapter now states the directive-header and
 member-marker rules it was long cited for; Appendix C gains `W0313`. The
 corpus grows 191 → 244 files, the index recounts mechanically at 324
 exercises (275 printed), and every new sample replays green: 448 passed
-against bs20's 401, zero failures, zero flips, no new pending rows.
+against `e6b3dff`'s 401, zero failures, zero flips, no new pending rows.
 
-## bs20 — 2026-08-31 — the record on the page
+## 2026-08-31 — the record on the page
 
 Chapter 25 gains its first printed section. §25.3 teaches `wolf publish`
 as measured at the pins: the one-line transparency record and its three
-content addresses (tree, manifest, interface), the maintainer's
+content addresses (tree, manifest, interface), the project's
 static-log append with its keyed head, and the refusal that makes a
 published version immutable; both transcripts are replayed from a
 fixture in CI. The "this edition does not carry this chapter" stub
@@ -1937,17 +1937,17 @@ retires; editions (§25.1) and the stdlib posture (§25.2) stay reserved
 with their reasons on record. 401 samples green, 196 of 198 console
 blocks replayed (two new).
 
-## bs19 — 2026-08-30 — the pin tells the truth
+## 2026-08-30 — the pin tells the truth
 
 The book's transcripts now show the released toolchain: wolf v0.2.0 and
-lupin 0.1.18, printing the bare D57 version strings (a plain trunk build
+lupin 0.1.18, printing the bare version strings (a plain trunk build
 fails the book's own checks by design). Every `str + str` claim reads
 present-tense: the feature landed, and the prose stopped hedging.
 Chapter 25's publish-gate section healed and is flagged for the human's
 call; chapter 16's stale differential was re-recorded. All 401 samples
 green, CI 7 of 7.
 
-## bs18 — 2026-08-30 — the numbers teach
+## 2026-08-30 — the numbers teach
 
 Two held chapters exist at last: chapter 19 (reading the release tier)
 and chapter 20 (performance contracts), written against what the
@@ -1956,16 +1956,16 @@ appears nowhere because it does not exist. Chapter 21's wrong number is
 fixed (two million → four thousand), and chapter 5's stale exit-4
 refusal fences retired with a re-teach.
 
-## bs17 — 2026-08-29 — the pin catches the site
+## 2026-08-29 — the pin catches the site
 
 Pins advance to wolf addcd7f and lupin 0.1.16, and every trap
 transcript now names its site the way the tools do: 79 line:col sites
 byte-exact, one transcript and eleven claims updated for the compiled
-tier's `at file:line:col` second line. Appendix B gains the D60
+tier's `at file:line:col` second line. Appendix B gains the
 exit-status table. The char-era fences graduate: 398 samples, 0
 failures, with the environmental class empty.
 
-## bs16 — 2026-08-29 — the register rewrite
+## 2026-08-29 — the register rewrite
 
 Four lanes (front + ch01–11, ch12–22, ch23–32 + back matter, and the
 solutions mirror) rewrote the whole book to the ratified register:
@@ -1977,7 +1977,7 @@ probing (ch27's char literal, ch31's spawn-in-loop), and chapter 2
 gained a cast-trap transcript measured on both machines. 159 drifted
 solution stems re-adopted their chapters' text.
 
-## bs15 — 2026-08-28 — the exemplar and the register
+## 2026-08-28 — the exemplar and the register
 
 The fix register itself: eleven ratified rules with three human
 amendments, proven on two exemplar chapters before the fan-out: chapter
@@ -1986,7 +1986,7 @@ dispositioned, samples byte-stable) and chapter 5 (nine schedule claims
 resolved by checking reality: traits landed reads present tense, absent
 surface reads as scope, two unruled gaps to the ledger).
 
-## bs14 — 2026-08-28 — the tells catalog
+## 2026-08-28 — the tells catalog
 
 An audit: three lanes cataloged every AI-prose tell in the book, 538
 rows across front matter, 32 chapters, back matter and solutions, zero
@@ -1994,18 +1994,18 @@ banned-vocabulary hits, six systemic patterns named (the
 14-per-1000-words running-dash constant among them). Zero prose changed
 on the page; the two passes after it executed the catalog.
 
-## bs13 — 2026-08-28 — the write-marked receiver, and char
+## 2026-08-28 — the write-marked receiver, and char
 
 Pins advance to wolf a900b8c and lupin 0.1.14. `(mut xs).push(…)` is now
 mandatory on both machines, so Part 1 teaches it from the start:
 chapters 2–7, the appendices and a dozen exercise solutions re-spelled,
 with a read-it-as-"this call writes" paragraph in chapter 3. Chapter 2
-gains §2.4: char as a Unicode scalar value (D58), with `chars()`, the
+gains §2.4: char as a Unicode scalar value, with `chars()`, the
 grapheme refusal with E0110 printed in full, scalar order, and the
 not-an-integer rule. Every chapter's ledger was re-probed at the pin;
 the E0804 Part-1 blocker resolved.
 
-## bs12 — 2026-08-27 — the ledger triage
+## 2026-08-27 — the ledger triage
 
 Every chapter's claim ledger re-probed against the current pin:
 healed rows ticked (E1101/E1102 both tools, the unsafe ring enforced
@@ -2014,14 +2014,14 @@ surviving rows narrowed with fresh evidence, and all 108 open rows
 filed upstream as fourteen theme issues (wolf-lang#150–#163). A new
 `cargo xtask ledger` gate keeps every future row filed or waived.
 
-## rp03 — 2026-08-26 — the dialects look different
+## 2026-08-26 — the dialects look different
 
 Every code block on the page now wears its dialect: a label, an
 accent rule and a ground tint per dialect, generated from one
 taxonomy table, identical on web and PDF. The notation page's legend
 says what each dialect is and what CI holds it to.
 
-## rp02 — 2026-08-24 — the pin catches the declaration
+## 2026-08-24 — the pin catches the declaration
 
 M2 declared upstream, and the book catches up: chapter 21 opens three of
 its five sections (aliasing, arenas, and the bill) with the declared
@@ -2036,7 +2036,7 @@ Chapter 5's §5.5 lands: the trait system the chapter promised in
 exercises 5-9 and 5-10 with published solutions. The pairing line
 moves for the first time since lupin 0.1.8.
 
-## bs10 pass three — 2026-08-20 — the pin crosses the campaigns
+## The Part 5 pass, third round — 2026-08-20 — the pin crosses the campaigns
 
 The conc and generics campaigns cross with zero snapshot movement, the
 first pin bump with that property. Gates re-measured: chapter 29 loses
@@ -2044,24 +2044,24 @@ the monomorphization half of its hold, chapter 13's race row half-closes
 and inverts (wolf now catches the capture; wolf-interp#30 filed),
 chapter 18's §18.3 claim narrows to const-generics.
 
-## The parts shipping — 2026-08-09 → 08-12 (bs01–bs10, rp-M1, rp01, P5)
+## The parts shipping — 2026-08-09 → 08-12
 
 The book itself, part by part, every sample executed at pinned
 toolchains and every console transcript byte-replayed:
 
-- **bs01–bs02** — Part 1 (ch01–06): notation, values, functions,
+- **The Part 1 passes** — Part 1 (ch01–06): notation, values, functions,
   collections, errors-are-values with the receipt capstone.
-- **bs03–bs05** — Part 2 (ch07–09): moves and modes, regions with the
+- **The Part 2 passes** — Part 2 (ch07–09): moves and modes, regions with the
   compiled Rust contrasts, the unsafe tier run three ways.
 - Part 3 (ch10–17): scopes and the join law, channels, select,
   procs, supervision, let-it-crash, determinism; ch13 held until
-  rp01 landed it where its gate opened: the race that does not
+  The 2026-08-11 pass landed it where its gate opened: the race that does not
   compile, both tools agreeing on code and span.
-- **bs08–bs09** — Part 4 opens: comptime (ch18), directory-is-module
-  and the interface export-hash (ch22), the covenant chapter (ch24);
+- **The Part 4 passes** — Part 4 opens: comptime, directory-is-module
+  and the interface export-hash, the covenant chapter;
   ch19–21, ch23 and ch25 held on surface the toolchain did not yet
   have.
-- **bs10 + P5** — Part 5, the guided projects: the C twins compiled
+- **The Part 5 pass + P5** — Part 5, the guided projects: the C twins compiled
   and asserted, P1–P3, pargrep's determinism argument on the page
   (six seeds, one output hash), the allocator coda; tinyvm held on
   its measured gate.
